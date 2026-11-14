@@ -1,0 +1,53 @@
+# Journal des décisions
+
+Date de consolidation : 14 novembre 2026. Source des validations : réponses explicites du propriétaire dans la conversation de cadrage. Ce journal n'est pas un compte rendu de tests.
+
+## Décisions produit et organisation
+
+| ID | Question / options étudiées | Recommandation ou arbitrage | Décision / statut | Conséquences attendues |
+|---|---|---|---|---|
+| D01 | Cible généraliste ou petits restaurants ? | Spécialiser pour réduire complexité ; marché plus étroit | Petits restaurants / Validé | Tester la valeur auprès d'un premier restaurateur possible |
+| D02 | Vitrine, commande sans paiement, commande payée ? | Réduire au premier résultat utile | Vitrine/carte V1 ; commandes V2 / Validé | Pas de panier/paiement à construire en V1 |
+| D03 | Stock chiffré ou disponibilité ? | Binaire, moins de travail de saisie | Disponible/épuisé / Validé | Épuisé visible et marqué ; détails consultables |
+| D04 | Carte seule ou site multipage ? | Page unique complète, maintenance simple | Carte + informations pratiques / Validé | Pas de constructeur de site |
+| D05 | Tags seuls, filtres ou recherche ? | Filtres simples, moins de complexité qu'une recherche avancée | Catégories/tags/filtres / Validé | Liste et logique des filtres encore ouvertes ; exclusion allergènes non validée |
+| D06 | Accompagnement, modèles, import ou saisie ? | Saisie guidée et aperçu | Autonomie avec tutoriel / Validé | Tester réussite sans intervention |
+| D07 | FR seul, EN manuel, traduction automatique ? | La traduction répond au besoin touristique | Interface FR/EN, carte traduite automatiquement / Validé | Coût/qualité à vérifier ; autres langues préparées seulement |
+| D08 | Traduction à approuver ou automatique ? | Proposition initiale d'aperçu/confirmation rejetée | Publication automatique + correction manuelle / Validé | Pas de validation anglaise obligatoire ; gestion des changements source ouverte |
+| D09 | Formules descriptives ou configurateur ? | Description suffisante sans commande | Formules descriptives / Validé | Composition et prix lisibles |
+| D10 | Personnalisation graphique ou expérience commune ? | L'UX prime sur esthétique et choix de design | Aucun réglage DA par restaurant / Validé | Ne pas reprendre éditeur de disposition/thèmes boutique |
+| D11 | Facturation immédiate ou après usage ? | Tester socle avant offres avancées | Gratuit initial, facturation ultérieure / Validé | Abonnement/commission restent hypothèses ; commission V2 |
+| D12 | Données, capacité, échéance ? | Déclaratif propriétaire | Aucun usage/donnée à reprendre ; pas d'échéance ; temps partiel et budget gratuit / Confirmé par déclaration | Pas de migration de données prévue ; aucune suppression distante autorisée |
+| D13 | Organisation documentaire ? | Dossier central + six profils + ADR | Plan documentaire autorisé / Validé | Documentation, pas autorisation de développer |
+| D14 | Améliorer l'existant ou repartir à neuf ? | Préférence initiale progressive, puis arbitrage explicite propriétaire | Reconstruction avec reprise sélective / Validé, remplace recommandation initiale | Code historique référence uniquement ; stack neuve non décidée |
+| D15 | Conserver Cursor/Claude/BMAD/skills hérités ? | Réduire consignes concurrentes | Retrait explicitement demandé / Validé et réalisé | .cursor, .claude, .agents, _bmad, CLAUDE.md, skills-lock.json supprimés ; historique Git conservé |
+
+[D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
+
+## Décisions encore ouvertes
+
+| ID | Question | Options / recommandation provisoire | Statut |
+|---|---|---|---|
+| O01 | Brouillon et publication | Première publication explicite après aperçu ; détails à éprouver | À décider |
+| O02 | Source modifiée après correction EN | Conserver correction et signaler à revoir ; risque d'obsolescence versus écrasement | À décider |
+| O03 | Fournisseur/quotas de traduction | Comparer qualité, coût, données et reprise ; stocker résultats | À étudier |
+| O04 | Stack, hébergement et emplacement du socle neuf | Réutiliser technologies utiles sans reprendre structure par défaut ; bento.mtmd.fr envisagé | À décider |
+| O05 | Filtres, tags, contenu minimal | Jeu limité de valeurs déclarées et comportements compréhensibles | À décider |
+| O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
+| O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
+
+## Arbitrages documentaires par rapport aux anciennes consignes
+
+L'ancien AGENTS.md est récupérable dans le commit dde70cd96fb2c715d805be1c14f64172f2bfecb7. Les fichiers AUDIT.md, BACKLOG.md et les procédures existantes sont conservés sans modification.
+
+- Le tableau Next.js 14 était contradictoire avec package.json (16.2.4) ; le guide actif décrit la version réellement déclarée.
+- QR documenté côté serveur, mais composant observé côté navigateur ; démo documentée statique, mais source boutique possible.
+- L'intention mono-boutique n'est pas une contrainte SQL démontrée.
+- Anciennes palettes, grille 1/2/3 colonnes, style japonisant et instructions de panier ne deviennent pas les exigences V1.
+- « Ne jamais modifier les primitives » devient : pas de modifications arbitraires ; extensions justifiées et validées, conformément à la mission shadcn.
+- Les règles techniques historiques restent des repères de lecture, pas une obligation pour la stack cible non choisie.
+- Les suppressions d'outillage héritées sont l'exception explicitement autorisée au périmètre documentaire initial ; aucun code applicatif n'a été supprimé.
+
+## Format d'une nouvelle décision
+
+Identifiant, date, question, constat/hypothèse, options avec avantages/inconvénients, recommandation, décision propriétaire, conséquences, statut (proposé/validé/remplacé), liens vers preuves et ADR. Pour une correction de décision, garder l'ancienne et indiquer ce qui la remplace.

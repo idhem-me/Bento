@@ -1,0 +1,45 @@
+# Tableau de bord de la refonte
+
+**Reprise opérationnelle : [SUIVI.md](../../SUIVI.md).** Les statuts courants et la prochaine tâche y sont centralisés ; ce document sert d'index documentaire. Son avancement ci-dessous décrit l'initialisation, pas une seconde file de travail à maintenir.
+
+Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96fb2c715d805be1c14f64172f2bfecb7, identique à l'audit initial. Le clonage était propre avant les modifications documentaires.
+
+## Avancement
+
+| Phase | État |
+|---|---|
+| DISCOVER | Audit statique initial disponible ; exécution et configuration réelle non vérifiées |
+| DEFINE | Cadrage principal validé ; règles détaillées encore ouvertes |
+| DESIGN | Préparation documentaire, sans maquettes ni architecture cible approuvées |
+| PRIORITIZE | Trajectoire qualitative provisoire |
+| DELIVERY | Aucun développement applicatif autorisé |
+
+L'autorisation actuelle porte sur l'organisation, la documentation et le retrait explicite des anciens outils Cursor/Claude/BMAD et skills hérités. Elle ne valide pas toutes les recommandations contenues dans les fichiers. La reconstruction à neuf avec reprise sélective est désormais décidée ; les sources applicatives présentes restent une référence, pas le nouveau socle.
+
+## Ordre de lecture
+
+1. [Mission](00-mission-et-gouvernance.md) et [cadrage](01-cadrage-produit.md).
+2. [Audit](02-audit-existant.md) et [risques/validation](10-risques-et-validation.md).
+3. [Journal](11-journal-decisions.md) et [discovery](03-discovery-et-hypotheses.md).
+4. [Parcours UX](04-parcours-ux.md), [architecture](05-architecture-et-donnees.md), [design system](06-design-system.md).
+5. [Business](07-business-model.md), [roadmap](08-roadmap-et-priorisation.md), [backlog](09-backlog-execution.md).
+
+[Consignes communes](../../AGENTS.md) · [Profils des agents](agents/README.md) · [ADR](adr/README.md).
+
+## Prochain jalon
+
+Valider les parcours UX et les règles de publication, traduction et filtrage avant développement. Les investigations sont décrites dans le backlog ; aucun lot applicatif n'est implicitement lancé.
+
+Décisions ouvertes : fournisseur/coût de traduction, corrections manuelles après modification du français, brouillon/publication, filtres exacts, architecture, hébergement et exposition des routes hors V1.
+
+## Sources de vérité
+
+Le cadrage décrit ce qui est retenu ; le journal explique pourquoi et avec quel statut ; l'audit décrit ce que le code montre ; la roadmap propose l'ordre d'intervention. Un document de conception ne vaut pas validation.
+
+[AUDIT historique](../../AUDIT.md) et [BACKLOG historique](../../BACKLOG.md) restent conservés. Les procédures techniques sont liées depuis le [README racine](../../README.md).
+
+## Vérification de la préparation documentaire
+
+Contrôle du 14 novembre 2026 : 23 nouveaux documents dans ce dossier, README racine et AGENTS.md actualisés ; 135 liens locaux vérifiés sans cible manquante ; UTF-8 et recherche de motifs de secrets sans anomalie détectée dans ces 25 documents. Ce contrôle limité n'est pas un audit complet de secrets du dépôt.
+
+Le diff confirme 1 086 fichiers hérités retirés, uniquement dans .agents, .claude, .cursor, _bmad, CLAUDE.md et skills-lock.json. Aucun changement de code applicatif, dépendances, configurations, AUDIT.md, BACKLOG.md ou procédures historiques. git diff --check passe. Aucun test applicatif, installation, migration, commit, push ou déploiement effectué.
