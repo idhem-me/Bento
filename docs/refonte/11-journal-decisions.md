@@ -17,10 +17,11 @@ Date de consolidation : 14 novembre 2026. Source des validations : réponses exp
 | D09 | Formules descriptives ou configurateur ? | Description suffisante sans commande | Formules descriptives / Validé | Composition et prix lisibles |
 | D10 | Personnalisation graphique ou expérience commune ? | L'UX prime sur esthétique et choix de design | Aucun réglage DA par restaurant / Validé | Ne pas reprendre éditeur de disposition/thèmes boutique |
 | D11 | Facturation immédiate ou après usage ? | Tester socle avant offres avancées | Gratuit initial, facturation ultérieure / Validé | Abonnement/commission restent hypothèses ; commission V2 |
-| D12 | Données, capacité, échéance ? | Déclaratif propriétaire | Aucun usage/donnée à reprendre ; pas d'échéance ; temps partiel et budget gratuit / Confirmé par déclaration | Pas de migration de données prévue ; aucune suppression distante autorisée |
+| D12 | Données, capacité, échéance ? | Déclaratif propriétaire | Aucun usage/donnée à reprendre ; pas d'échéance ; temps partiel et budget gratuit / Confirmé par déclaration | Inventaire à confirmer avant mise en service de la base neuve (D16) |
 | D13 | Organisation documentaire ? | Dossier central + six profils + ADR | Plan documentaire autorisé / Validé | Documentation, pas autorisation de développer |
 | D14 | Améliorer l'existant ou repartir à neuf ? | Préférence initiale progressive, puis arbitrage explicite propriétaire | Reconstruction avec reprise sélective / Validé, remplace recommandation initiale | Code historique référence uniquement ; stack neuve non décidée |
 | D15 | Conserver Cursor/Claude/BMAD/skills hérités ? | Réduire consignes concurrentes | Retrait explicitement demandé / Validé et réalisé | .cursor, .claude, .agents, _bmad, CLAUDE.md, skills-lock.json supprimés ; historique Git conservé |
+| D16 | Base et domaine de la V1 ? | Initialiser la base au début de H1 ; mettre le domaine en service après recette, avant le pilote | Base neuve et `bento.mtmd.fr` / Cibles validées par la demande du 14 novembre 2026 ; séquencement proposé | Stack, hébergement, éventuelle reprise et autorisations d'exécution à traiter aux jalons prévus |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
 
@@ -31,7 +32,7 @@ Date de consolidation : 14 novembre 2026. Source des validations : réponses exp
 | O01 | Brouillon et publication | Première publication explicite après aperçu ; détails à éprouver | À décider |
 | O02 | Source modifiée après correction EN | Conserver correction et signaler à revoir ; risque d'obsolescence versus écrasement | À décider |
 | O03 | Fournisseur/quotas de traduction | Comparer qualité, coût, données et reprise ; stocker résultats | À étudier |
-| O04 | Stack, hébergement et emplacement du socle neuf | Réutiliser technologies utiles sans reprendre structure par défaut ; bento.mtmd.fr envisagé | À décider |
+| O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
 | O05 | Filtres, tags, contenu minimal | Jeu limité de valeurs déclarées et comportements compréhensibles | À décider |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |

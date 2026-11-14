@@ -35,3 +35,18 @@ P0 : sécurité/fonctionnement bloquant. P1 : valeur MVP. P2 : amélioration imp
 La traduction est étudiée dès H0 même si son parcours se livre après le socle. La sécurité ne doit pas attendre H3. Les routes historiques hors V1 ne doivent pas rester exposées par oubli.
 
 Capacité déclarée : 1–2 heures/jour et week-end, pas de calendrier imposé. Mesurer le débit de premiers lots avant estimer une date.
+
+## Base neuve et domaine avant le pilote
+
+La base neuve et `bento.mtmd.fr` sont les cibles retenues ([D16](11-journal-decisions.md)). L'ordre proposé place la base sur le chemin critique des premiers parcours persistants et le domaine sur celui de l'ouverture du pilote.
+
+| Moment | Priorité et travaux | Condition de passage |
+|---|---|---|
+| H0 — PREP-01 puis PREP-04 | Inventorier en lecture, selon accès, les données, comptes et médias éventuellement à reprendre. Concevoir le schéma V1, son initialisation reproductible et l'isolation de la base cible. | Inventaire et limites documentés ; modèle, fournisseur et lot initial soumis à validation. |
+| H0 — PREP-06 | Identifier le gestionnaire DNS, les cibles existantes et les liens ou retours d'authentification concernés. Préparer HTTPS, sauvegarde, restauration, critères d'arrêt et retour arrière. Retenir le domaine cible pour les futurs liens et QR du pilote. | Procédure préparée avant GATE-DEV, avec responsabilités et accès nécessaires identifiés. |
+| Début H1 — H1-DB | Initialiser une base neuve isolée avec le schéma V1 versionné, après GATE-DEV et autorisation du lot. | Reconstruction depuis une base vide et contrôle des accès public, propriétaires de deux restaurants et admin. Appliquer les mêmes contrôles aux médias si concernés. |
+| Fin H1 — H1-DOM | Répéter sur un environnement isolé, puis mettre en service le MVP sur `bento.mtmd.fr` avec la base neuve, après validation du MVP et autorisation explicite. | Avant H2, vérifier DNS, HTTPS, URL canonique, liens et QR, lecture de carte, publication et retours d'authentification. Restauration et retour arrière testés avant bascule. |
+
+Si l'inventaire confirme l'absence de données historiques utiles, la mise en service démarre avec une base vide initialisée. Si des données doivent suivre, préparer une reprise sélective et soumettre son périmètre à autorisation. Répéter le transfert et ses contrôles d'intégrité, sauvegarder la source, puis prévoir le traitement des écritures intervenues pendant la bascule et en cas de retour arrière. Conserver les ressources historiques.
+
+L'ordre et les statuts opérationnels sont dans [SUIVI.md](../../SUIVI.md).

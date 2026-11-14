@@ -41,7 +41,7 @@ Exclusion ne signifie pas suppression du code : retrait ou désactivation à ana
 
 ## Contraintes déclarées
 
-Aucun utilisateur actuel ni donnée à reprendre ; aucune échéance. Capacité : 1 à 2 heures/jour et plusieurs heures le week-end. Budget : gratuit initialement, réévaluation à l'adoption. Domaine mtmd.fr et hébergement Hostinger déclarés ; bento.mtmd.fr envisagé. Expérience Supabase/GitHub/Vercel gratuits ; offres, capacité et déploiement non vérifiés.
+Aucun utilisateur actuel ni donnée à reprendre selon le propriétaire ; inventaire à confirmer. Aucune échéance. Capacité : 1 à 2 heures/jour et plusieurs heures le week-end. Budget : gratuit initialement, réévaluation à l'adoption. La V1 vise une base de données neuve et le domaine `bento.mtmd.fr`. Le propriétaire déclare disposer du domaine `mtmd.fr` et d'un hébergement Hostinger. Le fournisseur cible et l'état du déploiement restent à confirmer.
 
 ## Mesures proposées
 

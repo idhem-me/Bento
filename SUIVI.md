@@ -10,7 +10,7 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : aucun travail produit. SYNC-01 débloquée : progression poussée sur GitHub après acceptation de l'invitation. La prochaine tâche produit reste PREP-02A.
+- **Travail en cours** : aucun. PLAN-01 a inscrit la base neuve et `bento.mtmd.fr` dans le plan. La prochaine tâche reste PREP-02A.
 - **Git** : dépôt origin = https://github.com/idhem-me/Bento.git ; branche main ; commit de progression 6f67f77 poussé avec succès. Cette clôture du suivi est enregistrée dans un commit documentaire complémentaire. Vérifier les références locale/distante à chaque reprise ; les mentions précédentes de blocage sont historiques.
 
 ## Prochaine tâche — PREP-02A — PRÊTE
@@ -45,12 +45,14 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-02B | Valider parcours et règles ouvertes | À FAIRE | Décision propriétaire après PREP-02A |
 | PREP-01 | Qualifier permissions et risques réels | À FAIRE | Sources disponibles ; signaler tout accès manquant sans tester la production |
 | PREP-03 | Comparer traduction, qualité et coût | À FAIRE | Exemples de menus et règles proposées ; choix final propriétaire |
-| PREP-04 | Concevoir socle neuf et matrice de reprise | À FAIRE | PREP-01/02/03 ; stack et emplacement à valider |
+| PREP-04 | Concevoir socle neuf et matrice de reprise | À FAIRE | PREP-01/02/03 ; schéma reproductible sur base vide, stack et emplacement à valider |
 | PREP-05 | Définir référence UI et critères d'accessibilité | À FAIRE | PREP-02 ; référence shadcn et tokens à examiner |
-| PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée et critères de sécurité |
+| PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée ; préparer DNS/HTTPS de `bento.mtmd.fr`, répétition et retour arrière |
 | GATE-DEV | Valider conception et premier lot applicatif | À FAIRE | Décision explicite du propriétaire ; aucune autorisation déduite de la roadmap |
-| H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; découper en tickets avant exécution |
-| H2 | Pilote et validation produit | À FAIRE | MVP validé, sécurité/exploitation minimum, testeurs |
+| H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début H1, après GATE-DEV et autorisation du lot ; schéma rejouable et accès vérifiés |
+| H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; H1-DB avant les parcours persistants ; découper en tickets avant exécution |
+| H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
+| H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
 | H4 | Croissance / langues / éventuelle V2 | À FAIRE | Besoins observés et nouveaux arbitrages |
 
@@ -105,6 +107,12 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Résultat après connexion : GitHub refuse le push (HTTP 403, permission denied to mehdimtmd). Aucun changement envoyé. Prochaine action : utiliser le compte propriétaire idhem-me ou accorder au compte mehdimtmd un accès en écriture ; ne pas changer origin ni créer un autre dépôt sans instruction.
 - Nouvelle tentative après ajout déclaré de mehdimtmd comme contributeur : même refus HTTP 403. Vérifier que l'invitation a été acceptée par mehdimtmd et que l'accès effectif permet l'écriture ; le simple ajout/invitation ne constitue pas une preuve d'accès actif. Commit 6f67f77 toujours local, push non réalisé.
 - Résolution : invitation acceptée, push réussi (main distante passée de dde70cd à 6f67f77). Droits opérationnels confirmés par ce résultat. Sauvegarder cette clôture dans un commit documentaire complémentaire puis vérifier égalité des références et arbre propre. Aucun développement applicatif lancé ; prochaine tâche PREP-02A.
+
+### 2026-11-14 — PLAN-01 — Base neuve et domaine
+
+- Fait : revues Architecture/données et QA/exploitation à partir de `282c919`. Base neuve dès le premier lot H1, puis domaine demandé `bento.mtmd.fr` en fin de H1 avant le pilote. Voir la [roadmap](docs/refonte/08-roadmap-et-priorisation.md) et le [journal D16](docs/refonte/11-journal-decisions.md).
+- Vérifications : liens locaux et diff documentaire contrôlés. Aucun accès infrastructure ni test applicatif.
+- Reste : PREP-02A, puis inventorier les données, choisir la stack et préparer les mises en service. Reprise historique éventuelle, provisionnement et bascule restent à autoriser.
 
 ### Format des prochaines entrées
 
