@@ -10,8 +10,8 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : SYNC-01, sauvegarde autorisée ; identité Git configurée localement après réponse du propriétaire. La prochaine tâche produit reste PREP-02A.
-- **Git** : dépôt origin = https://github.com/idhem-me/Bento.git ; branche main ; base historique dde70cd. Commit/push en cours ; vérifier les références Git à la reprise.
+- **Travail en cours** : aucun travail produit. SYNC-01 débloquée : progression poussée sur GitHub après acceptation de l'invitation. La prochaine tâche produit reste PREP-02A.
+- **Git** : dépôt origin = https://github.com/idhem-me/Bento.git ; branche main ; commit de progression 6f67f77 poussé avec succès. Cette clôture du suivi est enregistrée dans un commit documentaire complémentaire. Vérifier les références locale/distante à chaque reprise ; les mentions précédentes de blocage sont historiques.
 
 ## Prochaine tâche — PREP-02A — PRÊTE
 
@@ -101,6 +101,10 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Action : créer le commit puis pousser main sans force ; confirmer ensuite les références distante/locale. Prochaine tâche produit inchangée : PREP-02A.
 - Résultat : commit refusé (« Author identity unknown »). Aucun push effectué. Nom et e-mail demandés au propriétaire ; ne pas inventer l'identité. Reprise : configurer l'identité localement après réponse, réindexer ce suivi, commit, push et contrôle distant.
 - Reprise : adresse fournie par le propriétaire ; identifiant GitHub idhem-me utilisé comme nom d'auteur et annoncé. Identité configurée uniquement pour ce dépôt ; blocage levé, sauvegarde reprise.
+- Commit créé : 6f67f77. Push lancé ; gestionnaire git-credential-manager actif, sans résultat réseau confirmé. Connexion demandée au propriétaire. Ne pas considérer la progression sauvegardée sur GitHub avant succès du push et vérification distante.
+- Résultat après connexion : GitHub refuse le push (HTTP 403, permission denied to mehdimtmd). Aucun changement envoyé. Prochaine action : utiliser le compte propriétaire idhem-me ou accorder au compte mehdimtmd un accès en écriture ; ne pas changer origin ni créer un autre dépôt sans instruction.
+- Nouvelle tentative après ajout déclaré de mehdimtmd comme contributeur : même refus HTTP 403. Vérifier que l'invitation a été acceptée par mehdimtmd et que l'accès effectif permet l'écriture ; le simple ajout/invitation ne constitue pas une preuve d'accès actif. Commit 6f67f77 toujours local, push non réalisé.
+- Résolution : invitation acceptée, push réussi (main distante passée de dde70cd à 6f67f77). Droits opérationnels confirmés par ce résultat. Sauvegarder cette clôture dans un commit documentaire complémentaire puis vérifier égalité des références et arbre propre. Aucun développement applicatif lancé ; prochaine tâche PREP-02A.
 
 ### Format des prochaines entrées
 
