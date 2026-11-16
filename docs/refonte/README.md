@@ -9,8 +9,8 @@ Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96
 | Phase | État |
 |---|---|
 | DISCOVER | Audit statique initial disponible ; exécution et configuration réelle non vérifiées |
-| DEFINE | Cadrage principal validé ; règles détaillées encore ouvertes |
-| DESIGN | Préparation documentaire, sans maquettes ni architecture cible approuvées |
+| DEFINE | Cadrage et arbitrages PREP-02B validés |
+| DESIGN | Maquettes textuelles de parcours disponibles ; architecture technique cible à définir |
 | PRIORITIZE | Trajectoire qualitative provisoire |
 | DELIVERY | Aucun développement applicatif autorisé |
 
@@ -28,9 +28,9 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 ## Prochain jalon
 
-Valider les parcours UX et les règles de publication, traduction et filtrage avant développement. Les investigations sont décrites dans le backlog ; aucun lot applicatif n'est implicitement lancé.
+La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Décisions ouvertes : fournisseur/coût de traduction, corrections manuelles après modification du français, brouillon/publication, filtres exacts, architecture, hébergement et exposition des routes hors V1.
+Restent à étudier le fournisseur et le coût de traduction, l'architecture, l'hébergement et l'exposition des routes hors V1.
 
 ## Sources de vérité
 

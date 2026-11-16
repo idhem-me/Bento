@@ -19,18 +19,11 @@ Le propriétaire a ensuite choisi disponibilité binaire, page unique, catégori
 | Une présentation commune suffit | Pilote avec contenus et photos variés | Améliorer modèle commun, pas ouvrir un éditeur par défaut |
 | Une valeur payante émergera | Entretiens sur usages récurrents et offre concrète | Ne pas développer la facturation |
 
-## Prochain lot de décisions — à instruire, pas à présumer
+## Arbitrages issus de la discovery
 
-| Question | Pourquoi / décision | Options et recommandation provisoire |
-|---|---|---|
-| Quand publier la première carte ? | Éviter une vitrine vide exposée | Publication explicite après aperçu plutôt qu'automatique à l'inscription |
-| Après publication, les modifications sont-elles immédiates ? | Arbitrer vitesse et erreurs | Disponibilité immédiate ; mécanisme de sauvegarde/aperçu du contenu à éprouver |
-| Que devient une correction anglaise après changement français ? | Éviter perte du travail ou texte obsolète | Conserver correction, signaler à revoir ; ne pas écraser silencieusement |
-| Quels filtres et quelle combinaison ? | Clarifier résultat et absence de correspondance | Petite liste structurée déclarée ; combinaison à tester sur exemples |
-| Quelles informations sont indispensables pour publier ? | Réduire abandon sans carte inutilisable | Nom, contenu minimal et prix ; détails à valider dans parcours |
-| Quel budget/limite pour la traduction ? | Éviter service gratuit non soutenable | Traduire à l'enregistrement, conserver résultat, quotas ; fournisseur à comparer |
+Les [arbitrages PREP-02B](11-journal-decisions.md#arbitrages-prep-02b) couvrent publication et mises à jour, minimum publiable, filtres et devenir de l'anglais corrigé après modification du français. Le [journal](11-journal-decisions.md) précise aussi le traitement public des plats épuisés en D17.
 
-Chaque réponse devra être inscrite au journal. Ces recommandations ne sont pas des règles déjà validées.
+Le budget, les quotas et le fournisseur de traduction restent à étudier en PREP-03 pour vérifier la viabilité de l'offre gratuite.
 
 ## Protocole de pilote proposé
 

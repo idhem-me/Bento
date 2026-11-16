@@ -18,7 +18,7 @@ Lire le [tableau de bord](docs/refonte/README.md), le [cadrage](docs/refonte/01-
 
 ## Périmètre et autorisations
 
-- Inclure : onboarding guidé, aperçu, carte et informations pratiques sur une page, catégories, plats, tags, filtres alimentaires simples, formules descriptives, épuisé lisible, interface FR/EN, traduction automatique corrigeable.
+- Inclure : onboarding guidé, aperçu, carte et informations pratiques sur une page, catégories, plats, tags, filtres alimentaires simples, formules descriptives, plats épuisés désactivés ou masqués au choix du restaurateur, interface FR/EN, traduction automatique corrigeable.
 - Exclure de la V1 : commandes, panier, paiement, facturation, stocks chiffrés, import automatique PDF/photo, site multipage et personnalisation graphique par restaurant.
 - La mission courante autorise la documentation, pas le code applicatif, les dépendances ou les configurations. Développer seulement après validation d'un lot précis.
 - Ne supprimer aucune fonction ni ressource parce qu'elle est hors V1. Analyser son traitement et obtenir la validation nécessaire.

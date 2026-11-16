@@ -25,12 +25,12 @@ Retirer une fonction du menu ne ferme pas ses routes. La décision de reconstrui
 | Domaine | Scénarios minimum |
 |---|---|
 | Accès | Public, propriétaire A, propriétaire B, admin ; rôle non auto-modifiable ; médias isolés |
-| Publication | Création, retour arrière, reprise, aperçu, publication, URL |
+| Publication | Création, reprise, aperçu privé, minimum publiable, publication explicite et URL ; brouillon éditorial privé jusqu'à publication |
 | Catalogue | Prix invalide, sauvegarde échouée, actualisation prix/disponibilité |
-| Épuisé | Visible, libellé explicite, contraste suffisant, détail toujours accessible |
-| Filtres | Choix, combinaison, aucun résultat, réinitialisation ; aucune promesse allergène implicite |
+| Épuisé | Disponible : détail ouvrable sans mention de disponibilité. Épuisé visible : libellé FR/EN lisible, détail non ouvrable au clavier ou au toucher. Épuisé masqué : absent de la carte et des résultats. Remise en disponibilité : réapparition ou réactivation |
+| Filtres | Végétarien/végétalien déclarés, combinaison ET, aucun résultat, réinitialisation ; les plats masqués ne comptent pas ; aucune promesse allergène implicite |
 | Formules | Composition et prix compris ; absence de configurateur d'achat |
-| Traduction | Succès, attente, panne, quota, correction, modification du français après correction |
+| Traduction | Succès, attente, panne, quota, correction ; après publication d'un changement FR, anglais corrigé conservé avec signalement et accès au FR |
 | Accessibilité | Clavier, ordre/focus, noms accessibles, lecteur d'écran, zoom 200%/reflow, contrastes |
 | Responsive | Petit écran, ordinateur, tactile, longs textes FR/EN, images absentes, thèmes maintenus |
 | Résilience | Réseau lent/perdu, double action, expiration session, pas de faux succès |

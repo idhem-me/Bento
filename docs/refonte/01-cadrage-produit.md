@@ -1,6 +1,6 @@
 # Vision et périmètre V1
 
-Statut : décisions principales validées par le propriétaire ; mesures de succès proposées. Voir [journal](11-journal-decisions.md).
+Statut : décisions principales et arbitrages PREP-02B validés par le propriétaire ; mesures de succès proposées. Voir [journal](11-journal-decisions.md).
 
 ## Vision et JTBD
 
@@ -20,13 +20,14 @@ L'UX prime : simplicité, fluidité, compréhension, lisibilité, accessibilité
 
 | Capacité | Limite |
 |---|---|
-| Création autonome | Tutoriel étape par étape et aperçu |
+| Création autonome | Tutoriel et aperçu avant publication explicite. Minimum : nom du restaurant, catégorie contenant un plat nommé et prix valide |
 | Présence publique | Une page : carte, photos, horaires, adresse, téléphone, liens utiles |
 | Catalogue | Catégories, plats, prix, descriptions, photos, tags |
-| Consultation | Catégories et filtres alimentaires simples ; valeurs et combinaison à définir |
+| Consultation | Catégories et filtres végétarien/végétalien déclarés par le restaurateur ; deux filtres actifs exigent les deux tags |
 | Formules | Prix, composition et choix possibles présentés ; aucun configurateur d'achat |
-| Disponibilité | Disponible/épuisé ; épuisé visible, atténué mais lisible, marqué et consultable |
-| Langues | Interface FR/EN ; traduction automatique publiée sans validation obligatoire, correction manuelle possible |
+| Disponibilité | Disponible : plat cliquable sans mention de disponibilité. Épuisé : plat visible avec ouverture désactivée, ou masqué, au choix du restaurateur |
+| Mises à jour | Prix et disponibilité d'un plat en ligne appliqués dès l'enregistrement. Publication groupée des autres changements éditoriaux |
+| Langues | Interface FR/EN ; anglais automatique publié sans validation obligatoire et corrigeable. Après modification du français, conserver l'anglais corrigé, le signaler à revoir et donner accès au français |
 | Évolution | Prévoir d'autres langues sans les livrer maintenant |
 | Design | Commun à tous, shadcn/ui ; aucun réglage couleur/police/disposition ; logo et photos comme contenu |
 | Offre | Socle gratuit ; facturation après validation d'usage |

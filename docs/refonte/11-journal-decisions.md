@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Date de consolidation : 14 novembre 2026. Source des validations : réponses explicites du propriétaire dans la conversation de cadrage. Ce journal n'est pas un compte rendu de tests.
+Date de mise à jour : 16 novembre 2026. Source des validations : réponses explicites du propriétaire dans les conversations de cadrage et de validation des parcours.
 
 ## Décisions produit et organisation
 
@@ -8,7 +8,7 @@ Date de consolidation : 14 novembre 2026. Source des validations : réponses exp
 |---|---|---|---|---|
 | D01 | Cible généraliste ou petits restaurants ? | Spécialiser pour réduire complexité ; marché plus étroit | Petits restaurants / Validé | Tester la valeur auprès d'un premier restaurateur possible |
 | D02 | Vitrine, commande sans paiement, commande payée ? | Réduire au premier résultat utile | Vitrine/carte V1 ; commandes V2 / Validé | Pas de panier/paiement à construire en V1 |
-| D03 | Stock chiffré ou disponibilité ? | Binaire, moins de travail de saisie | Disponible/épuisé / Validé | Épuisé visible et marqué ; détails consultables |
+| D03 | Stock chiffré ou disponibilité ? | Binaire, moins de travail de saisie | Disponible/épuisé / Validé ; traitement public initial remplacé par D17 | Initialement, épuisé visible et marqué, avec détail consultable |
 | D04 | Carte seule ou site multipage ? | Page unique complète, maintenance simple | Carte + informations pratiques / Validé | Pas de constructeur de site |
 | D05 | Tags seuls, filtres ou recherche ? | Filtres simples, moins de complexité qu'une recherche avancée | Catégories/tags/filtres / Validé | Liste et logique des filtres encore ouvertes ; exclusion allergènes non validée |
 | D06 | Accompagnement, modèles, import ou saisie ? | Saisie guidée et aperçu | Autonomie avec tutoriel / Validé | Tester réussite sans intervention |
@@ -22,22 +22,29 @@ Date de consolidation : 14 novembre 2026. Source des validations : réponses exp
 | D14 | Améliorer l'existant ou repartir à neuf ? | Préférence initiale progressive, puis arbitrage explicite propriétaire | Reconstruction avec reprise sélective / Validé, remplace recommandation initiale | Code historique référence uniquement ; stack neuve non décidée |
 | D15 | Conserver Cursor/Claude/BMAD/skills hérités ? | Réduire consignes concurrentes | Retrait explicitement demandé / Validé et réalisé | .cursor, .claude, .agents, _bmad, CLAUDE.md, skills-lock.json supprimés ; historique Git conservé |
 | D16 | Base et domaine de la V1 ? | Initialiser la base au début de H1 ; mettre le domaine en service après recette, avant le pilote | Base neuve et `bento.mtmd.fr` / Cibles validées par la demande du 14 novembre 2026 ; séquencement proposé | Stack, hébergement, éventuelle reprise et autorisations d'exécution à traiter aux jalons prévus |
+| D17 | Que voit le client pour un plat disponible ou épuisé ? | Disponible : détail cliquable sans mention de disponibilité. Épuisé : visible avec ouverture désactivée, ou masqué, au choix du restaurateur | Validé le 16 novembre 2026 ; remplace le traitement public de D03 | Tester les deux modes, la remise en disponibilité et l'exclusion des plats masqués des filtres |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
+
+## Arbitrages PREP-02B
+
+Validés par le propriétaire le 16 novembre 2026. Voir les [parcours](04-parcours-ux.md).
+
+| ID | Décision validée | Autres options étudiées |
+|---|---|---|
+| O01 | Première publication explicite après aperçu. Prix et disponibilité d'un plat en ligne appliqués dès enregistrement, avec le comportement D17. Publication groupée du contenu éditorial | Publication automatique de tout changement ou action de publication pour chaque changement |
+| O02 | Après modification et publication du français, garder l'anglais corrigé, le signaler à revoir et donner accès au français | Afficher le français en attendant une correction ou remplacer l'anglais corrigé par une nouvelle traduction automatique |
+| O05 | Minimum publiable : nom du restaurant, catégorie avec un plat nommé et prix valide. Horaires et coordonnées facultatifs | Exiger des informations pratiques dès la première publication |
+| O05 | Tags végétarien et végétalien déclarés par le restaurateur, combinés avec ET. Les formules restent consultables et la portée des filtres est indiquée | Combinaison OU ou choix unique |
 
 ## Décisions encore ouvertes
 
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
-| O01 | Brouillon et publication | Première publication explicite après aperçu ; prix et disponibilité des plats déjà publiés modifiables en ligne ; publication groupée du contenu éditorial | Proposé le 16 novembre, à valider en PREP-02B |
-| O02 | Source modifiée après correction EN | Conserver la correction et signaler qu'elle est à revoir, dans l'éditeur et sur la page EN, avec accès au français | Proposé le 16 novembre, à valider en PREP-02B |
 | O03 | Fournisseur/quotas de traduction | Comparer qualité, coût, données et reprise ; stocker résultats | À étudier |
 | O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
-| O05 | Filtres, tags, contenu minimal | Végétarien/végétalien déclarés et cumulés avec ET ; minimum publiable composé du nom, d'une catégorie et d'un plat nommé avec prix valide | Proposé le 16 novembre, à valider en PREP-02B |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
-
-Les options et effets de O01, O02 et O05 sont détaillés dans les [parcours PREP-02A](04-parcours-ux.md#questions-pour-prep-02b).
 
 ## Arbitrages documentaires par rapport aux anciennes consignes
 

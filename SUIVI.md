@@ -10,16 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : les parcours PREP-02A sont rédigés et en attente de validation. Point de reprise : recueillir les arbitrages PREP-02B.
-- **Git** : au démarrage, arbre propre sur `main` ; HEAD et référence de suivi locale `origin/main` à `8ced5cc`. La connexion à GitHub a échoué pendant la vérification distante. Les modifications du 16 novembre restent locales.
+- **Travail en cours** : aucun. PREP-02A et PREP-02B sont clôturées. Prochaine tâche prête : PREP-01.
+- **Git** : PREP-02A enregistré localement dans `614e583`. La mise à jour PREP-02B est documentée dans le commit de validation. La référence de suivi locale `origin/main` est à `8ced5cc`.
 
-## Prochain jalon — PREP-02B — EN ATTENTE DE VALIDATION
+## Prochaine tâche — PREP-01 — PRÊTE
 
-**Livrable à valider** — [Parcours restaurateur et client](docs/refonte/04-parcours-ux.md), maquettes textuelles et scénarios PREP-02A.
+**Objectif** — Qualifier les permissions et les risques de l'existant utiles à la reprise sélective.
 
-**Décisions attendues** — Première publication et mises à jour, minimum publiable, tags et combinaison des filtres, devenir d'une correction EN après modification du FR. Voir les [questions PREP-02B](docs/refonte/04-parcours-ux.md#questions-pour-prep-02b).
-
-**Reprise** — Reporter les réponses explicites dans le [journal des décisions](docs/refonte/11-journal-decisions.md) et les parcours. Consigner les questions restantes si la validation est partielle. PREP-01 vient ensuite dans la file de préparation.
+**Reprise** — Lire l'[audit](docs/refonte/02-audit-existant.md) et le [backlog PREP-01](docs/refonte/09-backlog-execution.md). Préparer la matrice d'accès à partir des sources et expliciter les vérifications réellement possibles. Consigner les accès ou preuves manquants sans tester la production.
 
 ## Plan global et file de travail
 
@@ -33,9 +31,9 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | DOC-01 | Organisation et profils | TERMINÉE | Dossier refonte ; contrôles documentaires effectués |
 | CLEAN-01 | Retirer Cursor/Claude/BMAD/skills hérités | TERMINÉE | Suppressions autorisées, code applicatif conservé |
 | LOG-01 | Installer ce suivi et protocole de reprise | TERMINÉE | SUIVI.md et consignes reliées ; liens et diff vérifiés |
-| PREP-02A | Préparer les parcours détaillés | EN ATTENTE DE VALIDATION | [Livrable disponible](docs/refonte/04-parcours-ux.md) |
-| PREP-02B | Valider parcours et règles ouvertes | EN ATTENTE DE VALIDATION | Arbitrages propriétaire O01, O02 et O05 |
-| PREP-01 | Qualifier permissions et risques réels | À FAIRE | Sources disponibles ; signaler tout accès manquant sans tester la production |
+| PREP-02A | Préparer les parcours détaillés | TERMINÉE | [Livrable](docs/refonte/04-parcours-ux.md) ; proposition initiale `614e583` |
+| PREP-02B | Valider parcours et règles ouvertes | TERMINÉE | [Arbitrages du 16 novembre](docs/refonte/11-journal-decisions.md#arbitrages-prep-02b), dont D17 |
+| PREP-01 | Qualifier permissions et risques réels | PRÊTE | Sources disponibles ; signaler tout accès manquant sans tester la production |
 | PREP-03 | Comparer traduction, qualité et coût | À FAIRE | Exemples de menus et règles proposées ; choix final propriétaire |
 | PREP-04 | Concevoir socle neuf et matrice de reprise | À FAIRE | PREP-01/02/03 ; schéma reproductible sur base vide, stack et emplacement à valider |
 | PREP-05 | Définir référence UI et critères d'accessibilité | À FAIRE | PREP-02 ; référence shadcn et tokens à examiner |
@@ -52,7 +50,7 @@ La [roadmap](docs/refonte/08-roadmap-et-priorisation.md) porte objectifs, effort
 
 ## Blocages et décisions ouvertes
 
-Arbitrages UX en attente de PREP-02B. Restent aussi à traiter avant développement : fournisseur et quotas, stack et hébergement, emplacement du socle neuf et devenir des routes historiques. Les permissions déployées restent à vérifier.
+Restent à traiter avant développement : permissions déployées, fournisseur et quotas, stack et hébergement, emplacement du socle neuf et devenir des routes historiques. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
 
 ## Procédure de reprise et de mise à jour
 
@@ -64,6 +62,8 @@ Arbitrages UX en attente de PREP-02B. Restent aussi à traiter avant développem
 6. En cas de fin imprévue, le prochain agent reconstruit l'état depuis fichiers/Git et note la reprise. Ne jamais affirmer un test, commit ou push non observé.
 
 Pour une question sans changement au projet, ne pas ajouter d'entrée vide. Pour tout travail effectif ou décision affectant la suite, mettre ce fichier à jour avant la réponse finale. Garder les entrées concises, sans secrets, avec des liens relatifs utilisables sur Windows et Mac.
+
+Consigner la progression au fil des lots et créer les commits locaux demandés après vérification du diff. Le push reste une action distincte.
 
 ## Travail sur Windows et Mac
 
@@ -110,8 +110,15 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 
 - Fait : cinq parcours avec maquettes textuelles, états vide/chargement/erreur et résultats observables. Les scénarios couvrent FR/EN, mobile et ordinateur. Voir [parcours](docs/refonte/04-parcours-ux.md) et [propositions O01, O02, O05](docs/refonte/11-journal-decisions.md#décisions-encore-ouvertes).
 - Vérifications : 24 liens locaux et leurs ancres éventuelles résolvent, UTF-8 valide, contrôle du diff sans erreur de whitespace ni motif de secret parmi les signatures recherchées. Diff limité à trois fichiers Markdown.
-- Reste : arbitrer les quatre [questions PREP-02B](docs/refonte/04-parcours-ux.md#questions-pour-prep-02b), puis consigner les réponses. QR et détails de compte à préciser avant de découper le premier lot. Aucun comportement applicatif testé.
+- À cette étape : quatre questions soumises à arbitrage, résolues dans l'entrée suivante. QR et détails de compte à préciser avant de découper le premier lot. Aucun comportement applicatif testé.
 - Git : base locale `8ced5cc`, modifications documentaires locales. Vérification distante impossible, connexion à GitHub indisponible.
+
+### 2026-11-16 — PREP-02B — Validation des parcours
+
+- Décisions : le propriétaire valide publication/mises à jour, minimum publiable, filtres ET et maintien de l'anglais corrigé après changement FR. D17 remplace le traitement public initial de D03 : plat disponible cliquable sans mention, plat épuisé désactivé ou masqué au choix du restaurateur. Voir les [arbitrages](docs/refonte/11-journal-decisions.md#arbitrages-prep-02b).
+- Fait : règles reportées dans le cadrage, les parcours et les critères de recette. Le choix d'affichage reste à préciser quant à sa portée et à sa valeur initiale.
+- Vérifications : 57 liens locaux et leurs ancres éventuelles contrôlés, UTF-8 valide et `git diff --check` réussi. Changements limités à huit fichiers Markdown.
+- Prochaine action : PREP-01. Mise à jour au fil des lots et commits locaux demandés pour la proposition et sa validation.
 
 ### Format des prochaines entrées
 

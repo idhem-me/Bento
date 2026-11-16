@@ -1,6 +1,6 @@
 # Parcours et architecture de l'information
 
-**16 novembre 2026 · PREP-02A · Proposition à valider.** Les parcours, libellés et comportements détaillés ci-dessous sont proposés. Les capacités validées figurent dans le [cadrage](01-cadrage-produit.md) et les décisions D03 à D10 du [journal](11-journal-decisions.md).
+**16 novembre 2026 · PREP-02B.** Le propriétaire a validé les règles de publication, le minimum publiable, les filtres et la reprise de l'anglais corrigé, avec un amendement pour les plats épuisés. Les maquettes, libellés et détails d'interaction servent de base de conception. Voir le [cadrage](01-cadrage-produit.md) et le [journal](11-journal-decisions.md#arbitrages-prep-02b).
 
 **Confirmé dans les sources historiques.** L'[audit](02-audit-existant.md) sur `dde70cd` relève un guide vitrine puis catalogue, une page publique et un QR généré côté navigateur. Les sources [onboarding](../../src/lib/onboarding-flow.ts) et [vitrine](../../src/lib/fetchPublicShopPagePayload.ts) sont présentes à la référence de départ `8ced5cc`. **À confirmer** sur le terrain, la facilité d'usage et les besoins de partage. Les écrans ci-dessous décrivent le socle neuf.
 
@@ -35,7 +35,7 @@ Catégorie · Nom du plat · Prix    Category · Dish name · Price
 
 ## 2. Prévisualiser, publier et partager
 
-1. Le restaurateur ouvre l'aperçu marqué **Brouillon / Draft**. Le bloc de publication signale les éléments manquants et renvoie à leur saisie. Minimum proposé pour publier : nom du restaurant, une catégorie contenant un plat nommé et un prix valide. Les infos pratiques, les photos et l'achèvement de la traduction restent facultatifs à cette étape.
+1. Le restaurateur ouvre l'aperçu marqué **Brouillon / Draft**. Le bloc de publication signale les éléments manquants et renvoie à leur saisie. Le minimum validé est le nom du restaurant et une catégorie contenant un plat nommé avec un prix valide. Les infos pratiques, les photos et l'achèvement de la traduction restent facultatifs à cette étape.
 2. Il choisit **Publier la carte / Publish menu**. Après confirmation, l'interface affiche le lien public et permet de le copier. Le même lien sert pour les mises à jour. Un QR pourrait encoder le lien une fois publié, sous réserve de validation de cette capacité.
 3. Après la première publication, l'aperçu distingue **Brouillon / Draft** et **En ligne / Live**. Les ajouts, retraits et modifications éditoriales se préparent en brouillon. **Publier les modifications / Publish changes** les applique ensemble. Les actions directes sur prix, disponibilité et anglais sont décrites dans les sections suivantes.
 
@@ -55,8 +55,8 @@ Aperçu [Brouillon | En ligne]      Preview [Draft | Live]
 
 1. Dans **Carte / Menu**, le restaurateur retrouve le plat par catégorie. Sur téléphone, prix et disponibilité sont accessibles depuis la ligne du plat. Au bureau, ils sont visibles dans la liste.
 2. Il choisit **Modifier le prix / Edit price**, saisit la valeur et enregistre. Pour un plat en ligne, l'action est libellée **Mettre à jour le prix en ligne / Update live price**. Pour un plat inédit, le prix entre dans le brouillon.
-3. Il choisit **Marquer épuisé / Mark as sold out** ou **Remettre disponible / Mark as available**. Le résultat est immédiat après enregistrement confirmé pour un plat publié. Un plat inédit devient visible avec son prix et son statut à sa première publication.
-4. Prix et disponibilité d'un plat en ligne ont une seule valeur courante. Une publication éditoriale ultérieure conserve les modifications effectuées pendant le service. Le prix d'une formule suit la publication de sa composition dans cette proposition.
+3. Il choisit **Marquer épuisé / Mark as sold out** ou **Remettre disponible / Mark as available**. Le restaurateur choisit le comportement public d'un plat épuisé parmi **Afficher sans ouverture du détail / Show without opening details** et **Masquer / Hide**. Pour un plat publié, le résultat est immédiat après enregistrement confirmé. Un plat inédit suit ce même comportement à sa première publication.
+4. Prix et disponibilité d'un plat en ligne ont une seule valeur courante. Une publication éditoriale ultérieure conserve les modifications effectuées pendant le service. Le prix d'une formule suit la publication de sa composition dans cette proposition. La portée et la valeur initiale du choix d'affichage restent à préciser dans la conception de l'interface.
 
 ```text
 Soupe du jour / Soup of the day    8,50 € / €8.50
@@ -67,13 +67,13 @@ Après confirmation / On success   Épuisé / Sold out
 - **Vide** — Proposer l'ajout d'un plat si la catégorie est vide. Identifier les plats encore privés.
 - **Chargement** — Garder la dernière valeur confirmée et afficher la progression sur la ligne du plat.
 - **Erreur et reprise** — Préserver le prix saisi. Si le résultat de l'envoi est incertain, relire la valeur enregistrée. Si un autre onglet a modifié le même champ, montrer la valeur courante et laisser le restaurateur décider de réappliquer la sienne.
-- **Résultat observable** — Après succès, un client qui consulte la page publique voit le nouveau prix ou l'état épuisé. Un plat épuisé reste visible, lisible et consultable.
+- **Résultat observable** — Après succès, le plat disponible ouvre son détail sans mention de disponibilité. Le plat épuisé est soit visible avec son ouverture désactivée, soit absent de la carte selon le choix du restaurateur. La remise en disponibilité restaure l'ouverture du détail et réaffiche le plat s'il était masqué.
 
 ## 4. Consulter et filtrer les plats, lire les formules
 
 1. Le client ouvre la carte, choisit FR ou EN et utilise le sommaire pour atteindre une catégorie, les formules ou les infos pratiques. Le changement de langue conserve la section et les filtres disponibles. Les catégories servent de raccourcis sur la page.
-2. Le plat présente son nom et son prix, suivis de sa description, de ses tags et de sa photo si elle existe. **Épuisé / Sold out** reste lisible sans se fonder sur la couleur. Le détail d'un plat épuisé s'ouvre comme celui d'un plat disponible.
-3. Le client coche **Végétarien / Vegetarian** ou **Végétalien / Vegan**, proposés selon les tags présents sur la carte publiée avant filtrage. Les deux critères cochés montrent les plats qui portent les deux tags. Le restaurateur peut déclarer les deux sur un même plat. Le nombre de résultats et **Effacer les filtres / Clear filters** restent visibles. Les plats épuisés correspondants restent dans les résultats. Le sommaire masque les catégories sans résultat, puis les réaffiche à la réinitialisation.
+2. Le plat visible présente son nom et son prix, suivis de sa description, de ses tags et de sa photo si elle existe. Le plat disponible est cliquable sans indication de disponibilité. Quand le restaurateur laisse un plat épuisé visible, le client lit **Épuisé / Sold out**, avec un contraste suffisant, et son détail est désactivé au clavier comme au toucher. En mode masqué, le plat est absent de la page.
+3. Le client coche **Végétarien / Vegetarian** ou **Végétalien / Vegan**, proposés selon les tags présents parmi les plats visibles avant filtrage. Les deux critères cochés montrent les plats qui portent les deux tags. Le restaurateur peut déclarer les deux sur un même plat. Le nombre de résultats et **Effacer les filtres / Clear filters** restent visibles. Un plat épuisé visible peut correspondre aux filtres. Un plat masqué est exclu des résultats et du décompte. Le sommaire masque les catégories sans résultat.
 4. Une formule présente son prix, sa composition, les choix éventuels et les suppléments en texte. Sous filtrage, la section reste accessible et indique **Filtres appliqués aux plats / Filters apply to dishes**. Le contenu ne sert à déduire aucun allergène ni propriété alimentaire.
 5. Le client accède aux horaires, à une éventuelle fermeture exceptionnelle, à l'adresse, au téléphone et aux liens publiés. Les sections vides sont omises du sommaire et de la page.
 
@@ -85,7 +85,7 @@ Soupe du jour / Soup of the day    8,50 € / €8.50 · Épuisé / Sold out
 Formule midi / Lunch set            19 € · Entrée + plat / Starter + main
 ```
 
-- **Vide** — Sans correspondance, afficher **Aucun plat ne correspond / No dishes match** et une action de réinitialisation.
+- **Vide** — Sans correspondance, afficher **Aucun plat ne correspond / No dishes match** et une action de réinitialisation. Si tous les plats sont masqués, afficher **Aucun plat affiché pour le moment / No dishes shown at the moment** et garder les formules et infos pratiques accessibles lorsqu'elles existent.
 - **Chargement** — Garder visibles l'identité et les infos déjà reçues. Annoncer le chargement de la carte ou le calcul des résultats si l'attente est perceptible.
 - **Erreur et reprise** — Afficher **Carte momentanément indisponible / Menu temporarily unavailable** et permettre de réessayer dans la même langue. Les infos pratiques déjà reçues restent consultables.
 - **Résultat observable** — Avec un plat uniquement végétarien et un autre portant les deux tags, cocher les deux ne garde que le second. Réinitialiser rétablit la liste. Le client peut toujours lire le prix et la composition d'une formule.
@@ -120,13 +120,6 @@ Texte EN / English text           [Pumpkin soup] · À revoir / Needs review
 
 Voir la [matrice de validation](10-risques-et-validation.md). Ces observations restent à vérifier sur une application et en pilote.
 
-## Questions pour PREP-02B
+## Points à préciser avant le découpage du premier lot
 
-| Décision | Proposition à valider | Autres options et effets |
-|---|---|---|
-| O01 · Publication et mises à jour | Première publication explicite après aperçu. Prix et disponibilité des plats mis à jour dès l'enregistrement. Publication groupée pour le contenu éditorial. | Tout publier à l'enregistrement facilite les corrections mais expose les retouches inachevées. Exiger une publication pour chaque changement ajoute une étape pendant le service. |
-| O05 · Minimum publiable | Nom du restaurant, catégorie, plat nommé et prix valide. Coordonnées et horaires facultatifs. | Exiger des informations pratiques rend la page plus complète mais retarde la première publication. |
-| O05 · Filtres | Végétarien et végétalien déclarés, combinaison **ET**. Les formules restent consultables avec une indication sur la portée du filtre. | **OU** élargit les résultats et demande un libellé adapté. Un seul choix à la fois simplifie l'action. La liste est à revoir si les deux tags créent de la confusion en pilote. |
-| O02 · Anglais corrigé après modification FR | Conserver et signaler l'anglais à revoir, avec accès au français. | Afficher le français réduit le risque de lire une correction dépassée mais interrompt la lecture en anglais. Régénérer immédiatement suit le français au prix de l'écrasement de la correction. |
-
-Consigner les réponses dans le [journal des décisions](11-journal-decisions.md). Le fournisseur et les quotas relèvent de PREP-03. Le QR et les détails de compte restent à préciser avant le découpage du premier lot.
+Le QR, les détails de compte, la portée du choix d'affichage des plats épuisés et sa valeur initiale restent à préciser. Le fournisseur et les quotas relèvent de PREP-03. Les [arbitrages PREP-02B](11-journal-decisions.md#arbitrages-prep-02b) conservent les décisions et les options étudiées.
