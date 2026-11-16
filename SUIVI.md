@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : aucun. Analyse documentaire PREP-01 livrée. Prochaine tâche prête : PREP-03.
-- **Git** : arbre propre au départ sur `72ed336`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
+- **Travail en cours** : comparatif PREP-03 rédigé, choix du fournisseur et des plafonds en attente de validation.
+- **Git** : arbre propre au départ sur `e7d86d3`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Prochaine tâche — PREP-03 — PRÊTE
+## Prochain jalon — PREP-03 — EN ATTENTE DE VALIDATION
 
-**Objectif** — Comparer les solutions de traduction FR/EN pour la qualité, le coût, les quotas et le traitement des données.
+**Livrables** — [Comparatif tarifaire, corpus fictif et parcours de reprise](docs/refonte/13-traduction-fr-en.md) et [ADR 0002 proposé](docs/refonte/adr/0002-traduction-fr-en.md).
 
-**Reprise** — Lire les [parcours validés](docs/refonte/04-parcours-ux.md), le [journal](docs/refonte/11-journal-decisions.md) et le [backlog PREP-03](docs/refonte/09-backlog-execution.md). Préparer des exemples de carte sans données personnelles et comparer les conditions publiées par les fournisseurs. Soumettre une recommandation au propriétaire avant intégration ou dépense.
+**Reprise** — Recueillir la décision propriétaire O03 sur Azure Translator F0 et les plafonds de 15 000 caractères mensuels par restaurant et 1,5 million au total, avec alerte à 80 %. Reporter la réponse dans le journal et l'ADR, puis passer à PREP-04. Éligibilité du compte, endpoint Europe et qualité des sorties à vérifier lors d'un lot autorisé.
 
 ## Plan global et file de travail
 
@@ -34,7 +34,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-02A | Préparer les parcours détaillés | TERMINÉE | [Livrable](docs/refonte/04-parcours-ux.md) ; proposition initiale `614e583` |
 | PREP-02B | Valider parcours et règles ouvertes | TERMINÉE | [Arbitrages du 16 novembre](docs/refonte/11-journal-decisions.md#arbitrages-prep-02b), dont D17 |
 | PREP-01 | Qualifier permissions et risques réels | TERMINÉE | [Matrice statique et inventaire](docs/refonte/12-permissions-et-inventaire.md) ; permissions et volumes déployés à confirmer |
-| PREP-03 | Comparer traduction, qualité et coût | PRÊTE | Parcours validés ; préparer des exemples et soumettre le choix au propriétaire |
+| PREP-03 | Comparer traduction, qualité et coût | EN ATTENTE DE VALIDATION | [ADR 0002](docs/refonte/adr/0002-traduction-fr-en.md), choix propriétaire O03 |
 | PREP-04 | Concevoir socle neuf et matrice de reprise | À FAIRE | PREP-01/02/03 ; schéma reproductible sur base vide, stack et emplacement à valider |
 | PREP-05 | Définir référence UI et critères d'accessibilité | À FAIRE | PREP-02 ; référence shadcn et tokens à examiner |
 | PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée ; préparer DNS/HTTPS de `bento.mtmd.fr`, répétition et retour arrière |
@@ -126,6 +126,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Vérifications : 70 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées. Diff documentaire contrôlé avec `git diff --check`.
 - Reste : droits et volumes déployés à confirmer sur un éventuel accès de lecture. Aucun environnement Bento interrogé et aucun test d'accès effectué. Les recommandations sont à intégrer à PREP-04 et à la recette du socle neuf.
 - Prochaine tâche : PREP-03. Sauvegarde du lot dans le commit local PREP-01.
+
+### 2026-11-16 — PREP-03 — Traduction FR/EN
+
+- Fait : comparatif de trois offres sur sources officielles, simulation de volume/coût, corpus fictif de dix cas, périmètre des données et critères de panne, quota et correction. Les résultats des API et la latence restent à mesurer. Aucun service activé, aucun appel de traduction effectué.
+- Vérifications : recalcul des quatre scénarios, 58 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées, diff documentaire vérifié.
+- Proposé : Azure Translator F0 avec endpoint Europe à confirmer, plafond de 15 000 caractères mensuels par restaurant et 1,5 million global, alerte à 80 %. Voir [ADR 0002](docs/refonte/adr/0002-traduction-fr-en.md). Aucun choix propriétaire enregistré à ce stade.
+- Prochaine action : recueillir l'arbitrage O03, consigner la décision, puis préparer PREP-04. Lot documentaire enregistré localement.
 
 ### Format des prochaines entrées
 

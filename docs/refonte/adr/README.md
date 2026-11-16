@@ -7,5 +7,6 @@ Statuts : proposé, accepté par le propriétaire, remplacé. L'approbation docu
 ## Registre
 
 - [0001 — Reconstruction avec reprise sélective](0001-reconstruction-selective.md) : accepté, décision explicite du propriétaire.
+- [0002 — Traduction automatique FR/EN](0002-traduction-fr-en.md) : proposé, en attente de décision du propriétaire.
 
-ADR à préparer après étude : stack/hébergement et emplacement du nouveau socle, données/accès, traduction, publication. Ne pas créer de faux ADR acceptés pour ces choix encore ouverts.
+ADR à préparer après étude : stack/hébergement et emplacement du nouveau socle, données/accès et publication.

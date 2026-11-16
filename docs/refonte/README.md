@@ -22,7 +22,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 2. [Audit](02-audit-existant.md), [permissions et inventaire PREP-01](12-permissions-et-inventaire.md), [risques et validation](10-risques-et-validation.md).
 3. [Journal](11-journal-decisions.md) et [discovery](03-discovery-et-hypotheses.md).
 4. [Parcours UX](04-parcours-ux.md), [architecture](05-architecture-et-donnees.md), [design system](06-design-system.md).
-5. [Business](07-business-model.md), [roadmap](08-roadmap-et-priorisation.md), [backlog](09-backlog-execution.md).
+5. [Traduction FR/EN](13-traduction-fr-en.md), [business](07-business-model.md), [roadmap](08-roadmap-et-priorisation.md), [backlog](09-backlog-execution.md).
 
 [Consignes communes](../../AGENTS.md) · [Profils des agents](agents/README.md) · [ADR](adr/README.md).
 
@@ -30,7 +30,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Restent à étudier le fournisseur et le coût de traduction, l'architecture, l'hébergement et l'exposition des routes hors V1.
+Le choix du fournisseur et des plafonds de traduction est [soumis à validation](adr/0002-traduction-fr-en.md). L'architecture, l'hébergement et l'exposition des routes hors V1 restent à étudier.
 
 ## Sources de vérité
 

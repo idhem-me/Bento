@@ -41,7 +41,7 @@ Validés par le propriétaire le 16 novembre 2026. Voir les [parcours](04-parcou
 
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
-| O03 | Fournisseur/quotas de traduction | Comparer qualité, coût, données et reprise ; stocker résultats | À étudier |
+| O03 | Fournisseur et quotas de traduction | Azure Translator F0 pour le pilote, endpoint Europe à confirmer ; plafonds mensuels de 15 000 caractères par restaurant et 1,5 million au total, alerte à 80 % | [Proposé dans l'ADR 0002](adr/0002-traduction-fr-en.md), en attente de validation |
 | O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |

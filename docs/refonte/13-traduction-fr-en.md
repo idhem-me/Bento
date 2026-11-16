@@ -1,0 +1,57 @@
+# PREP-03 — Traduction de carte FR/EN
+
+**Comparatif du 16 novembre 2026 · Choix soumis au propriétaire.** Le [cadrage](01-cadrage-produit.md) et les [parcours validés](04-parcours-ux.md) prévoient une carte traduite automatiquement en anglais et corrigeable. La publication du français reste possible pendant la traduction. La qualité comparative et la latence des API restent à mesurer. Cette préparation s'appuie sur les documents officiels, un corpus fictif et une simulation de volume.
+
+**Confirmé dans le dépôt à `e7d86d3`.** Les [adaptateurs du catalogue](../../src/lib/catalogFormAdapters.ts) manipulent déjà des champs FR/EN. Le [script historique de remplissage](../../src/scripts/backfillEnglishTranslations.ts) remplit des champs EN manquants par copie de valeurs existantes, dont le français. Il ne fournit pas une traduction vérifiée. Pour une éventuelle reprise, traiter la provenance comme inconnue jusqu'à validation et garder l'origine des corrections dans le futur modèle.
+
+## Comparaison pour un nouveau compte
+
+| Offre | Coût et capacité publiés | Données et maîtrise opérationnelle | Effet sur le choix |
+|---|---|---|---|
+| **Azure Translator F0, texte standard** | 2 millions de caractères gratuits par mois. Microsoft publie aussi une limite de débit distincte et un code spécifique quand le quota gratuit est épuisé. Le tarif S1 dépend de l'offre et de la région et reste à chiffrer si nécessaire. [Tarifs France](https://azure.microsoft.com/fr-fr/pricing/details/translator/), [limites](https://learn.microsoft.com/azure/ai-services/translator/service-limits), [codes](https://learn.microsoft.com/en-gb/azure/ai-services/translator/text-translation/reference/status-response-codes) | Microsoft indique que les textes soumis à la traduction ne sont pas conservés. L'endpoint NMT Europe traite en France Centre ou Europe Ouest d'après la documentation. Vérifier l'éligibilité et l'accès au F0 avec ce point d'accès pour le compte du pilote. [Données](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/translator/data-privacy-security?view=foundry-classic), [régions](https://learn.microsoft.com/en-gb/azure/ai-services/translator/region-support) | Premier candidat pour le pilote à budget nul : quota récurrent et arrêt prévu au quota de l'offre gratuite. La fidélité au vocabulaire des cartes reste à mesurer. |
+| **Google Cloud Translation Advanced v3, NMT** | Crédit mensuel jusqu'à 10 USD, équivalent à 500 000 caractères NMT pour une cible au tarif public de 20 USD par million. La facturation doit être activée. Quotas de débit ajustables ; le volume journalier par défaut est illimité. [Tarifs](https://cloud.google.com/products/translate/pricing), [activation](https://docs.cloud.google.com/translate/docs/setup), [quotas](https://docs.cloud.google.com/translate/quotas) | Google indique ne pas entraîner sa traduction sur les textes soumis au service. L'édition Advanced offre un endpoint UE à configurer et des glossaires. [Usage des données](https://docs.cloud.google.com/translate/data-usage), [endpoints](https://docs.cloud.google.com/translate/docs/advanced/endpoints), [glossaires](https://docs.cloud.google.com/translate/docs/advanced/glossary) | Solution de repli à évaluer après autorisation de facturation. Intérêt si un glossaire résout des erreurs récurrentes ou si le pilote échoue sur Azure. |
+| **DeepL API Developer, puis Growth le cas échéant** | 1 million de caractères gratuits au total, sans renouvellement. L'ancienne offre API Free à 500 000 caractères par mois est fermée aux nouvelles souscriptions. Growth est payant et inclut 1 million de caractères en forfait mensuel, puis facture les dépassements. Prix exact de Growth pour le compte à vérifier avant tout achat. [Offres](https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans), [facturation](https://support.deepl.com/hc/en-us/articles/360020685720-Usage-count-and-billing-in-DeepL-API) | L'API accepte un contexte pour des intitulés courts. DeepL indique une suppression immédiate du texte pour Growth. Confirmer les conditions applicables à Developer avant d'utiliser des contenus restaurateurs et vérifier la résidence pour le plan retenu. [API texte](https://developers.deepl.com/api-reference/translate/request-translation), [infrastructure](https://support.deepl.com/hc/en-us/articles/26380849099932-DeepL-infrastructure-and-data-protection) | Comparateur pour le corpus fictif. Un pilote récurrent sur une nouvelle souscription nécessiterait une décision de budget si le quota total devenait insuffisant. |
+
+L'abonnement Azure et la ressource Translator font partie des prérequis annoncés par Microsoft. L'offre applicable, la région de la ressource et le traitement des brouillons restent à confirmer avant l'activation. [Prérequis Azure](https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/how-to/use-rest-api).
+
+## Simulation de coût
+
+Hypothèse de dimensionnement, à recalibrer sur le pilote : **8 000 caractères FR** pour la première version d'une carte et **1 000 caractères FR modifiés** par restaurant et par mois. L'anglais est l'unique cible. Les scénarios « lancement » supposent que tous les restaurants démarrent le même mois. Les estimations excluent les relances, les taxes, les coûts d'infrastructure et toute autre consommation du crédit du compte. Le calcul Google utilise le tarif NMT public et le crédit entier disponible.
+
+| Restaurants | Caractères lancement / mois suivant | Azure F0 lancement / suite, avant plafonds Bento | Google NMT lancement / suite | Consommation de l'essai DeepL au lancement |
+|---|---:|---|---|---|
+| 1 | 9 000 / 1 000 | 0 USD / 0 USD | 0 USD / 0 USD | 0,9 % |
+| 20 | 180 000 / 20 000 | 0 USD / 0 USD | 0 USD / 0 USD | 18 % |
+| 100 | 900 000 / 100 000 | 0 USD / 0 USD | 8 USD / 0 USD | 90 % |
+| 250 | 2 250 000 / 250 000 | Quota gratuit insuffisant / 0 USD | 35 USD / 0 USD | Quota total insuffisant |
+
+**Plafonds proposés pour le pilote** — 15 000 caractères envoyés par restaurant et par mois et 1,5 million pour Bento par mois, avec alerte à 80 % du plafond global. Ces seuils couvrent l'hypothèse de 9 000 caractères par lancement et laissent une marge sous l'offre F0. Ajuster à partir du volume observé et du compteur fournisseur. Réserver le volume avant envoi pour les appels concurrents, compter chaque tentative qui peut avoir été facturée et limiter les relances. En cas d'écart de compteur, appliquer la limite la plus proche. Au plafond, afficher l'état dans l'éditeur, garder la correction manuelle ouverte et donner la date de reprise quand elle est connue. Une montée en gamme ferait l'objet d'un nouvel arbitrage.
+
+## Corpus fictif et protocole de qualité
+
+Les versions EN ci-dessous sont des références de lecture rédigées pour l'étude. Les sorties d'API restent à recueillir sur le même corpus avec l'offre envisagée. Une variante anglaise fidèle est acceptable.
+
+| Champ | FR à soumettre | EN de référence | Vérification |
+|---|---|---|---|
+| Catégorie | À partager | To share | Catégorie de plats et non verbe d'interface |
+| Plat avec nom régional | Œufs en meurette, sauce au vin rouge | Eggs en meurette with red wine sauce | « Meurette » identifiable et vin rouge explicite |
+| Plat ambigu | Bavette à l'échalote | Flank steak with shallots | Coupe de viande intelligible |
+| Plat avec cuisson | Magret de canard rosé, jus au thym | Duck breast served pink, with thyme jus | Cuisson et sauce conservées |
+| Dessert | Moelleux au chocolat, cœur coulant | Chocolate fondant with a molten centre | Texture intelligible, deux qualités préservées |
+| Formule, champ descriptif | Une entrée et un plat au choix. Dessert en supplément. | Choose one starter and one main. Dessert costs extra. | Deux éléments compris, dessert clairement payant |
+| Mention explicite | Peut contenir des traces de fruits à coque. | May contain traces of tree nuts. | Incertitude et ingrédient préservés. Aucun tag déduit |
+| Préparation | Sauce servie à part sur demande. | Sauce served on the side on request. | Condition « sur demande » conservée |
+| Information pratique | Fermeture exceptionnelle lundi soir. | Exceptionally closed on Monday evening. | Soir conservé. Un horaire structuré resterait hors traduction |
+| Plat révisé | Soupe de courge → Soupe de courge et gingembre | Pumpkin soup → Pumpkin and ginger soup | Une correction EN existante demeure visible et signalée à revoir après publication du nouveau FR |
+
+Comparer les sorties sans nom de fournisseur dans la grille de lecture. Pour chaque champ, noter fidélité, clarté et vocabulaire, puis classer la sortie **utilisable**, **correction mineure** ou **erreur de sens**. Relever les corrections nécessaires, la latence et les erreurs de requête. Critère proposé avant ouverture du pilote : aucune erreur critique observée sur une mention sensible de ce corpus, puis vérifier sur une carte représentative. Une erreur critique inclut l'inversion d'une négation, la suppression d'une réserve ou l'ajout d'une affirmation alimentaire. La recette fournisseur porte sur le dispositif. Le restaurateur garde le comportement de publication automatique validé.
+
+## Flux, données et reprise
+
+- Envoyer uniquement les champs de texte éditorial à traduire, depuis le serveur, après sauvegarde par un propriétaire autorisé. Les prix, horaires structurés, coordonnées, URL, identifiants, états de disponibilité et tags restent hors requête. Les libellés d'interface et de tags ont leur propre traduction FR/EN. Renseigner explicitement la langue source FR. Garder les identifiants de traitement techniques hors du texte envoyé.
+- Enregistrer localement la version source, langue cible, provenance, état et résultat par champ. Réutiliser une traduction pour le même champ et la même version. Une mise à jour de prix, de photo ou de disponibilité ne déclenche aucun nouvel appel. La consultation publique lit les valeurs stockées.
+- Au changement de FR, traduire la nouvelle version éditoriale en tâche différée pour les champs sans correction. Si un anglais corrigé existe, le conserver et le signaler à revoir conformément à [O02](11-journal-decisions.md#arbitrages-prep-02b). Le restaurateur peut confirmer, modifier ou demander explicitement une nouvelle proposition avant de remplacer sa correction. Un résultat automatique tardif est appliqué uniquement si la version FR traitée est encore pertinente et si la correction n'a pas changé pendant l'appel.
+- Sur erreur temporaire, appliquer quelques relances espacées et dédupliquées pour la version courante. Sur quota épuisé ou erreur de configuration, suspendre les relances et présenter une action adaptée. Lorsqu'une version publique manque d'anglais, afficher son français avec indication de langue. Les corrections manuelles et les traductions déjà utilisées restent disponibles. Journaliser les états, volumes et erreurs techniques sans contenu de carte ni clés.
+- Avant d'envoyer du contenu réel, vérifier les conditions de l'offre, le traitement régional et les champs transmis, y compris les brouillons. Une indisponibilité durable peut déclencher une revue du fournisseur. Le résultat stocké et la correction manuelle restent utilisables pendant la transition.
+
+**Choix soumis** — Azure Translator F0, endpoint Europe sous réserve d'éligibilité, pour un pilote avec les plafonds Bento proposés. Valider le fournisseur et les seuils maintenant, puis mesurer la qualité et vérifier la configuration pendant un lot autorisé. Voir [ADR 0002](adr/0002-traduction-fr-en.md).
