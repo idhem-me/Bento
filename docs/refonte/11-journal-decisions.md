@@ -26,6 +26,7 @@ Date de mise à jour : 16 novembre 2026. Source des validations : réponses expl
 | D18 | O03 · Fournisseur et plafonds de traduction | Azure Translator F0 pour le pilote ; 15 000 caractères mensuels par restaurant, 1,5 million au total et alerte à 80 % | [Validé le 16 novembre 2026](adr/0002-traduction-fr-en.md) | Éligibilité, endpoint Europe et qualité à vérifier avant ouverture |
 | D19 | O04 · Socle, implantation et publication | Next.js/Node, Supabase neuf, `apps/bento-v1/`, Hostinger si compatible et activation atomique de la version publique | [Validé le 16 novembre 2026](adr/0003-socle-v1.md) | Confirmer forfait, SMTP et sauvegarde ; création après GATE-DEV/H1-DB |
 | D20 | O07 · Référence UI et recette du pilote | shadcn/ui Base UI/Nova, clair et sombre communs, cible WCAG 2.2 AA et usage exclusif des design tokens pour les styles | [Validé le 16 novembre 2026](06-design-system.md) | Revue des styles et recette manuelle et automatisée sur l'application ; objectifs de succès à préciser d'après le pilote |
+| D21 | GATE-DEV · Autorisation du premier lot | Socle et migrations dans `apps/bento-v1/`, avec recette locale sur données fictives | [Autorisé le 16 novembre 2026](09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) | Les parcours fonctionnels, le provisionnement et les actions distantes suivent leurs lots |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
 

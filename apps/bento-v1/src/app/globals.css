@@ -1,0 +1,40 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --color-scheme: light;
+  --font-body: system-ui, sans-serif;
+  --text-body: 1rem;
+  --text-heading: 2rem;
+  --weight-heading: 700;
+  --leading-body: 1.5;
+  --space-none: 0;
+  --space-page: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --foreground: #fafafa;
+    --color-scheme: dark;
+  }
+}
+
+body {
+  margin: var(--space-none);
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: var(--color-scheme);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+main {
+  padding: var(--space-page);
+}
+
+h1 {
+  margin: var(--space-none);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
+}

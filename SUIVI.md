@@ -8,16 +8,16 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 
 - **Objectif** : carte numérique FR/EN pour petits restaurants, UX prioritaire, responsive et accessible, sans personnalisation graphique.
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
-- **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
-- **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : aucun. PREP-06 est documentée. L'autorisation du premier lot applicatif local attend la décision du propriétaire.
-- **Git** : arbre propre au départ sur `a666276`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
+- **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
+- **Autorisé actuellement** : premier lot H1-DB local, dépendances du sous-projet, migrations locales et documentation. Les lots fonctionnels et distants suivent leurs propres autorisations.
+- **Travail en cours** : aucun dans le lot H1-DB local. Le socle et la recette PostgreSQL sont livrés ; l'essai via Auth et l'API Supabase complète reste à faire.
+- **Git** : arbre propre au départ sur `162a894`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Prochain jalon — GATE-DEV — EN ATTENTE DE VALIDATION
+## Prochaine étape — Recette Supabase intégrée et découpage H1
 
-**Lot à autoriser** — [H1-DB local](docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev). Initialiser `apps/bento-v1/`, poser et rejouer les migrations de base sur une base locale neuve et vérifier le cloisonnement avec des fixtures fictives.
+**Livré** — [Socle H1-DB local](apps/bento-v1/README.md), migration initiale et deux tests SQL sur base PostgreSQL neuve.
 
-**Reprise** — Attendre l'autorisation explicite de modifier le sous-projet, ses dépendances et ses migrations locales. Consulter la [procédure d'exploitation](docs/refonte/14-pilote-et-mise-en-service.md) pour les jalons futurs. Le provisionnement distant, le DNS et les autres actions externes suivent les autorisations propres à leurs lots.
+**Reprise** — Rejouer la migration via la CLI quand un moteur compatible est disponible et vérifier Auth et la lecture publique via l'API Supabase. Découper et soumettre à autorisation le premier parcours H1 de gestion de carte selon le [backlog](docs/refonte/09-backlog-execution.md).
 
 ## Plan global et file de travail
 
@@ -38,8 +38,8 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-04 | Concevoir socle neuf et matrice de reprise | TERMINÉE | [ADR 0003](docs/refonte/adr/0003-socle-v1.md) accepté ; hébergement à vérifier en PREP-06 |
 | PREP-05 | Définir référence UI et critères d'accessibilité | TERMINÉE | [Référence et recette](docs/refonte/06-design-system.md) validées en D20 ; usage exclusif des design tokens |
 | PREP-06 | Préparer pilote et exploitation | TERMINÉE | [Procédure](docs/refonte/14-pilote-et-mise-en-service.md) et relevé DNS ; répétition à faire avant ouverture |
-| GATE-DEV | Valider conception et premier lot applicatif | EN ATTENTE DE VALIDATION | Autorisation explicite attendue pour [H1-DB local](docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) |
-| H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début local après GATE-DEV ; schéma rejouable et accès vérifiés avant répétition distante autorisée |
+| GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
+| H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; H1-DB avant les parcours persistants ; découper en tickets avant exécution |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
@@ -169,6 +169,14 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Preuve DNS publique à 20 h 06 (Paris) : NS `cosmos.dns-parking.com` et `nova.dns-parking.com`, NXDOMAIN pour `bento.mtmd.fr` en A sur les deux serveurs. Forfait, accès hPanel, capacité Supabase, SMTP, sauvegarde et restauration à vérifier avant ouverture. Aucune console privée consultée, aucune ressource modifiée.
 - Vérifications : 74 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées et diff documentaire vérifié. Node 24.13.1 disponible ; CLI Docker et Supabase non trouvées sur le PATH, Docker Desktop absent de l'emplacement Windows standard. Confirmer l'environnement de test local au démarrage de H1-DB.
 - Prochaine action : obtenir l'autorisation de H1-DB local. La mise en service et le pilote sont préparés sur le papier et restent à exécuter dans leurs lots.
+
+### 2026-11-16 — H1-DB — Socle et base V1 locaux
+
+- Autorisation : le propriétaire accepte le premier lot local, consigné en D21. Référence de départ `162a894`.
+- Fait : sous-projet Next.js 16.4.6 et TypeScript strict, première page utilisant les design tokens, configuration Supabase locale, migration identité/restaurant/catégorie/plat et publication, fixtures et recette SQL. Le code historique reste dans ses dossiers. Voir le [README de V1](apps/bento-v1/README.md).
+- Preuves : installation depuis le verrou, lint et build réussis ; page de production locale HTTP 200. Deux tests PostgreSQL embarqués passent, dont le rejeu sur base vide, l'isolation A/B et du public, les refus de mutations privilégiées et la conservation du prix après republication.
+- Limite : la CLI Supabase 3.2.0 démarre, mais `supabase start` échoue faute de Docker ou Podman. Les tests modélisent la session Auth et les rôles SQL ; Auth/JWT et l'exposition PostgREST restent à vérifier avec la pile complète. Aucun service distant activé.
+- Suite : recette de la pile complète dès qu'un moteur compatible est disponible et préparation du premier parcours H1. Lot H1-DB enregistré localement.
 
 ### Format des prochaines entrées
 
