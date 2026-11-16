@@ -32,6 +32,12 @@ npx supabase db reset --local
 
 Le premier reset rejoue le schéma seul. Le second recrée cette base locale et charge les fixtures. L'API utilise le port 55321, PostgreSQL le 55322, Studio le 55323 et Mailpit le 55324. Le projet local est distinct de la configuration historique. Pour stocker l'état de la CLI dans le sous-projet, définir `SUPABASE_HOME` vers le dossier ignoré `.supabase-local/` avec un chemin absolu.
 
+### Recette Auth et API
+
+Sur la pile locale jetable, exécuter `npx supabase status` et renseigner `BENTO_LOCAL_SUPABASE_PUBLISHABLE_KEY` avec la valeur **Publishable**, puis lancer `npm run test:supabase`. La recette cible uniquement `http://127.0.0.1:55321`, sans suivre les redirections. Elle utilise l'inscription par e-mail sans confirmation de la configuration locale par défaut.
+
+Le scénario crée deux comptes fictifs et demande leurs sessions à Supabase Auth. Avec la clé publique et les JWT utilisateurs, il vérifie les lectures et écritures via PostgREST, la confidentialité du brouillon, les refus de publication, deux demandes concurrentes pour la même révision et le maintien du prix courant après republication. Les entrées fictives restent dans la pile jetable jusqu'au prochain reset local. Conserver le résultat de la recette sans copier de clés ou de JWT.
+
 ## Contrat de la première migration
 
 - L'identité vient de Supabase Auth. Le marchand crée un restaurant avec sa propre identité et gère seulement son catalogue. Le slug, le propriétaire et le pointeur de publication sont protégés par des privilèges de colonnes. Un plat appartient à une catégorie du même restaurant.

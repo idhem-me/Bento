@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:db": "node --test tests/db.test.mjs"
+    "test:db": "node --test tests/db.test.mjs",
+    "test:supabase": "node --test tests/supabase.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : premier lot H1-DB local, dépendances du sous-projet, migrations locales et documentation. Les lots fonctionnels et distants suivent leurs propres autorisations.
-- **Travail en cours** : aucun dans le lot H1-DB local. Le socle et la recette PostgreSQL sont livrés ; l'essai via Auth et l'API Supabase complète reste à faire.
-- **Git** : arbre propre au départ sur `162a894`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
+- **Travail en cours** : recette Auth/API écrite ; exécution en attente d'un moteur compatible. H1-01 est proposé et attend l'autorisation du propriétaire.
+- **Git** : arbre propre au départ sur `95fa301`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Prochaine étape — Recette Supabase intégrée et découpage H1
+## Prochaine étape — Recette intégrée et autorisation H1-01
 
-**Livré** — [Socle H1-DB local](apps/bento-v1/README.md), migration initiale et deux tests SQL sur base PostgreSQL neuve.
+**Livré** — [Test Auth et PostgREST](apps/bento-v1/README.md#recette-auth-et-api) avec deux comptes fictifs et scénario public, ainsi que le [mandat H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat).
 
-**Reprise** — Rejouer la migration via la CLI quand un moteur compatible est disponible et vérifier Auth et la lecture publique via l'API Supabase. Découper et soumettre à autorisation le premier parcours H1 de gestion de carte selon le [backlog](docs/refonte/09-backlog-execution.md).
+**Reprise** — Utiliser une machine avec un moteur compatible ou convenir de l'installation sur Windows, puis rejouer les migrations et lancer `npm run test:supabase`. Recueillir l'accord sur le périmètre H1-01 et le prix en EUR pour le pilote. Aucun chantier de déploiement n'est ouvert.
 
 ## Plan global et file de travail
 
@@ -41,6 +41,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; H1-DB avant les parcours persistants ; découper en tickets avant exécution |
+| H1-01 | Publier un premier plat | EN ATTENTE DE VALIDATION | [Mandat proposé](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) ; approbation du lot et devise pilote |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -177,6 +178,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Preuves : installation depuis le verrou, lint et build réussis ; page de production locale HTTP 200. Deux tests PostgreSQL embarqués passent, dont le rejeu sur base vide, l'isolation A/B et du public, les refus de mutations privilégiées et la conservation du prix après republication.
 - Limite : la CLI Supabase 3.2.0 démarre, mais `supabase start` échoue faute de Docker ou Podman. Les tests modélisent la session Auth et les rôles SQL ; Auth/JWT et l'exposition PostgREST restent à vérifier avec la pile complète. Aucun service distant activé.
 - Suite : recette de la pile complète dès qu'un moteur compatible est disponible et préparation du premier parcours H1. Lot H1-DB enregistré localement.
+
+### 2026-11-16 — H1-DB — Préparation de la recette intégrée
+
+- Fait : trois revues en parallèle (environnement, accès SQL/API, parcours). Ajout d'un test Auth/PostgREST pour deux propriétaires et un visiteur, limité à la pile jetable locale. Proposition H1-01 avec devises, erreurs, reprises et accessibilité à valider.
+- Preuve locale : Windows signale WSL absent ; Docker et Podman sont indisponibles. `test:supabase` atteint la tentative de connexion locale mais reçoit `ECONNREFUSED` avant toute requête Auth. La vérification intégrée reste à exécuter sur un moteur compatible. Aucun logiciel système installé, aucun environnement distant modifié.
+- Vérifications : lint, syntaxe du test d'intégration, deux tests SQL embarqués et 71 liens locaux réussis ; diff vérifié.
+- Prochaine action : confirmer l'environnement de recette et autoriser H1-01, dont l'EUR proposé pour le pilote.
 
 ### Format des prochaines entrées
 

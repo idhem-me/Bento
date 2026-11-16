@@ -12,9 +12,9 @@ Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96
 | DEFINE | Cadrage et arbitrages PREP-02B validés |
 | DESIGN | Maquettes textuelles disponibles ; socle technique validé en PREP-04 |
 | PRIORITIZE | Trajectoire qualitative provisoire |
-| DELIVERY | Aucun développement applicatif autorisé |
+| DELIVERY | Socle H1-DB local livré ; recette intégrée à exécuter et premier parcours proposé |
 
-L'autorisation actuelle porte sur l'organisation, la documentation et le retrait explicite des anciens outils Cursor/Claude/BMAD et skills hérités. Elle ne valide pas toutes les recommandations contenues dans les fichiers. La reconstruction à neuf avec reprise sélective est désormais décidée ; les sources applicatives présentes restent une référence, pas le nouveau socle.
+La reconstruction se fait dans `apps/bento-v1/` avec reprise sélective. Les sources historiques restent disponibles comme référence. La décision D21 autorise le socle H1-DB local. Le suivi précise les autorisations qui restent à recueillir.
 
 ## Ordre de lecture
 
@@ -30,7 +30,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Le fournisseur de traduction, le socle, la référence UI et sa recette sont validés. Les styles V1 utilisent exclusivement les design tokens. Le prochain jalon est l'autorisation du [premier lot applicatif local](09-backlog-execution.md#lot-initial-proposé-pour-gate-dev). L'offre Hostinger et le devenir des routes historiques restent à confirmer.
+Le fournisseur de traduction, le socle, la référence UI et sa recette sont validés. Les styles V1 utilisent exclusivement les design tokens. La [recette Auth et API](../../apps/bento-v1/README.md#recette-auth-et-api) et le [premier parcours H1-01](09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) sont prêts pour la suite. L'offre Hostinger et le devenir des routes historiques restent à confirmer.
 
 ## Sources de vérité
 
