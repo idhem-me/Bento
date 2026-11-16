@@ -1,6 +1,6 @@
 # Architecture, données et reconstruction
 
-**16 novembre 2026 · PREP-04 · Cible proposée.** La création d'une base neuve, la reconstruction avec reprise sélective et le domaine `bento.mtmd.fr` sont validés. La stack, l'emplacement et les contrats ci-dessous sont soumis au propriétaire dans l'[ADR 0003](adr/0003-socle-v1.md). Sources historiques lues à `ce602dc` et inchangées depuis l'audit sur `dde70cd` dans `src`, `supabase` et le manifeste.
+**16 novembre 2026 · PREP-04 · Cible acceptée.** Le propriétaire valide le socle, l'implantation et la frontière de publication dans l'[ADR 0003](adr/0003-socle-v1.md), en cohérence avec la base neuve, la reconstruction sélective et `bento.mtmd.fr`. Le forfait Hostinger et les détails d'exploitation restent à confirmer. Sources historiques lues à `ce602dc` et inchangées depuis l'audit sur `dde70cd` dans `src`, `supabase` et le manifeste.
 
 ## Architecture observée
 
@@ -89,6 +89,6 @@ Les catégories ci-dessous sont des propositions pour PREP-04. Toute reprise eff
 | Traductions | [Backfill historique](../../src/scripts/backfillEnglishTranslations.ts) | **Écarter** la copie FR vers EN comme génération ; **réécrire** en suivant l'ADR 0002 | Corpus, versions tardives, correction manuelle, panne, quota et reprise |
 | Fonctionnalités hors V1 | [Audit des routes et services](02-audit-existant.md) | **Écarter du build V1** commandes, Stripe, avis, temps réel et personnalisation graphique. Conserver les sources de référence | Inventaire des routes du build neuf, suivi séparé des éventuels déploiements historiques et décision O06 |
 
-## Décisions attendues
+## Validation et suite
 
-Valider l'architecture monolithique et l'emplacement `apps/bento-v1/`, le projet Supabase neuf et la priorité conditionnelle à Hostinger. Confirmer le forfait de l'hébergement avant d'arrêter la cible d'exploitation. L'[ADR 0003](adr/0003-socle-v1.md) propose également le contrat de publication et les preuves d'acceptation de H1-DB. PREP-05 et PREP-06 détailleront l'UI et la recette d'exploitation avant le jalon applicatif.
+L'[ADR 0003](adr/0003-socle-v1.md) consigne l'accord sur le socle, l'emplacement et le contrat de publication. Confirmer le forfait avant d'arrêter la cible d'exploitation. PREP-05 et PREP-06 détaillent l'UI et la recette d'exploitation avant le jalon applicatif.

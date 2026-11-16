@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : conception PREP-04 rédigée, architecture et implantation en attente de validation.
-- **Git** : arbre propre au départ sur `ce602dc`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
+- **Travail en cours** : PREP-05. Point de reprise : auditer la référence UI et établir la recette d'accessibilité.
+- **Git** : arbre propre au départ sur `c8a179f`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Prochain jalon — PREP-04 — EN ATTENTE DE VALIDATION
+## Tâche actuelle — PREP-05 — EN COURS
 
-**Livrables** — [Architecture, base vide et matrice de reprise](docs/refonte/05-architecture-et-donnees.md), [ADR 0003 proposé](docs/refonte/adr/0003-socle-v1.md).
+**Objectif** — Fixer une référence shadcn/ui vérifiable et préparer la recette UI et accessibilité.
 
-**Reprise** — Recueillir O04 sur Next.js/Node, projet Supabase neuf, sous-projet `apps/bento-v1/`, priorité à Hostinger si compatible et publication par version publique activée atomiquement. Après arbitrage, consigner la décision et passer à PREP-05. Vérifier le forfait, le SMTP et la restauration pendant la préparation d'exploitation.
+**Reprise** — Comparer les primitives historiques aux sources officielles et définir les tokens, les compositions de parcours et les preuves de recette.
 
 ## Plan global et file de travail
 
@@ -35,8 +35,8 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-02B | Valider parcours et règles ouvertes | TERMINÉE | [Arbitrages du 16 novembre](docs/refonte/11-journal-decisions.md#arbitrages-prep-02b), dont D17 |
 | PREP-01 | Qualifier permissions et risques réels | TERMINÉE | [Matrice statique et inventaire](docs/refonte/12-permissions-et-inventaire.md) ; permissions et volumes déployés à confirmer |
 | PREP-03 | Comparer traduction, qualité et coût | TERMINÉE | [ADR 0002](docs/refonte/adr/0002-traduction-fr-en.md) accepté ; vérification fournisseur à réaliser au lot autorisé |
-| PREP-04 | Concevoir socle neuf et matrice de reprise | EN ATTENTE DE VALIDATION | [ADR 0003](docs/refonte/adr/0003-socle-v1.md), choix propriétaire O04 |
-| PREP-05 | Définir référence UI et critères d'accessibilité | À FAIRE | PREP-02 ; référence shadcn et tokens à examiner |
+| PREP-04 | Concevoir socle neuf et matrice de reprise | TERMINÉE | [ADR 0003](docs/refonte/adr/0003-socle-v1.md) accepté ; hébergement à vérifier en PREP-06 |
+| PREP-05 | Définir référence UI et critères d'accessibilité | EN COURS | Inventaire historique, référence officielle, tokens et critères de recette |
 | PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée ; préparer DNS/HTTPS de `bento.mtmd.fr`, répétition et retour arrière |
 | GATE-DEV | Valider conception et premier lot applicatif | À FAIRE | Décision explicite du propriétaire ; aucune autorisation déduite de la roadmap |
 | H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début H1, après GATE-DEV et autorisation du lot ; schéma rejouable et accès vérifiés |
@@ -50,7 +50,7 @@ La [roadmap](docs/refonte/08-roadmap-et-priorisation.md) porte objectifs, effort
 
 ## Blocages et décisions ouvertes
 
-Restent à traiter : validation O04, compatibilité du forfait Hostinger, faisabilité du SMTP, qualité et région de la traduction, devenir des routes historiques. L'état déployé et les volumes sont à confirmer si un accès de lecture est disponible. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
+Restent à traiter : compatibilité du forfait Hostinger, faisabilité du SMTP, qualité et région de la traduction, devenir des routes historiques. L'état déployé et les volumes sont à confirmer si un accès de lecture est disponible. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
 
 ## Procédure de reprise et de mise à jour
 
@@ -145,6 +145,11 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Vérifications : 79 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées, diff documentaire vérifié.
 - Limites : offres vérifiées sur sources officielles. Forfait Hostinger, région du projet, SMTP, accès et restauration restent à vérifier. Aucun changement applicatif, aucune ressource créée, aucun test de runtime ni de migration effectué.
 - Prochaine action : recueillir O04, consigner l'arbitrage et passer à PREP-05. La création du sous-projet et de la base relève de GATE-DEV/H1-DB.
+
+### 2026-11-16 — PREP-04 — Validation par le propriétaire
+
+- Décision : socle Next.js/Node, Supabase neuf, sous-projet `apps/bento-v1/`, Hostinger si compatible et version publique activée atomiquement. Consigné en D19 et dans l'[ADR 0003](docs/refonte/adr/0003-socle-v1.md).
+- Reste : vérifier le forfait Hostinger et les conditions d'exploitation en PREP-06. La création du socle relève du lot initial autorisé. Point de reprise : PREP-05.
 
 ### Format des prochaines entrées
 

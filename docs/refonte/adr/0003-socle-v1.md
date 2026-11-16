@@ -1,7 +1,7 @@
 # ADR 0003 — Socle neuf et frontière de publication
 
 - Date — 16 novembre 2026.
-- Statut — Proposé, en attente de décision du propriétaire.
+- Statut — Accepté par le propriétaire le 16 novembre 2026.
 - Référence — O04 du [journal](../11-journal-decisions.md), [architecture et matrice PREP-04](../05-architecture-et-donnees.md).
 
 ## Contexte
@@ -17,7 +17,7 @@ D14 et D16 fixent la reconstruction sélective, la base neuve et le domaine `ben
 
 ## Décision
 
-En attente d'un accord sur les quatre propositions. Le forfait Hostinger, l'environnement SMTP, les sauvegardes et les modalités de recette restent à confirmer en PREP-06. La création du sous-projet et de la base neuve relève de l'autorisation du lot initial à GATE-DEV.
+Le propriétaire valide le socle Next.js/Node et Supabase neuf, le sous-projet `apps/bento-v1/`, la priorité à Hostinger sous réserve de compatibilité et la publication par version active. Le forfait Hostinger, l'environnement SMTP, les sauvegardes et les modalités de recette restent à confirmer en PREP-06. La création du sous-projet et de la base neuve relève de l'autorisation du lot initial à GATE-DEV.
 
 ## Conséquences et preuve de reprise
 

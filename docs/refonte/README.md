@@ -10,7 +10,7 @@ Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96
 |---|---|
 | DISCOVER | Audit statique initial disponible ; exécution et configuration réelle non vérifiées |
 | DEFINE | Cadrage et arbitrages PREP-02B validés |
-| DESIGN | Maquettes textuelles disponibles ; architecture technique proposée en PREP-04 |
+| DESIGN | Maquettes textuelles disponibles ; socle technique validé en PREP-04 |
 | PRIORITIZE | Trajectoire qualitative provisoire |
 | DELIVERY | Aucun développement applicatif autorisé |
 
@@ -30,7 +30,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Le fournisseur et les plafonds de traduction du pilote sont [validés](adr/0002-traduction-fr-en.md). Le [socle et la frontière de publication](adr/0003-socle-v1.md) sont soumis à validation. L'offre Hostinger et le devenir des routes historiques restent à confirmer.
+Le fournisseur et les plafonds de traduction du pilote ainsi que le socle et la frontière de publication sont validés. L'offre Hostinger et le devenir des routes historiques restent à confirmer. [Traduction](adr/0002-traduction-fr-en.md), [socle](adr/0003-socle-v1.md).
 
 ## Sources de vérité
 
