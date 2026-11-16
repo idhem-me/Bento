@@ -30,7 +30,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Le fournisseur de traduction et le socle sont validés. La référence UI et la recette d'accessibilité sont soumises à validation. L'offre Hostinger et le devenir des routes historiques restent à confirmer. [Traduction](adr/0002-traduction-fr-en.md), [socle](adr/0003-socle-v1.md), [référence UI](06-design-system.md).
+Le fournisseur de traduction, le socle, la référence UI et sa recette sont validés. Les styles V1 utilisent exclusivement les design tokens. L'offre Hostinger et le devenir des routes historiques restent à confirmer. [Traduction](adr/0002-traduction-fr-en.md), [socle](adr/0003-socle-v1.md), [référence UI](06-design-system.md).
 
 ## Sources de vérité
 

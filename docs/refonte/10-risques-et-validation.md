@@ -34,12 +34,12 @@ La [matrice PREP-01](12-permissions-et-inventaire.md) documente les règles du d
 | Filtres | Végétarien/végétalien déclarés, combinaison ET, aucun résultat, réinitialisation ; les plats masqués ne comptent pas ; aucune promesse allergène implicite |
 | Formules | Composition et prix compris ; absence de configurateur d'achat |
 | Traduction | Succès, attente, panne, quota, correction ; après publication d'un changement FR, anglais corrigé conservé avec signalement et accès au FR |
-| Accessibilité | Recette [PREP-05](06-design-system.md#matrice-de-recette-proposée) avec clavier, lecteur d'écran, zoom, reflow, contrastes, messages et authentification |
+| Accessibilité | Recette [PREP-05](06-design-system.md#matrice-de-recette) avec clavier, lecteur d'écran, zoom, reflow, contrastes, messages et authentification ; revue des styles par design tokens |
 | Responsive | Petit écran, ordinateur, tactile, longs textes FR/EN, images absentes, thèmes maintenus |
 | Résilience | Réseau lent/perdu, double action, expiration session, pas de faux succès |
 | Exploitation | Sauvegarde, restauration, erreurs utiles sans secrets, retour arrière |
 
-Cible proposée : WCAG 2.2 AA, avec contrôle humain en plus de l'automatisation. Ni shadcn ni un score d'outil ne prouvent une conformité totale.
+Cible validée : WCAG 2.2 AA, avec contrôle humain en plus de l'automatisation. La conformité se vérifie sur les parcours rendus.
 
 ## Exigences avant pilote externe
 

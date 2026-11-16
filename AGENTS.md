@@ -37,7 +37,7 @@ Lire le [tableau de bord](docs/refonte/README.md), le [cadrage](docs/refonte/01-
 
 - Référence : [shadcn-ui/ui](https://github.com/shadcn-ui/ui). Examiner composants officiels et version de référence avant migration.
 - Réutiliser variantes, états et patterns officiels ; ne pas réimplémenter un contrôle couvert sans justification.
-- Centraliser tokens et extensions. Aucun réglage restaurant de couleur, police ou disposition ; logo/photos restent du contenu.
+- Pour toute valeur de style de la V1, utiliser exclusivement les design tokens du référentiel, y compris dans les primitives importées. Déclarer les valeurs et les variantes de thème au même endroit et les consommer via les variables ou utilitaires qui les référencent. Aucun réglage restaurant de couleur, police ou disposition ; logo/photos restent du contenu.
 - Ne pas modifier arbitrairement src/components/ui/. Toute extension nécessaire est documentée, revue et validée dans le lot concerné.
 - Aucune bibliothèque UI concurrente sans nécessité démontrée.
 - La grille Bento ne doit pas contraindre la compréhension. Ne pas imposer colonnes ou esthétique japonisante au détriment de l'usage.

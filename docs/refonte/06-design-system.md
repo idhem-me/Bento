@@ -1,10 +1,10 @@
 # UX/UI et référentiel shadcn
 
-**16 novembre 2026 · PREP-05 · Référence et recette proposées.** Le [cadrage](01-cadrage-produit.md) valide une identité commune. Le restaurateur fournit nom, logo, photos et contenu. La disposition suit l'ordre de lecture des [parcours validés](04-parcours-ux.md), avec des colonnes seulement quand les contenus restent lisibles.
+**16 novembre 2026 · PREP-05 · Référence, thèmes et recette validés.** Le propriétaire demande l'usage exclusif des design tokens pour les styles de la V1. Le [cadrage](01-cadrage-produit.md) valide une identité commune. Le restaurateur fournit nom, logo, photos et contenu. La disposition suit l'ordre de lecture des [parcours validés](04-parcours-ux.md).
 
 ## Référence et inventaire
 
-**Référence proposée pour Bento V1** — shadcn/ui, famille Base UI, style **Nova** (`base-nova`), base neutre, variables CSS, Tailwind et icônes Lucide. Le commit officiel `e62c9435fff729a175f38983dee73b2cb4f6a069` est la référence fixe de comparaison de l'audit. Les pages officielles vivantes documentent les compositions et peuvent évoluer. Au premier lot autorisé, consigner la version exacte de la CLI et de Base UI, le preset et la révision des sources effectivement importées. Vérifier la compatibilité avant de choisir les versions et conserver le verrou de dépendances du sous-projet. [Révision officielle](https://github.com/shadcn-ui/ui/commit/e62c9435fff729a175f38983dee73b2cb4f6a069), [thématisation et exemple Nova](https://ui.shadcn.com/docs/theming), [Base UI par défaut](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default).
+**Référence retenue pour Bento V1** — shadcn/ui, famille Base UI, style **Nova** (`base-nova`), base neutre, variables CSS, Tailwind et icônes Lucide. Le commit officiel `e62c9435fff729a175f38983dee73b2cb4f6a069` est la référence fixe de comparaison de l'audit. Les pages officielles vivantes documentent les compositions et peuvent évoluer. Au premier lot autorisé, consigner la version exacte de la CLI et de Base UI, le preset et la révision des sources effectivement importées. Vérifier la compatibilité avant de choisir les versions et conserver le verrou de dépendances du sous-projet. [Révision officielle](https://github.com/shadcn-ui/ui/commit/e62c9435fff729a175f38983dee73b2cb4f6a069), [thématisation et exemple Nova](https://ui.shadcn.com/docs/theming), [Base UI par défaut](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default).
 
 **Confirmé dans l'historique à `c8a179f`.** La configuration déclare déjà Nova, base neutre, variables CSS et Lucide. Le verrou contient shadcn 4.2.0, Base UI 1.4.0, Vaul 1.1.2 et Sonner 2.0.7. L'inventaire couvre 22 fichiers UI, avec lecture ciblée des écarts utiles à la reprise. [Configuration](../../components.json), [verrou](../../package-lock.json), [primitives](../../src/components/ui).
 
@@ -18,7 +18,9 @@
 
 ## Tokens et extensions
 
-Une seule source de variables sémantiques pour la carte et la gestion dans la feuille globale du sous-projet. Les composants consomment ces variables à travers les utilitaires Tailwind. Proposition : Inter en famille commune, avec repli système, taille de lecture de départ à `1rem`, interligne courant de `1.5`, espacement partant de `0.25rem` et rayon principal de `0.625rem`. Prix alignables et lisibles, textes longs capables de revenir à la ligne, y compris dans les actions. Les tokens ci-dessous sont une palette de départ à comparer sur les premiers écrans. Le thème sombre reste une proposition de V1 à confirmer.
+Une seule source de design tokens consommée par la carte, la gestion et les primitives importées. Y définir couleurs de surface et d'état, typographie, espacements, tailles, seuils responsive, rayons, bordures, focus, ombres, opacités, couches et mouvement. Les valeurs brutes appartiennent aux définitions de tokens. Chaque usage passe par un nom sémantique, une variable ou un utilitaire Tailwind relié à un token du référentiel. Les modes clair et sombre changent les valeurs des mêmes tokens. Lors de la revue, rechercher les couleurs et mesures codées en dur, les classes arbitraires, les styles inline et les valeurs embarquées par les primitives ; corriger tout style visuel dont la valeur échappe au référentiel.
+
+Valeurs de départ à vérifier en rendu : Inter avec repli système, lecture à `1rem`, interligne courant `1.5`, unité d'espacement `0.25rem` et rayon principal `0.625rem`. Les prix restent alignables et lisibles, les textes longs peuvent revenir à la ligne jusque dans les actions.
 
 | Usage | Token | Clair | Sombre |
 |---|---|---|---|
@@ -45,7 +47,7 @@ Pour une différence propre à Bento, utiliser d'abord une composition hors des 
 | Carte publique et filtres | Liens d'ancre et titres de catégories. FieldSet avec deux Checkbox nommées pour les filtres. Annoncer le nombre de résultats sans retirer le focus. Le détail d'un plat disponible s'ouvre au clavier et au toucher. Le plat épuisé visible se lit dans la liste avec **Épuisé / Sold out** et l'ouverture est désactivée. Le plat masqué est absent de la navigation, des résultats et du décompte. Formules et infos utiles accessibles dans la même page. |
 | Langue, traduction et partage | Contrôle de langue compréhensible et état sélectionné. La page et les fragments dans l'autre langue portent la langue correspondante. Présenter FR et EN côte à côte seulement si la largeur le permet. Indiquer l'état de traduction et la correction à revoir en texte. Fournir un lien sélectionnable à côté de toute action de copie et du QR éventuel. |
 
-## Matrice de recette proposée
+## Matrice de recette
 
 Cible **WCAG 2.2 AA**, sur des parcours complets avec contrôle manuel et automatisé. Choisir des cartes fictives avec textes longs, prix variés, photos absentes et états de panne. Les critères ci-dessous sont prioritaires pour Bento, puis l'applicabilité des autres critères A et AA sera revue sur les écrans livrés. Consigner version du build, scénario, langue, thème, dimensions, navigateur, technologie d'assistance, attendu et résultat. [Recommandation W3C](https://www.w3.org/TR/WCAG22/).
 
@@ -60,4 +62,4 @@ Cible **WCAG 2.2 AA**, sur des parcours complets avec contrôle manuel et automa
 
 Automatiser les contrôles détectables de structure et d'accessibilité sur les écrans et états représentatifs. Garder les vérifications manuelles pour le focus, les annonces, la lecture et les interactions réelles. Un échec sur une action essentielle déclenche une correction puis un nouveau passage avant acceptation du parcours pour le pilote.
 
-**Arbitrage proposé** — Valider la référence Base UI/Nova, la recette WCAG 2.2 AA et le maintien des modes clair et sombre pour le pilote. La palette et la typographie sont des valeurs de départ à vérifier en rendu. Les vérifications d'application restent à réaliser dans le futur lot autorisé.
+**Validation du 16 novembre** — Base UI/Nova, modes clair et sombre, cible WCAG 2.2 AA et styles exclusivement pilotés par les design tokens. La palette et la typographie sont des valeurs de départ à vérifier en rendu. Les vérifications d'application restent à réaliser dans le futur lot autorisé.
