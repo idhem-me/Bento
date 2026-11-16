@@ -13,11 +13,19 @@ Les statuts et l'ordre courant sont uniquement dans [SUIVI.md](../../SUIVI.md). 
 | PREP-03 | Décider traduction et coût | Textes FR/EN, corrections, fournisseurs | Exemples de menus | Comparaison qualité/coût/données/échec ; règles de correction et ADR soumis |
 | PREP-04 | Définir socle neuf et reprise | Modèles, utilitaires, composants historiques | PREP-01/02/03 | Matrice reprendre/adapter/réécrire/écarter avec raisons ; architecture, emplacement et stratégie d'initialisation d'une base vide proposés |
 | PREP-05 | Fixer conformité UI | Référentiel shadcn, inventaire composants | PREP-02 | Référence identifiable, tokens et extensions centralisés, matrice accessibilité |
-| PREP-06 | Préparer pilote et exploitation | Usage, sauvegarde, restauration, logs, hébergement, DNS/HTTPS de `bento.mtmd.fr` | Architecture proposée | Scénarios, métriques, limites, procédure de bascule et de retour arrière, critères d'ouverture définis |
+| PREP-06 | Préparer pilote et exploitation | [Procédure pilote et mise en service](14-pilote-et-mise-en-service.md) | Architecture validée | Scénarios, métriques, limites, bascule et retour arrière documentés |
 
 Contraintes communes : lecture/analyse seulement sauf autorisation distincte ; aucun test destructif ou appel de traduction facturable sans périmètre autorisé. Pas de maquette avec DA par restaurant. Les preuves de permissions ne doivent contenir ni secret ni données sensibles. Aucun test applicatif réalisé pour préparer ces documents.
 
 Definition of Done des investigations : livrable lié, sources et limites identifiées, options/recommandation séparées de décision, questions restantes visibles. Une proposition technique n'est pas acceptée avant validation propriétaire.
+
+## Lot initial proposé pour GATE-DEV
+
+**H1-DB local** — Créer le sous-projet autonome `apps/bento-v1/` avec socle Next.js/TypeScript sous Node, son verrou de dépendances et l'outillage local Supabase. Poser les migrations versionnées de base pour identité, restaurant, catégorie, plat et première projection publique. Prévoir les politiques qui isolent les données par propriétaire et n'autorisent au public que la projection publiée. Préparer des données fictives séparées des migrations. Les autres modules entreront avec leurs parcours verticaux.
+
+**Périmètre d'autorisation soumis** — Fichiers et dépendances du sous-projet, migrations et vérifications uniquement sur une base locale isolée, documentation de reproduction. Le provisionnement distant, les comptes fournisseurs, DNS, services payants et migrations de données historiques relèvent de lots distincts. Les fichiers et scripts applicatifs historiques restent des références.
+
+**Recette de sortie** — Installation reproductible avec les versions retenues, lint et build du sous-projet, rejeu des migrations sur base vide, contrôle public et propriétaires A/B avec fixtures, vérification de la frontière de privilège et des refus attendus. Si un écran de base est nécessaire pour le build, ses styles utilisent les design tokens. Consigner les commandes et résultats. Médias, SMTP, traduction, ouverture et administration opérationnelle suivent des lots dédiés.
 
 ## Modèle pour chaque futur ticket de développement
 

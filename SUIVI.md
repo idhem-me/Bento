@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : PREP-06. Point de reprise : préparer le pilote, la mise en service et le retour arrière.
+- **Travail en cours** : aucun. PREP-06 est documentée. L'autorisation du premier lot applicatif local attend la décision du propriétaire.
 - **Git** : arbre propre au départ sur `a666276`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Tâche actuelle — PREP-06 — EN COURS
+## Prochain jalon — GATE-DEV — EN ATTENTE DE VALIDATION
 
-**Objectif** — Préparer la mise en service sur `bento.mtmd.fr`, la restauration, le retour arrière et le pilote.
+**Lot à autoriser** — [H1-DB local](docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev). Initialiser `apps/bento-v1/`, poser et rejouer les migrations de base sur une base locale neuve et vérifier le cloisonnement avec des fixtures fictives.
 
-**Reprise** — Vérifier les informations publiques sur le domaine et les fournisseurs. Rédiger la procédure et préciser les preuves nécessaires avant ouverture.
+**Reprise** — Attendre l'autorisation explicite de modifier le sous-projet, ses dépendances et ses migrations locales. Consulter la [procédure d'exploitation](docs/refonte/14-pilote-et-mise-en-service.md) pour les jalons futurs. Le provisionnement distant, le DNS et les autres actions externes suivent les autorisations propres à leurs lots.
 
 ## Plan global et file de travail
 
@@ -37,9 +37,9 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-03 | Comparer traduction, qualité et coût | TERMINÉE | [ADR 0002](docs/refonte/adr/0002-traduction-fr-en.md) accepté ; vérification fournisseur à réaliser au lot autorisé |
 | PREP-04 | Concevoir socle neuf et matrice de reprise | TERMINÉE | [ADR 0003](docs/refonte/adr/0003-socle-v1.md) accepté ; hébergement à vérifier en PREP-06 |
 | PREP-05 | Définir référence UI et critères d'accessibilité | TERMINÉE | [Référence et recette](docs/refonte/06-design-system.md) validées en D20 ; usage exclusif des design tokens |
-| PREP-06 | Préparer pilote et exploitation | EN COURS | Pilote, DNS/HTTPS, restauration et retour arrière |
-| GATE-DEV | Valider conception et premier lot applicatif | À FAIRE | Décision explicite du propriétaire ; aucune autorisation déduite de la roadmap |
-| H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début H1, après GATE-DEV et autorisation du lot ; schéma rejouable et accès vérifiés |
+| PREP-06 | Préparer pilote et exploitation | TERMINÉE | [Procédure](docs/refonte/14-pilote-et-mise-en-service.md) et relevé DNS ; répétition à faire avant ouverture |
+| GATE-DEV | Valider conception et premier lot applicatif | EN ATTENTE DE VALIDATION | Autorisation explicite attendue pour [H1-DB local](docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) |
+| H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début local après GATE-DEV ; schéma rejouable et accès vérifiés avant répétition distante autorisée |
 | H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; H1-DB avant les parcours persistants ; découper en tickets avant exécution |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
@@ -162,6 +162,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 
 - Décision : shadcn/ui Base UI/Nova, clair et sombre, cible WCAG 2.2 AA. Le propriétaire exige des styles exclusivement reliés aux design tokens, y compris dans les primitives importées. Consigné en D20, dans le [référentiel](docs/refonte/06-design-system.md) et dans les [consignes](AGENTS.md).
 - Reste : valider le rendu et les contrôles dans les lots applicatifs. Point de reprise : PREP-06.
+
+### 2026-11-16 — PREP-06 — Pilote et exploitation
+
+- Fait : procédures de recette, sauvegarde base et Storage, mise en service, critères d'arrêt et retour arrière, observations pilote et proposition de lot H1-DB local. Voir [procédure](docs/refonte/14-pilote-et-mise-en-service.md) et [mandat](docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev).
+- Preuve DNS publique à 20 h 06 (Paris) : NS `cosmos.dns-parking.com` et `nova.dns-parking.com`, NXDOMAIN pour `bento.mtmd.fr` en A sur les deux serveurs. Forfait, accès hPanel, capacité Supabase, SMTP, sauvegarde et restauration à vérifier avant ouverture. Aucune console privée consultée, aucune ressource modifiée.
+- Vérifications : 74 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées et diff documentaire vérifié. Node 24.13.1 disponible ; CLI Docker et Supabase non trouvées sur le PATH, Docker Desktop absent de l'emplacement Windows standard. Confirmer l'environnement de test local au démarrage de H1-DB.
+- Prochaine action : obtenir l'autorisation de H1-DB local. La mise en service et le pilote sont préparés sur le papier et restent à exécuter dans leurs lots.
 
 ### Format des prochaines entrées
 
