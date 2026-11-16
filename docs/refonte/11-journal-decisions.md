@@ -29,13 +29,15 @@ Date de consolidation : 14 novembre 2026. Source des validations : réponses exp
 
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
-| O01 | Brouillon et publication | Première publication explicite après aperçu ; détails à éprouver | À décider |
-| O02 | Source modifiée après correction EN | Conserver correction et signaler à revoir ; risque d'obsolescence versus écrasement | À décider |
+| O01 | Brouillon et publication | Première publication explicite après aperçu ; prix et disponibilité des plats déjà publiés modifiables en ligne ; publication groupée du contenu éditorial | Proposé le 16 novembre, à valider en PREP-02B |
+| O02 | Source modifiée après correction EN | Conserver la correction et signaler qu'elle est à revoir, dans l'éditeur et sur la page EN, avec accès au français | Proposé le 16 novembre, à valider en PREP-02B |
 | O03 | Fournisseur/quotas de traduction | Comparer qualité, coût, données et reprise ; stocker résultats | À étudier |
 | O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
-| O05 | Filtres, tags, contenu minimal | Jeu limité de valeurs déclarées et comportements compréhensibles | À décider |
+| O05 | Filtres, tags, contenu minimal | Végétarien/végétalien déclarés et cumulés avec ET ; minimum publiable composé du nom, d'une catégorie et d'un plat nommé avec prix valide | Proposé le 16 novembre, à valider en PREP-02B |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
+
+Les options et effets de O01, O02 et O05 sont détaillés dans les [parcours PREP-02A](04-parcours-ux.md#questions-pour-prep-02b).
 
 ## Arbitrages documentaires par rapport aux anciennes consignes
 
