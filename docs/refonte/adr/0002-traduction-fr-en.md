@@ -1,7 +1,7 @@
 # ADR 0002 — Traduction automatique FR/EN
 
 - Date — 16 novembre 2026.
-- Statut — Proposé, en attente de décision du propriétaire.
+- Statut — Accepté par le propriétaire le 16 novembre 2026.
 - Référence — O03 du [journal](../11-journal-decisions.md) et [comparatif PREP-03](../13-traduction-fr-en.md).
 
 ## Contexte et preuves
@@ -20,7 +20,7 @@ Commencer le pilote avec Azure Translator F0, texte standard FR vers EN et endpo
 
 ## Décision
 
-En attente de validation du fournisseur et des plafonds. La création de ressources et l'intégration relèvent du lot autorisé correspondant. Toute dépense ou montée en gamme requiert un arbitrage distinct.
+Le propriétaire valide Azure Translator F0 pour le pilote et les plafonds mensuels de 15 000 caractères par restaurant et 1,5 million au total, avec une alerte à 80 %. L'endpoint Europe reste à confirmer avec le compte du pilote. La création de ressources et l'intégration relèvent du lot autorisé correspondant. Toute dépense ou montée en gamme requiert un arbitrage distinct.
 
 ## Conséquences et validation
 

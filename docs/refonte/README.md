@@ -30,7 +30,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Le choix du fournisseur et des plafonds de traduction est [soumis à validation](adr/0002-traduction-fr-en.md). L'architecture, l'hébergement et l'exposition des routes hors V1 restent à étudier.
+Le fournisseur et les plafonds de traduction du pilote sont [validés](adr/0002-traduction-fr-en.md). L'architecture, l'hébergement et l'exposition des routes hors V1 restent à étudier.
 
 ## Sources de vérité
 

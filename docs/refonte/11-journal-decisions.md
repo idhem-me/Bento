@@ -23,6 +23,7 @@ Date de mise à jour : 16 novembre 2026. Source des validations : réponses expl
 | D15 | Conserver Cursor/Claude/BMAD/skills hérités ? | Réduire consignes concurrentes | Retrait explicitement demandé / Validé et réalisé | .cursor, .claude, .agents, _bmad, CLAUDE.md, skills-lock.json supprimés ; historique Git conservé |
 | D16 | Base et domaine de la V1 ? | Initialiser la base au début de H1 ; mettre le domaine en service après recette, avant le pilote | Base neuve et `bento.mtmd.fr` / Cibles validées par la demande du 14 novembre 2026 ; séquencement proposé | Stack, hébergement, éventuelle reprise et autorisations d'exécution à traiter aux jalons prévus |
 | D17 | Que voit le client pour un plat disponible ou épuisé ? | Disponible : détail cliquable sans mention de disponibilité. Épuisé : visible avec ouverture désactivée, ou masqué, au choix du restaurateur | Validé le 16 novembre 2026 ; remplace le traitement public de D03 | Tester les deux modes, la remise en disponibilité et l'exclusion des plats masqués des filtres |
+| D18 | O03 · Fournisseur et plafonds de traduction | Azure Translator F0 pour le pilote ; 15 000 caractères mensuels par restaurant, 1,5 million au total et alerte à 80 % | [Validé le 16 novembre 2026](adr/0002-traduction-fr-en.md) | Éligibilité, endpoint Europe et qualité à vérifier avant ouverture |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
 
@@ -41,7 +42,6 @@ Validés par le propriétaire le 16 novembre 2026. Voir les [parcours](04-parcou
 
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
-| O03 | Fournisseur et quotas de traduction | Azure Translator F0 pour le pilote, endpoint Europe à confirmer ; plafonds mensuels de 15 000 caractères par restaurant et 1,5 million au total, alerte à 80 % | [Proposé dans l'ADR 0002](adr/0002-traduction-fr-en.md), en attente de validation |
 | O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
