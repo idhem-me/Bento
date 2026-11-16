@@ -42,7 +42,7 @@ Validés par le propriétaire le 16 novembre 2026. Voir les [parcours](04-parcou
 
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
-| O04 | Stack, hébergement et emplacement du socle neuf | Comparer les options compatibles avec une base neuve et le domaine retenu en D16 | À décider |
+| O04 | Stack, hébergement, emplacement et frontière de publication | Next.js sous Node, Supabase neuf, sous-projet autonome dans le dépôt, Hostinger si compatible ; brouillon privé et version publique activée atomiquement | [Proposé dans l'ADR 0003](adr/0003-socle-v1.md), en attente de validation |
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
 | O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
 

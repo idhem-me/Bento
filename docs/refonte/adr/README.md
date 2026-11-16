@@ -8,5 +8,6 @@ Statuts : proposé, accepté par le propriétaire, remplacé. L'approbation docu
 
 - [0001 — Reconstruction avec reprise sélective](0001-reconstruction-selective.md) : accepté, décision explicite du propriétaire.
 - [0002 — Traduction automatique FR/EN](0002-traduction-fr-en.md) : accepté le 16 novembre 2026.
+- [0003 — Socle neuf et frontière de publication](0003-socle-v1.md) : proposé, en attente de décision du propriétaire.
 
-ADR à préparer après étude : stack/hébergement et emplacement du nouveau socle, données/accès et publication.
+Contrats à détailler après arbitrage : accès opérateur, opérations de publication et choix d'exploitation.
