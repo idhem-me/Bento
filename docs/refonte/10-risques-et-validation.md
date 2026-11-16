@@ -7,7 +7,7 @@ Statut : registre initial ; tests proposés, non exécutés. Les identifiants Ax
 | ID | Risque / preuve | Priorité | Réduction et preuve de clôture | Responsable |
 |---|---|---|---|---|
 | R01 | Élévation rôle possible A01 | P0 | Vérifier grants/colonnes ; test utilisateur ne pouvant changer son rôle | Architecte + QA |
-| R02 | Insertions et accès interboutiques A02/A04 | P0 | Tester accès direct données/médias avec deux comptes et public | Architecte + QA |
+| R02 | Insertions et accès interboutiques A02/A04 ; fichiers et métadonnées soumis à des droits distincts | P0 | Sur environnement isolé, vérifier accès aux données et fichiers avec deux comptes et public | Architecte + QA |
 | R03 | URL fetch non restreinte A03 | P0 si route exposée | Décider non-reprise/fermeture ou restriction vérifiée | Architecte |
 | R04 | Abus de routes publiques A05 | P0 si route exposée | Inventaire surfaces, protections et quotas ; absence d'exposition hors V1 | QA |
 | R05 | Paiement/commande incohérents A06–A09 | P0 si paiements réels, hors V1 cible | Ne pas reprendre ; contrôler exposition ; étude séparée V2 | PO + Architecte |
@@ -17,8 +17,11 @@ Statut : registre initial ; tests proposés, non exécutés. Les identifiants Ax
 | R09 | Onboarding trop long / filtres confus | P1 | Observation sans assistance et simplification | Designer + PM |
 | R10 | Conformité et exploitation supposées | P1 avant ouverture | Inventaire traitements, revue adaptée, restauration, support, alertes | QA + Business |
 | R11 | Reconstruction reproduisant l'ancien périmètre | P1 | Matrice de reprise limitée au cadrage | PM + Architecte |
+| R12 | Exposition de contenu privé si la lecture publique repose sur l'activité de la boutique et les seuls filtres d'interface | P0 avant ouverture V1 | Vérifier que seule la version publiée et ses médias sont accessibles au public, y compris hors interface | Architecte + QA |
 
 Retirer une fonction du menu ne ferme pas ses routes. La décision de reconstruire ne corrige pas automatiquement un service historique encore déployé. État du déploiement à confirmer.
+
+La [matrice PREP-01](12-permissions-et-inventaire.md) documente les règles du dépôt, les écarts pour la V1 et les preuves encore manquantes sur le déploiement.
 
 ## Matrice de validation proposée
 

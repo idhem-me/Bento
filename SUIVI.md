@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : aucun. PREP-02A et PREP-02B sont clôturées. Prochaine tâche prête : PREP-01.
-- **Git** : PREP-02A enregistré localement dans `614e583`. La mise à jour PREP-02B est documentée dans le commit de validation. La référence de suivi locale `origin/main` est à `8ced5cc`.
+- **Travail en cours** : aucun. Analyse documentaire PREP-01 livrée. Prochaine tâche prête : PREP-03.
+- **Git** : arbre propre au départ sur `72ed336`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Prochaine tâche — PREP-01 — PRÊTE
+## Prochaine tâche — PREP-03 — PRÊTE
 
-**Objectif** — Qualifier les permissions et les risques de l'existant utiles à la reprise sélective.
+**Objectif** — Comparer les solutions de traduction FR/EN pour la qualité, le coût, les quotas et le traitement des données.
 
-**Reprise** — Lire l'[audit](docs/refonte/02-audit-existant.md) et le [backlog PREP-01](docs/refonte/09-backlog-execution.md). Préparer la matrice d'accès à partir des sources et expliciter les vérifications réellement possibles. Consigner les accès ou preuves manquants sans tester la production.
+**Reprise** — Lire les [parcours validés](docs/refonte/04-parcours-ux.md), le [journal](docs/refonte/11-journal-decisions.md) et le [backlog PREP-03](docs/refonte/09-backlog-execution.md). Préparer des exemples de carte sans données personnelles et comparer les conditions publiées par les fournisseurs. Soumettre une recommandation au propriétaire avant intégration ou dépense.
 
 ## Plan global et file de travail
 
@@ -33,8 +33,8 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | LOG-01 | Installer ce suivi et protocole de reprise | TERMINÉE | SUIVI.md et consignes reliées ; liens et diff vérifiés |
 | PREP-02A | Préparer les parcours détaillés | TERMINÉE | [Livrable](docs/refonte/04-parcours-ux.md) ; proposition initiale `614e583` |
 | PREP-02B | Valider parcours et règles ouvertes | TERMINÉE | [Arbitrages du 16 novembre](docs/refonte/11-journal-decisions.md#arbitrages-prep-02b), dont D17 |
-| PREP-01 | Qualifier permissions et risques réels | PRÊTE | Sources disponibles ; signaler tout accès manquant sans tester la production |
-| PREP-03 | Comparer traduction, qualité et coût | À FAIRE | Exemples de menus et règles proposées ; choix final propriétaire |
+| PREP-01 | Qualifier permissions et risques réels | TERMINÉE | [Matrice statique et inventaire](docs/refonte/12-permissions-et-inventaire.md) ; permissions et volumes déployés à confirmer |
+| PREP-03 | Comparer traduction, qualité et coût | PRÊTE | Parcours validés ; préparer des exemples et soumettre le choix au propriétaire |
 | PREP-04 | Concevoir socle neuf et matrice de reprise | À FAIRE | PREP-01/02/03 ; schéma reproductible sur base vide, stack et emplacement à valider |
 | PREP-05 | Définir référence UI et critères d'accessibilité | À FAIRE | PREP-02 ; référence shadcn et tokens à examiner |
 | PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée ; préparer DNS/HTTPS de `bento.mtmd.fr`, répétition et retour arrière |
@@ -50,7 +50,7 @@ La [roadmap](docs/refonte/08-roadmap-et-priorisation.md) porte objectifs, effort
 
 ## Blocages et décisions ouvertes
 
-Restent à traiter avant développement : permissions déployées, fournisseur et quotas, stack et hébergement, emplacement du socle neuf et devenir des routes historiques. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
+Restent à traiter : fournisseur et quotas, stack et hébergement, emplacement du socle neuf et devenir des routes historiques. L'état historique déployé et les volumes sont à confirmer si un accès de lecture est disponible. La [matrice PREP-01](docs/refonte/12-permissions-et-inventaire.md) précise aussi la recette d'accès attendue pour le socle neuf. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
 
 ## Procédure de reprise et de mise à jour
 
@@ -119,6 +119,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Fait : règles reportées dans le cadrage, les parcours et les critères de recette. Le choix d'affichage reste à préciser quant à sa portée et à sa valeur initiale.
 - Vérifications : 57 liens locaux et leurs ancres éventuelles contrôlés, UTF-8 valide et `git diff --check` réussi. Changements limités à huit fichiers Markdown.
 - Prochaine action : PREP-01. Mise à jour au fil des lots et commits locaux demandés pour la proposition et sa validation.
+
+### 2026-11-16 — PREP-01 — Permissions et inventaire
+
+- Fait : [matrice public/propriétaires/admin](docs/refonte/12-permissions-et-inventaire.md), écarts pour la V1, candidats à la reprise et preuves attendues, à partir des sources à `72ed336`. Revue de l'identité, du catalogue, de la vitrine et des médias. Registre des risques complété.
+- Vérifications : 70 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées. Diff documentaire contrôlé avec `git diff --check`.
+- Reste : droits et volumes déployés à confirmer sur un éventuel accès de lecture. Aucun environnement Bento interrogé et aucun test d'accès effectué. Les recommandations sont à intégrer à PREP-04 et à la recette du socle neuf.
+- Prochaine tâche : PREP-03. Sauvegarde du lot dans le commit local PREP-01.
 
 ### Format des prochaines entrées
 

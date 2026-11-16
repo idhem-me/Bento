@@ -19,7 +19,7 @@ L'autorisation actuelle porte sur l'organisation, la documentation et le retrait
 ## Ordre de lecture
 
 1. [Mission](00-mission-et-gouvernance.md) et [cadrage](01-cadrage-produit.md).
-2. [Audit](02-audit-existant.md) et [risques/validation](10-risques-et-validation.md).
+2. [Audit](02-audit-existant.md), [permissions et inventaire PREP-01](12-permissions-et-inventaire.md), [risques et validation](10-risques-et-validation.md).
 3. [Journal](11-journal-decisions.md) et [discovery](03-discovery-et-hypotheses.md).
 4. [Parcours UX](04-parcours-ux.md), [architecture](05-architecture-et-donnees.md), [design system](06-design-system.md).
 5. [Business](07-business-model.md), [roadmap](08-roadmap-et-priorisation.md), [backlog](09-backlog-execution.md).
