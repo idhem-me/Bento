@@ -44,7 +44,7 @@ Validés par le propriétaire le 16 novembre 2026. Voir les [parcours](04-parcou
 | ID | Question | Options / recommandation provisoire | Statut |
 |---|---|---|---|
 | O06 | Sort des routes historiques hors V1 | Nouveau déploiement minimal ; fermeture vérifiée des surfaces non nécessaires | À concevoir et autoriser |
-| O07 | WCAG et seuils pilote | Cible WCAG 2.2 AA proposée ; mesures terrain avant seuils chiffrés | Proposition de validation |
+| O07 | Référence UI et recette du pilote | shadcn/ui Base UI/Nova, modes clair et sombre communs, cible WCAG 2.2 AA. Mesures terrain avant seuils chiffrés de succès produit | [Proposé dans PREP-05](06-design-system.md), en attente de validation |
 
 ## Arbitrages documentaires par rapport aux anciennes consignes
 

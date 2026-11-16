@@ -34,7 +34,7 @@ La [matrice PREP-01](12-permissions-et-inventaire.md) documente les règles du d
 | Filtres | Végétarien/végétalien déclarés, combinaison ET, aucun résultat, réinitialisation ; les plats masqués ne comptent pas ; aucune promesse allergène implicite |
 | Formules | Composition et prix compris ; absence de configurateur d'achat |
 | Traduction | Succès, attente, panne, quota, correction ; après publication d'un changement FR, anglais corrigé conservé avec signalement et accès au FR |
-| Accessibilité | Clavier, ordre/focus, noms accessibles, lecteur d'écran, zoom 200%/reflow, contrastes |
+| Accessibilité | Recette [PREP-05](06-design-system.md#matrice-de-recette-proposée) avec clavier, lecteur d'écran, zoom, reflow, contrastes, messages et authentification |
 | Responsive | Petit écran, ordinateur, tactile, longs textes FR/EN, images absentes, thèmes maintenus |
 | Résilience | Réseau lent/perdu, double action, expiration session, pas de faux succès |
 | Exploitation | Sauvegarde, restauration, erreurs utiles sans secrets, retour arrière |

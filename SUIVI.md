@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : conception préparatoire. Code historique conservé comme référence ; aucun nouveau socle créé.
 - **Autorisé actuellement** : documentation, analyse et préparation des parcours. Aucun développement applicatif, service payant, migration ou déploiement autorisé.
-- **Travail en cours** : PREP-05. Point de reprise : auditer la référence UI et établir la recette d'accessibilité.
+- **Travail en cours** : PREP-05 rédigée, référence UI et recette d'accessibilité en attente de validation.
 - **Git** : arbre propre au départ sur `c8a179f`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
 
-## Tâche actuelle — PREP-05 — EN COURS
+## Prochain jalon — PREP-05 — EN ATTENTE DE VALIDATION
 
-**Objectif** — Fixer une référence shadcn/ui vérifiable et préparer la recette UI et accessibilité.
+**Livrable** — [Référence shadcn/ui, tokens, compositions et matrice de recette](docs/refonte/06-design-system.md).
 
-**Reprise** — Comparer les primitives historiques aux sources officielles et définir les tokens, les compositions de parcours et les preuves de recette.
+**Reprise** — Recueillir O07 sur Base UI/Nova, les modes clair et sombre et la cible WCAG 2.2 AA. Consigner l'arbitrage, puis préparer PREP-06. La palette de départ, les versions importées et les parcours restent à vérifier dans le futur lot applicatif.
 
 ## Plan global et file de travail
 
@@ -36,7 +36,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-01 | Qualifier permissions et risques réels | TERMINÉE | [Matrice statique et inventaire](docs/refonte/12-permissions-et-inventaire.md) ; permissions et volumes déployés à confirmer |
 | PREP-03 | Comparer traduction, qualité et coût | TERMINÉE | [ADR 0002](docs/refonte/adr/0002-traduction-fr-en.md) accepté ; vérification fournisseur à réaliser au lot autorisé |
 | PREP-04 | Concevoir socle neuf et matrice de reprise | TERMINÉE | [ADR 0003](docs/refonte/adr/0003-socle-v1.md) accepté ; hébergement à vérifier en PREP-06 |
-| PREP-05 | Définir référence UI et critères d'accessibilité | EN COURS | Inventaire historique, référence officielle, tokens et critères de recette |
+| PREP-05 | Définir référence UI et critères d'accessibilité | EN ATTENTE DE VALIDATION | [Référence et recette PREP-05](docs/refonte/06-design-system.md), arbitrage O07 |
 | PREP-06 | Préparer pilote et exploitation | À FAIRE | Architecture proposée ; préparer DNS/HTTPS de `bento.mtmd.fr`, répétition et retour arrière |
 | GATE-DEV | Valider conception et premier lot applicatif | À FAIRE | Décision explicite du propriétaire ; aucune autorisation déduite de la roadmap |
 | H1-DB | Initialiser la base V1 neuve et isolée | À FAIRE | Début H1, après GATE-DEV et autorisation du lot ; schéma rejouable et accès vérifiés |
@@ -150,6 +150,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 
 - Décision : socle Next.js/Node, Supabase neuf, sous-projet `apps/bento-v1/`, Hostinger si compatible et version publique activée atomiquement. Consigné en D19 et dans l'[ADR 0003](docs/refonte/adr/0003-socle-v1.md).
 - Reste : vérifier le forfait Hostinger et les conditions d'exploitation en PREP-06. La création du socle relève du lot initial autorisé. Point de reprise : PREP-05.
+
+### 2026-11-16 — PREP-05 — Référence UI et recette d'accessibilité
+
+- Fait : inventaire de 22 fichiers historiques, lecture ciblée des écarts, référence shadcn/ui Base UI/Nova, tokens proposés, compositions FR/EN et recette WCAG 2.2 AA. Voir [design system](docs/refonte/06-design-system.md) et O07.
+- Vérifications : 28 paires de couleurs calculées sur fond uni, 69 liens locaux et ancres contrôlés, UTF-8 valide, aucun motif de secret parmi les signatures recherchées, diff Markdown vérifié.
+- Limites : calcul de contraste statique sur les couleurs proposées. Les contrastes rendus, les interactions tactiles, le clavier et les lecteurs d'écran restent à valider dans les lots applicatifs.
+- Prochaine action : recueillir O07 sur la référence, la recette et le maintien des deux thèmes. Consigner la réponse, puis passer à PREP-06.
 
 ### Format des prochaines entrées
 
