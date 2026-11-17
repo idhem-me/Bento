@@ -253,6 +253,11 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Interface : build de production, lint du code (fichiers temporaires de recette exclus) et Chromium sur données fictives passent. Vérifié pour les parcours H1-01 et H1-02, la navigation FR/EN, les modes clair et sombre, 320 px CSS, le tactile émulé, le clavier et axe-core. Dans Brave avec le Narrateur, l'erreur et le retour du focus au prix ont été observés, ainsi que les annonces de prix et de disponibilité enregistrés. Le correctif de focus maintient le bouton d'enregistrement accessible pendant la requête.
 - Reste : téléphone réel. La carte fictive est accessible en lecture seule sur le Wi-Fi du poste pour 20 minutes. Les deux langues et la feuille de style répondent, et la route de gestion renvoie 404. Attendre le retour de l'utilisateur avant de soumettre H1-02 à validation.
 
+### 2026-11-17 — H1-02 — Lien de recette mobile rétabli
+
+- Après expiration du serveur temporaire, le lien Wi-Fi renvoyait une connexion refusée. Next.js et Supabase répondaient toujours en local. Le serveur de la carte fictive a été relancé en lecture seule avec une durée d'une heure.
+- Contrôle sur le PC via l'adresse Wi-Fi : HTTP 200 pour la carte et la feuille de style en FR et EN, HTTP 404 pour la gestion. Réessayer dans le navigateur du téléphone sur le même Wi-Fi. Le résultat tactile reste à confirmer.
+
 ### Format des prochaines entrées
 
 Date (Europe/Paris), ID, objectif ; fait et fichiers ; vérifications réellement exécutées/résultats ; décisions ou blocages ; reste à faire et prochaine tâche ; état commit/push si pertinent. Ajouter chronologiquement sans effacer les preuves des sessions précédentes.
