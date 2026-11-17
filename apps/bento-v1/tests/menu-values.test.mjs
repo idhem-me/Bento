@@ -31,6 +31,7 @@ test("le suffixe de création produit un slug stable et compatible avec la base"
 test("la reprise après connexion n'accepte que les écrans de gestion du brouillon", () => {
   const id = "a4cc82cc-6b52-4eb9-bce4-88a171d7ee4a";
   assert.equal(manageReturnPath(`/manage/${id}/preview`), `/manage/${id}/preview`);
+  assert.equal(manageReturnPath(`/manage/${id}/service`), `/manage/${id}/service`);
   assert.equal(manageReturnPath("/manage/anything"), "/manage");
   assert.equal(manageReturnPath("//other.example"), "/manage");
   assert.equal(manageReturnPath(`/manage/${id}?redirect=elsewhere`), "/manage");

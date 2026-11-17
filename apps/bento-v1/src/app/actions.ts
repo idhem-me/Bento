@@ -5,14 +5,15 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient, getSupabaseUser, isSupabaseConfigured } from "@/lib/supabase";
 import { getText, parseDraft, validName, type FormState, type Problem } from "@/lib/draft-form";
-import { isLocale } from "@/lib/locale";
-import { manageReturnPath, restaurantSlug, uuidPattern } from "@/lib/menu-values";
+import { isLocale, type Locale } from "@/lib/locale";
+import { manageReturnPath, parseEuroPrice, restaurantSlug, uuidPattern } from "@/lib/menu-values";
 
 function revalidateMenu(locale: string, restaurantId: string) {
   const draftPath = `/${locale}/manage/${restaurantId}`;
   revalidatePath(`/${locale}/manage`);
   revalidatePath(draftPath);
   revalidatePath(`${draftPath}/preview`);
+  revalidatePath(`${draftPath}/service`);
   revalidatePath("/[locale]/menu/[slug]", "page");
 }
 
@@ -94,7 +95,7 @@ export async function createRestaurant(
   redirect(`/${locale}/manage/${id}`);
 }
 
-type EditorTarget = { restaurant: string; category: string | null; dish: string | null; revision: number };
+type EditorTarget = { restaurant: string; category: string | null; dish: string | null; revision: number; price: number | null };
 
 export async function saveDish(
   locale: string, target: EditorTarget, _state: FormState, form: FormData,
@@ -105,7 +106,7 @@ export async function saveDish(
   const session = await connect();
   if (session.problem) return { problem: session.problem };
   try {
-    const { error } = await session.client.rpc("save_first_dish", {
+    const { error } = await session.client.rpc("save_first_dish_checked", {
       target_restaurant: target.restaurant,
       target_category: target.category,
       target_dish: target.dish,
@@ -116,6 +117,7 @@ export async function saveDish(
       dish_price_cents: input.price,
       new_slug: null,
       expected_revision: target.revision,
+      expected_price_cents: target.price,
     });
     if (error) {
       const problem: Problem = error.code === "40001" ? "stale" :
@@ -127,6 +129,76 @@ export async function saveDish(
   }
   revalidateMenu(locale, target.restaurant);
   redirect(`/${locale}/manage/${target.restaurant}?saved=1`);
+}
+
+type ServiceTarget = { restaurant: string } & (
+  { kind: "price"; dish: string; current: number } |
+  { kind: "availability"; dish: string; current: boolean } |
+  { kind: "visibility"; current: boolean }
+);
+
+function serviceChange(locale: Locale, target: ServiceTarget, form: FormData) {
+  const restaurant = { target_restaurant: target.restaurant };
+  if (target.kind === "price") {
+    const value = parseEuroPrice(getText(form, "price"), locale);
+    if (value === null) return { problem: "invalidPrice", field: "price" } as const;
+    return {
+      rpc: "update_dish_price", field: "price_cents", value,
+      args: { ...restaurant, target_dish: target.dish, expected_price_cents: target.current, new_price_cents: value },
+    } as const;
+  }
+  if (target.kind === "availability") {
+    const value = !target.current;
+    return {
+      rpc: "update_dish_availability", field: "is_available", value,
+      args: { ...restaurant, target_dish: target.dish, expected_available: target.current, new_available: value },
+    } as const;
+  }
+  const option = getText(form, "soldOutVisibility");
+  if (option !== "show" && option !== "hide") return { problem: "invalidVisibility" } as const;
+  const value = option === "show";
+  return {
+    rpc: "update_sold_out_visibility", field: "show_sold_out", value,
+    args: { ...restaurant, expected_show_sold_out: target.current, new_show_sold_out: value },
+  } as const;
+}
+
+export async function updateService(
+  locale: string, target: ServiceTarget, _state: FormState, form: FormData,
+): Promise<FormState> {
+  if (!isLocale(locale) || !uuidPattern.test(target.restaurant) ||
+    ("dish" in target && !uuidPattern.test(target.dish))) return { problem: "denied" };
+
+  const change = serviceChange(locale, target, form);
+  if (change.problem) return change;
+  const session = await connect();
+  if (session.problem) return { problem: session.problem };
+  let updated = false;
+  try {
+    const { data, error } = await session.client.rpc(change.rpc, change.args);
+    if (error?.code === "42501") return { problem: "denied" };
+    if (error?.code === "40001") return { problem: "staleService" };
+    updated = !error && data === true;
+  } catch {
+    // Verify the actual state before offering a retry after an interrupted request.
+  }
+
+  if (!updated) {
+    try {
+      const query = "dish" in target
+        ? session.client.from("dishes").select(change.field).eq("restaurant_id", target.restaurant)
+          .eq("id", target.dish).is("archived_at", null)
+        : session.client.from("restaurants").select(change.field).eq("owner_id", session.user.id)
+          .eq("id", target.restaurant);
+      const { data, error } = await query.maybeSingle<Record<string, number | boolean>>();
+      updated = !error && data?.[change.field] === change.value;
+    } catch {
+      // The outcome remains unknown if the read also failed.
+    }
+  }
+  if (!updated) return { problem: "unknownService" };
+  revalidateMenu(locale, target.restaurant);
+  return { updated: true };
 }
 
 export async function publishDraft(

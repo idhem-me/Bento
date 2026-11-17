@@ -4,7 +4,7 @@ import { saveDish } from "@/app/actions";
 import { DraftForm } from "@/components/forms";
 import { Notice, Shell } from "@/components/shell";
 import { loadPrivateDraft } from "@/lib/private-draft";
-import { isLocale, text } from "@/lib/locale";
+import { isLocale, serviceText, text } from "@/lib/locale";
 import { editEuroPrice, uuidPattern } from "@/lib/menu-values";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +30,10 @@ export default async function DraftPage({
   const { restaurant, categories } = result.draft;
   const category = categories.find((entry) => entry.dishes.length > 0) ?? categories[0];
   const dish = category?.dishes[0];
-  const target = { restaurant: restaurant.id, category: category?.id ?? null, dish: dish?.id ?? null, revision: restaurant.draft_revision };
+  const target = {
+    restaurant: restaurant.id, category: category?.id ?? null, dish: dish?.id ?? null,
+    revision: restaurant.draft_revision, price: dish?.price_cents ?? null,
+  };
   const { saved } = await searchParams;
   const isSaved = saved === "1" && Boolean(dish);
   return (
@@ -47,7 +50,10 @@ export default async function DraftPage({
           initial={{ restaurantName: restaurant.name, category: category?.name ?? "", dish: dish?.name ?? "",
             description: dish?.description ?? "", price: dish ? editEuroPrice(dish.price_cents, locale) : "" }}
         />
-        {dish ? <p><Link className="button-secondary" href={`${href}/preview`}>{copy.savedPreview}</Link></p> : null}
+        {dish ? <div className="row">
+          <Link className="button-secondary" href={`${href}/preview`}>{copy.savedPreview}</Link>
+          <Link className="link" href={`${href}/service`}>{serviceText[locale].title}</Link>
+        </div> : null}
       </section>
     </Shell>
   );

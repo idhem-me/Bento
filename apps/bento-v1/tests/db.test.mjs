@@ -14,6 +14,7 @@ const restaurantA = "00000000-0000-4000-8000-000000000101";
 const restaurantB = "00000000-0000-4000-8000-000000000102";
 const categoryA = "00000000-0000-4000-8000-000000000201";
 const dishA = "00000000-0000-4000-8000-000000000301";
+const otherDishOfA = "00000000-0000-4000-8000-000000000303";
 
 async function createDatabase(t) {
   const db = await PGlite.create();
@@ -171,7 +172,7 @@ test("publication projects the selected draft and preserves live prices", async 
 });
 
 
-function saveFirstDish(query, overrides = {}) {
+function saveFirstDish(query, overrides = {}, checked = false) {
   const input = {
     restaurant: null,
     category: null,
@@ -183,10 +184,11 @@ function saveFirstDish(query, overrides = {}) {
     price: 600,
     slug: "cafe-local",
     expectedRevision: null,
+    expectedPrice: null,
     ...overrides,
   };
 
-  return query("select public.save_first_dish($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) as id", [
+  const params = [
     input.restaurant,
     input.category,
     input.dish,
@@ -197,7 +199,12 @@ function saveFirstDish(query, overrides = {}) {
     input.price,
     input.slug,
     input.expectedRevision,
-  ]);
+  ];
+  if (checked) {
+    return query("select public.save_first_dish_checked($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) as id",
+      [...params, input.expectedPrice]);
+  }
+  return query("select public.save_first_dish($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) as id", params);
 }
 
 test("first-dish save creates a complete private draft or rolls back together", async (t) => {
@@ -298,4 +305,104 @@ test("first-dish save preserves ownership, parent IDs and revision conflicts", a
     (await owner("select id from public.dishes where restaurant_id = $1", [partialRestaurant])).rows.length,
     1,
   );
+});
+
+test("service updates affect only the active publication and preserve its revision", async (t) => {
+  const db = await createDatabase(t);
+  const anonymous = asRole(db, "anon");
+  const owner = asRole(db, "authenticated", ownerA);
+  const otherOwner = asRole(db, "authenticated", ownerB);
+  const service = asRole(db, "service_role", ownerA);
+  const price = (query, expected, next) => query("select public.update_dish_price($1,$2,$3,$4) as ok",
+    [restaurantA, dishA, expected, next]);
+  const available = (query, dish, expected, next) => query("select public.update_dish_availability($1,$2,$3,$4) as ok",
+    [restaurantA, dish, expected, next]);
+  const visibility = (query, expected, next) => query("select public.update_sold_out_visibility($1,$2,$3) as ok",
+    [restaurantA, expected, next]);
+  const liveIds = async (query) => (await query("select public.read_live_dish_ids($1) as ids", [restaurantA])).rows[0].ids;
+
+  assert.deepEqual(await liveIds(owner), []);
+  for (const denied of [anonymous, otherOwner, service]) {
+    await assert.rejects(() => liveIds(denied), { code: "42501" });
+    await assert.rejects(() => price(denied, 1400, 1500), { code: "42501" });
+    await assert.rejects(() => available(denied, dishA, true, false), { code: "42501" });
+    await assert.rejects(() => visibility(denied, true, false), { code: "42501" });
+  }
+  await assert.rejects(() => owner("update public.dishes set is_available = false where id = $1", [dishA]), { code: "42501" });
+  await assert.rejects(() => owner("update public.restaurants set show_sold_out = false where id = $1", [restaurantA]), { code: "42501" });
+  await assert.rejects(() => available(owner, "00000000-0000-4000-8000-000000000302", true, false), { code: "42501" });
+  await assert.rejects(() => price(owner, 1400, -1), { code: "23514" });
+  await assert.rejects(() => available(owner, dishA, null, false), { code: "22023" });
+  await assert.rejects(() => visibility(owner, true, null), { code: "22023" });
+
+  const initialRevision = await revision(owner);
+  await owner("select public.publish_menu($1, $2)", [restaurantA, initialRevision]);
+  assert.deepEqual(await liveIds(owner), [otherDishOfA, dishA]);
+  assert.deepEqual((await price(owner, 1400, 1500)).rows, [{ ok: true }]);
+  assert.deepEqual((await price(owner, 1400, 1500)).rows, [{ ok: true }]);
+  await assert.rejects(() => price(owner, 1400, 1600), { code: "40001" });
+  await available(owner, dishA, true, false);
+  await available(owner, dishA, true, false);
+  await assert.rejects(() => available(owner, dishA, true, true), { code: "40001" });
+  assert.equal(await revision(owner), initialRevision);
+  const visible = await publishedMenu(anonymous);
+  assert.equal(visible.categories[1].dishes[0].price_cents, 1500);
+  assert.equal(visible.categories[1].dishes[0].is_available, false);
+  assert.equal(visible.categories[0].dishes[0].is_available, true);
+
+  await visibility(owner, true, false);
+  await visibility(owner, true, false);
+  await assert.rejects(() => visibility(owner, true, true), { code: "40001" });
+  assert.deepEqual((await publishedMenu(anonymous)).categories.map(({ name }) => name), ["Entrées"]);
+  assert.deepEqual(await liveIds(owner), [otherDishOfA, dishA]);
+  await available(owner, otherDishOfA, true, false);
+  assert.deepEqual((await publishedMenu(anonymous)).categories, []);
+
+  const { rows: [newDish] } = await owner(
+    "insert into public.dishes (restaurant_id, category_id, name, price_cents) values ($1,$2,'Plat inédit',850) returning id",
+    [restaurantA, categoryA],
+  );
+  await available(owner, newDish.id, true, false);
+  assert.deepEqual((await publishedMenu(anonymous)).categories, []);
+  assert.ok(!(await liveIds(owner)).includes(newDish.id));
+  await owner("select public.publish_menu($1, $2)", [restaurantA, await revision(owner)]);
+  assert.ok((await liveIds(owner)).includes(newDish.id));
+  assert.deepEqual((await publishedMenu(anonymous)).categories, []);
+
+  await available(owner, dishA, false, true);
+  const restored = await publishedMenu(anonymous);
+  assert.deepEqual(restored.categories.map(({ name }) => name), ["Plats"]);
+  assert.equal(restored.categories[0].dishes[0].price_cents, 1500);
+  assert.equal(restored.categories[0].dishes[0].is_available, true);
+});
+
+test("checked editorial edits do not overwrite a newer service price", async (t) => {
+  const db = await createDatabase(t);
+  const owner = asRole(db, "authenticated", ownerA);
+  const otherOwner = asRole(db, "authenticated", ownerB);
+  const expectedRevision = await revision(owner);
+  const save = {
+    restaurant: restaurantA,
+    restaurantName: "Table du Parc",
+    category: categoryA,
+    dish: dishA,
+    dishName: "Risotto révisé",
+    description: "Champignons",
+    price: 1400,
+    slug: null,
+    expectedRevision,
+    expectedPrice: 1400,
+  };
+
+  await owner("select public.update_dish_price($1,$2,1400,1500)", [restaurantA, dishA]);
+  await assert.rejects(() => saveFirstDish(otherOwner, save, true), { code: "42501" });
+  await assert.rejects(() => saveFirstDish(owner, { ...save, price: 1600 }, true), { code: "40001" });
+  assert.equal(await revision(owner), expectedRevision);
+  await saveFirstDish(owner, save, true);
+  assert.deepEqual((await owner("select name, price_cents from public.dishes where id = $1", [dishA])).rows,
+    [{ name: "Risotto révisé", price_cents: 1500 }]);
+  const latest = { ...save, expectedRevision: await revision(owner) };
+  await saveFirstDish(owner, { ...latest, price: 1500 }, true);
+  await saveFirstDish(owner, { ...latest, expectedPrice: 1500, price: 1600 }, true);
+  assert.equal((await owner("select price_cents from public.dishes where id = $1", [dishA])).rows[0].price_cents, 1600);
 });

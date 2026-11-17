@@ -31,6 +31,9 @@ export const text = {
     stalePublish: "Le brouillon a changé. Vérifiez le nouvel aperçu avant de publier.",
     denied: "Cette action est indisponible avec votre compte.", unknownSave: "L’enregistrement n’a pas pu être confirmé. Vérifiez le brouillon avant de réessayer.",
     unknownPublish: "La publication n’a pas pu être confirmée. Rechargez la page pour vérifier son état avant de réessayer.",
+    invalidVisibility: "Choisissez comment afficher les plats épuisés.",
+    staleService: "La valeur a changé. Rechargez la page avant de refaire la modification.",
+    unknownService: "La modification n’a pas pu être confirmée. Rechargez la page pour vérifier la valeur avant de réessayer.",
   },
   en: {
     skip: "Skip to content", manage: "Manage my menu", language: "Language",
@@ -58,5 +61,31 @@ export const text = {
     stalePublish: "The draft has changed. Check the updated preview before publishing.",
     denied: "This action is unavailable to your account.", unknownSave: "Saving could not be confirmed. Check the draft before trying again.",
     unknownPublish: "Publication could not be confirmed. Reload the page to check before trying again.",
+    invalidVisibility: "Choose how to display sold-out dishes.",
+    staleService: "This value has changed. Reload the page before trying again.",
+    unknownService: "The change could not be confirmed. Reload the page to check the current value before trying again.",
+  },
+} as const;
+
+export const serviceText = {
+  fr: {
+    title: "Gérer pendant le service",
+    intro: "Le prix et la disponibilité des plats en ligne changent dès l’enregistrement.",
+    empty: "Enregistrez un premier plat dans le brouillon pour le gérer ici.",
+    live: "En ligne", draft: "Brouillon", available: "Disponible", soldOut: "Épuisé",
+    savePrice: "Enregistrer le prix", markSoldOut: "Marquer épuisé", restore: "Remettre disponible",
+    visibility: "Affichage des plats épuisés", show: "Afficher sans ouvrir le détail", hide: "Masquer de la carte",
+    saveVisibility: "Enregistrer l’affichage", priceSaved: "Prix enregistré.",
+    availabilitySaved: "Disponibilité enregistrée.", visibilitySaved: "Affichage enregistré.",
+  },
+  en: {
+    title: "Manage during service",
+    intro: "Prices and availability for live dishes update as soon as you save.",
+    empty: "Save your first dish in the draft to manage it here.",
+    live: "Live", draft: "Draft", available: "Available", soldOut: "Sold out",
+    savePrice: "Save price", markSoldOut: "Mark as sold out", restore: "Mark as available",
+    visibility: "Sold-out dishes", show: "Show without opening details", hide: "Hide from the menu",
+    saveVisibility: "Save display setting", priceSaved: "Price saved.",
+    availabilitySaved: "Availability saved.", visibilitySaved: "Display setting saved.",
   },
 } as const;

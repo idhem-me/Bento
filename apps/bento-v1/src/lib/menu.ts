@@ -8,15 +8,16 @@ export type Restaurant = {
   name: string;
   draft_revision: number;
   published_revision: number | null;
+  show_sold_out: boolean;
 };
 
-type Dish = { id: string; name: string; description: string; price_cents: number };
+type Dish = { id: string; name: string; description: string; price_cents: number; is_available: boolean };
 type Category = { id: string; name: string; dishes: Dish[] };
 export type MenuContent = { name: string; categories: Category[] };
 
 export async function readDraft(client: SupabaseClient, owner: string, restaurantId: string) {
   const restaurantResult = await client.from("restaurants")
-    .select("id,slug,name,draft_revision,published_revision")
+    .select("id,slug,name,draft_revision,published_revision,show_sold_out")
     .eq("owner_id", owner).eq("id", restaurantId).maybeSingle<Restaurant>();
   if (restaurantResult.error) throw new Error("Unable to read draft");
   const restaurant = restaurantResult.data;
@@ -25,7 +26,7 @@ export async function readDraft(client: SupabaseClient, owner: string, restauran
   const [categories, dishes] = await Promise.all([
     client.from("categories").select("id,name").eq("restaurant_id", restaurantId)
       .is("archived_at", null).order("position").order("id").returns<{ id: string; name: string }[]>(),
-    client.from("dishes").select("id,category_id,name,description,price_cents").eq("restaurant_id", restaurantId)
+    client.from("dishes").select("id,category_id,name,description,price_cents,is_available").eq("restaurant_id", restaurantId)
       .is("archived_at", null).order("position").order("id").returns<(Dish & { category_id: string })[]>(),
   ]);
   if (categories.error || dishes.error) throw new Error("Unable to read catalogue");
@@ -43,6 +44,14 @@ export async function readDraft(client: SupabaseClient, owner: string, restauran
       dishes: dishes.data.filter((dish) => dish.category_id === category.id),
     })),
   };
+}
+
+export async function readLiveDishIds(client: SupabaseClient, restaurantId: string): Promise<string[]> {
+  const { data, error } = await client.rpc("read_live_dish_ids", { target_restaurant: restaurantId });
+  if (error || !Array.isArray(data) || !data.every((id) => typeof id === "string")) {
+    throw new Error("Unable to read the active menu");
+  }
+  return data;
 }
 
 export async function readPublishedMenu(slug: string): Promise<MenuContent | null> {

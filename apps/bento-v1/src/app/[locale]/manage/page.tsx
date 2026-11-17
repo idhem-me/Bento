@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { createRestaurant, signIn, signOut } from "@/app/actions";
 import { CommandForm, DraftForm, LoginForm } from "@/components/forms";
 import { Notice, Shell } from "@/components/shell";
-import { isLocale, text } from "@/lib/locale";
+import { isLocale, serviceText, text } from "@/lib/locale";
 import type { Restaurant } from "@/lib/menu";
 import { manageReturnPath } from "@/lib/menu-values";
 import { createSupabaseServerClient, getSupabaseUser, isSupabaseConfigured } from "@/lib/supabase";
@@ -62,7 +62,10 @@ export default async function ManagePage({ params, searchParams }: {
             {restaurants.map((restaurant) => (
               <li className="surface stack" key={restaurant.id}>
                 <h2 lang="fr">{restaurant.name}</h2>
-                <Link className="link" href={`/${locale}${path}/${restaurant.id}`}>{copy.resume}</Link>
+                <div className="row">
+                  <Link className="link" href={`/${locale}${path}/${restaurant.id}`}>{copy.resume}</Link>
+                  <Link className="link" href={`/${locale}${path}/${restaurant.id}/service`}>{serviceText[locale].title}</Link>
+                </div>
               </li>
             ))}
           </ul>

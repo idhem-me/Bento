@@ -4,9 +4,10 @@ import { parseEuroPrice } from "./menu-values";
 export type FieldName = "restaurantName" | "category" | "dish" | "description" | "price";
 export type Problem = "offline" | "configured" | "invalidCredentials" | "invalidLogin" |
   "invalidName" | "invalidDescription" | "invalidPrice" | "stale" | "stalePublish" |
-  "denied" | "unknownSave" | "unknownPublish" | "incomplete";
+  "denied" | "unknownSave" | "unknownPublish" | "incomplete" |
+  "invalidVisibility" | "staleService" | "unknownService";
 
-export type FormState = { problem?: Problem; field?: FieldName };
+export type FormState = { problem?: Problem; field?: FieldName; updated?: true };
 
 export function getText(form: FormData, field: string): string {
   const value = form.get(field);

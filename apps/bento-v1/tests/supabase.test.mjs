@@ -64,6 +64,10 @@ function readMenu(slug) {
   });
 }
 
+function serviceRpc(name, body, token, failure) {
+  return request(`/rest/v1/rpc/${name}`, { method: "POST", token, body, ...failure });
+}
+
 test("Auth et PostgREST cloisonnent le brouillon et exposent la version publiée", async () => {
   if (!key?.startsWith("sb_publishable_")) {
     throw new Error("Renseigner BENTO_LOCAL_SUPABASE_PUBLISHABLE_KEY avec la clé Publishable de la pile locale.");
@@ -103,8 +107,12 @@ test("Auth et PostgREST cloisonnent le brouillon et exposent la version publiée
   });
   const restaurantRoute = `/rest/v1/restaurants?id=eq.${restaurant.id}`;
   const dishRoute = `/rest/v1/dishes?id=eq.${dish.id}`;
+  const restaurantTarget = { target_restaurant: restaurant.id };
+  const dishTarget = { ...restaurantTarget, target_dish: dish.id };
+  const readLiveIds = (token, failure) => serviceRpc("read_live_dish_ids", restaurantTarget, token, failure);
 
   assert.equal(await readMenu(slug), null);
+  assert.deepEqual(await readLiveIds(ownerA.token), []);
   await request("/rest/v1/restaurants?select=id", { statuses: [401, 403] });
   const ownedByB = await request("/rest/v1/restaurants?select=id", { token: ownerB.token });
   assert.deepEqual(ownedByB, [{ id: otherRestaurant.id }]);
@@ -148,4 +156,70 @@ test("Auth et PostgREST cloisonnent le brouillon et exposent la version publiée
   const updated = await readMenu(slug);
   assert.equal(updated.categories[0].dishes[0].name, "Soupe du jour");
   assert.equal(updated.categories[0].dishes[0].price_cents, 700);
+
+  const authDenied = { statuses: [403], errorCode: "42501" };
+  const publicDenied = { statuses: [401, 403, 404] };
+  const newPrices = { ...dishTarget, expected_price_cents: 700, new_price_cents: 750 };
+  const soldOut = { ...dishTarget, expected_available: true, new_available: false };
+  const hide = { ...restaurantTarget, expected_show_sold_out: true, new_show_sold_out: false };
+  for (const [token, denied] of [[ownerB.token, authDenied], [undefined, publicDenied]]) {
+    await readLiveIds(token, denied);
+    await serviceRpc("update_dish_price", newPrices, token, denied);
+    await serviceRpc("update_dish_availability", soldOut, token, denied);
+    await serviceRpc("update_sold_out_visibility", hide, token, denied);
+  }
+  assert.deepEqual(await readLiveIds(ownerA.token), [dish.id]);
+
+  const priceChanges = await Promise.all([
+    serviceRpc("update_dish_price", newPrices, ownerA.token, { statuses: [200, 500] }),
+    serviceRpc("update_dish_price", { ...newPrices, new_price_cents: 800 }, ownerA.token, { statuses: [200, 500] }),
+  ]);
+  assert.deepEqual(priceChanges.filter(Boolean), [true]);
+  const winningPrice = priceChanges[0] ? 750 : 800;
+  const repeatedPrice = { ...newPrices, new_price_cents: winningPrice };
+  assert.equal(await serviceRpc("update_dish_price", repeatedPrice, ownerA.token), true);
+  await serviceRpc("update_dish_price", { ...newPrices, new_price_cents: 850 }, ownerA.token,
+    { statuses: [500], errorCode: "40001" });
+
+  assert.equal(await serviceRpc("update_dish_availability", soldOut, ownerA.token), true);
+  const stillVisible = await readMenu(slug);
+  assert.equal(stillVisible.categories[0].dishes[0].is_available, false);
+  assert.equal(stillVisible.categories[0].dishes[0].price_cents, winningPrice);
+  assert.equal(await serviceRpc("update_sold_out_visibility", hide, ownerA.token), true);
+  const hidden = await readMenu(slug);
+  assert.equal(hidden.name, "Table de recette");
+  assert.deepEqual(hidden.categories, []);
+  assert.deepEqual(await readLiveIds(ownerA.token), [dish.id]);
+
+  const newDish = await insert("dishes", ownerA.token, {
+    restaurant_id: restaurant.id, category_id: dish.category_id, name: "Plat inédit", price_cents: 625,
+  });
+  assert.equal(await serviceRpc("update_dish_availability", { ...soldOut, target_dish: newDish.id }, ownerA.token), true);
+  assert.deepEqual(await readLiveIds(ownerA.token), [dish.id]);
+  assert.deepEqual(await readMenu(slug), hidden);
+
+  const editor = {
+    ...firstDish,
+    target_category: dish.category_id,
+    target_dish: dish.id,
+    dish_name: "Soupe éditée",
+    dish_price_cents: 700,
+    expected_price_cents: 700,
+  };
+  const [beforeEdit] = await request(restaurantRoute, { token: ownerA.token });
+  editor.expected_revision = beforeEdit.draft_revision;
+  await serviceRpc("save_first_dish_checked", { ...editor, dish_price_cents: 900 }, ownerA.token,
+    { statuses: [500], errorCode: "40001" });
+  assert.equal(await serviceRpc("save_first_dish_checked", editor, ownerA.token), restaurant.id);
+  const [afterEdit] = await request(restaurantRoute, { token: ownerA.token });
+  await publish(restaurant.id, afterEdit.draft_revision, ownerA.token);
+  assert.deepEqual((await readMenu(slug)).categories, []);
+  assert.equal(await serviceRpc("update_dish_availability", {
+    ...dishTarget, expected_available: false, new_available: true,
+  }, ownerA.token), true);
+  const restored = await readMenu(slug);
+  assert.equal(restored.categories[0].dishes.length, 1);
+  assert.equal(restored.categories[0].dishes[0].name, "Soupe éditée");
+  assert.equal(restored.categories[0].dishes[0].is_available, true);
+  assert.equal(restored.categories[0].dishes[0].price_cents, winningPrice);
 });

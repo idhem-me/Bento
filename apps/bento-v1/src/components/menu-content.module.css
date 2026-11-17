@@ -1,0 +1,56 @@
+.dish {
+  min-inline-size: var(--smallest-width);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.trigger {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  inline-size: var(--full-width);
+  min-block-size: var(--control-target);
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--clear);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.trigger:not(:disabled) .name {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.trigger:not(:disabled):hover {
+  background: var(--hover);
+}
+
+.trigger:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+.name {
+  flex-grow: var(--flex-grow);
+  flex-basis: var(--dish-content);
+  min-inline-size: var(--smallest-width);
+}
+
+.soldOut {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.detail {
+  padding: var(--space-2) var(--space-5) var(--space-4);
+}

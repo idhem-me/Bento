@@ -5,7 +5,7 @@ export const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-
 
 export function manageReturnPath(value: unknown): string {
   if (typeof value !== "string") return "/manage";
-  const match = /^\/manage\/([^/]+)(\/preview)?$/.exec(value);
+  const match = /^\/manage\/([^/]+)(?:\/(?:preview|service))?$/.exec(value);
   return match && uuidPattern.test(match[1]) ? value : "/manage";
 }
 

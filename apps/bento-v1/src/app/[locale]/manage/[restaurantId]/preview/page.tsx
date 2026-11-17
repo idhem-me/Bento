@@ -4,7 +4,7 @@ import { publishDraft } from "@/app/actions";
 import { CommandForm } from "@/components/forms";
 import { MenuContent } from "@/components/menu-content";
 import { Notice, Shell } from "@/components/shell";
-import { isLocale, text } from "@/lib/locale";
+import { isLocale, serviceText, text } from "@/lib/locale";
 import { uuidPattern } from "@/lib/menu-values";
 import { loadPrivateDraft } from "@/lib/private-draft";
 
@@ -16,7 +16,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
   const copy = text[locale];
   const path = `/manage/${restaurantId}/preview`;
   const href = `/${locale}${path}`;
-  const result = await loadPrivateDraft(locale, restaurantId, true);
+  const result = await loadPrivateDraft(locale, restaurantId, "preview");
 
   if (!result.draft) return <Shell locale={locale} path={path} showManage>
     <Notice title={copy.missingDraft} message={copy[result.problem]} locale={locale}
@@ -26,6 +26,9 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
   const { restaurant, categories } = result.draft;
   const ready = categories.some((category) => category.dishes.length > 0);
   const isCurrent = restaurant.published_revision === restaurant.draft_revision;
+  const visibleCategories = restaurant.show_sold_out ? categories : categories.map((category) => ({
+    ...category, dishes: category.dishes.filter((dish) => dish.is_available),
+  }));
   return (
     <Shell locale={locale} path={path} showManage>
       <section className="surface stack">
@@ -37,12 +40,13 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
         </p>
         <div className="row">
           <Link className="button-secondary" href={`/${locale}/manage/${restaurant.id}`}>{copy.edit}</Link>
+          {ready ? <Link className="link" href={`/${locale}/manage/${restaurant.id}/service`}>{serviceText[locale].title}</Link> : null}
           {restaurant.published_revision !== null ? <Link className="link" href={`/${locale}/menu/${restaurant.slug}`}>{copy.open}</Link> : null}
         </div>
       </section>
       {ready ? (
         <>
-          <MenuContent menu={{ name: restaurant.name, categories }} locale={locale} preview />
+          <MenuContent menu={{ name: restaurant.name, categories: visibleCategories }} locale={locale} preview />
           {!isCurrent ? <CommandForm kind="publish" locale={locale} reload={href}
             action={publishDraft.bind(null, locale, restaurant.id, restaurant.draft_revision)} /> : null}
         </>

@@ -9,15 +9,15 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Objectif** : carte numérique FR/EN pour petits restaurants, UX prioritaire, responsive et accessible, sans personnalisation graphique.
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
-- **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 validé par le propriétaire. H1-02 est découpé et attend l'autorisation de développement et l'arbitrage sur le réglage des plats épuisés.
+- **Autorisé actuellement** : H1-DB, H1-01 et H1-02 en local. Prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
+- **Travail en cours** : H1-02 implémenté et vérifié sur la pile locale. Le retour tactile sur téléphone reste attendu avant la validation du lot.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
-## Tâche actuelle — H1-02 — EN ATTENTE DE VALIDATION
+## Tâche actuelle — H1-02 — EN COURS
 
-**Mandat autorisé** — Découpage documentaire du [lot H1-02](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service).
+**Mandat autorisé** — Développer et vérifier le [lot H1-02](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) dans `apps/bento-v1/` sur Supabase local. Plats épuisés visibles sans ouverture du détail par défaut, avec possibilité de les masquer à l'échelle du restaurant.
 
-**Reprise** — Valider la portée et la valeur initiale du choix d'affichage des plats épuisés (D24) et autoriser H1-02 dans `apps/bento-v1/` sur Supabase local. Après accord, implémenter et vérifier le lot selon ses critères d'acceptation.
+**Reprise** — Confirmer au toucher l'ouverture du détail d'un plat disponible, le maintien du détail fermé pour le plat épuisé et le passage FR/EN sur téléphone. Fermer l'accès Wi-Fi temporaire, puis soumettre le lot à validation.
 
 ## Plan global et file de travail
 
@@ -42,7 +42,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés sur la pile Supabase locale |
 | H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 validé, H1-02 proposé |
 | H1-01 | Publier un premier plat | TERMINÉE | Recette locale passée et lot validé par le propriétaire le 17 novembre 2026 |
-| H1-02 | Mettre à jour la carte pendant le service | EN ATTENTE DE VALIDATION | [Périmètre et recette](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) proposés ; décision D24 et autorisation locale attendues |
+| H1-02 | Mettre à jour la carte pendant le service | EN COURS | [Périmètre et recette](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) ; contrôles locaux passés, retour sur téléphone attendu |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -245,6 +245,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Le propriétaire valide H1-01 après la recette documentée dans `0c852f2` et `0b5c9e7`. Le lot est TERMINÉ (D23).
 - Le backlog détaille H1-02 : prix et disponibilité immédiats, accès propriétaire et comportement public. D24 soumet un réglage par restaurant avec affichage initial des plats épuisés sans accès au détail. Les deux modes et leur recette sont précisés.
 - Vérifications documentaires : liens et ancres des nouveaux renvois, `git diff --check`, diff limité au suivi, au backlog et au journal. Prochaine action : décision D24 et autorisation explicite du lot H1-02 local.
+
+### 2026-11-17 — H1-02 — Carte pendant le service
+
+- Autorisé : H1-02 et D24 validés pour exécution locale. Liste propriétaire par catégorie, prix et disponibilité courants, choix d'affichage par restaurant et détail public ouvrable pour les plats disponibles. La migration `20261117000000_service_menu.sql` applique les valeurs initiales aux données existantes.
+- Données et accès : `supabase migration up` appliquée à `bento-v1-local` sans réinitialisation. `test:db` (6) rejoue les migrations depuis une base vide avec fixtures, `test:menu` (4) et `test:supabase` passent. Scénarios de droits A/B/visiteur, prix en concurrence, conservation de la publication et deux modes épuisés couverts.
+- Interface : build de production, lint du code (fichiers temporaires de recette exclus) et Chromium sur données fictives passent. Vérifié pour les parcours H1-01 et H1-02, la navigation FR/EN, les modes clair et sombre, 320 px CSS, le tactile émulé, le clavier et axe-core. Dans Brave avec le Narrateur, l'erreur et le retour du focus au prix ont été observés, ainsi que les annonces de prix et de disponibilité enregistrés. Le correctif de focus maintient le bouton d'enregistrement accessible pendant la requête.
+- Reste : téléphone réel. La carte fictive est accessible en lecture seule sur le Wi-Fi du poste pour 20 minutes. Les deux langues et la feuille de style répondent, et la route de gestion renvoie 404. Attendre le retour de l'utilisateur avant de soumettre H1-02 à validation.
 
 ### Format des prochaines entrées
 
