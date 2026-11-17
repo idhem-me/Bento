@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. Windows attend un redémarrage pour la préparation WSL 2. Docker Desktop pourra être relancé après vérification de la plateforme de virtualisation.
+- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. Docker Desktop est installé. Windows a reporté ses opérations de configuration au premier redémarrage et l'hyperviseur reste inactif. Un nouveau redémarrage est en attente.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
 ## Tâche actuelle — H1-01 — EN COURS
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Après redémarrage de Windows, vérifier `wsl --version`, relancer l'installateur Docker Desktop vérifié en mode utilisateur avec WSL 2, puis contrôler le moteur avec `docker info`. Démarrer Supabase, rejouer les migrations et lancer `npm run test:supabase`. Confirmer le parcours A/B/visiteur sur la pile réelle et compléter la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Après le prochain redémarrage, vérifier `HypervisorPresent` et `wsl --status`. Si WSL 2 est opérationnel, lancer Docker Desktop (conditions à traiter si demandées au premier démarrage), puis contrôler le moteur avec `docker info`. Démarrer Supabase, rejouer les migrations et lancer `npm run test:supabase`. Confirmer le parcours A/B/visiteur sur la pile réelle et compléter la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -206,6 +206,12 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - WSL : installation avec élévation et sans distribution additionnelle terminée avec le code 0. Le binaire WSL 3.0.5 est présent et DISM a lancé l'activation de `VirtualMachinePlatform`. Windows signale `RebootPending`. La capacité à démarrer WSL 2 reste à confirmer après redémarrage. [Installation WSL](https://learn.microsoft.com/windows/wsl/install)
 - Docker : téléchargement officiel dans `apps/bento-v1/.supabase-local/` (ignoré par Git), signature Authenticode valide, éditeur Docker Inc. L'installation pour le compte Windows a renvoyé le code 1, avec `Virtual Machine Platform` inactive dans son journal. Relancer après le redémarrage et suivre les étapes de premier démarrage. [Installation Docker Desktop pour Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 - Reste : redémarrage Windows, vérification du moteur, puis recette Supabase locale. La recette réelle reste à exécuter. Diff limité au suivi.
+
+### 2026-11-17 — H1-01 — Installation de Docker Desktop
+
+- Fait : premier redémarrage confirmé. Docker Desktop 4.99.0 installé en mode utilisateur avec WSL 2 (code 0 et journal d'installation), CLI 29.9.3 disponible. `docker info` ne trouve pas le moteur.
+- Blocage confirmé : la virtualisation du firmware est active et la fonctionnalité `VirtualMachinePlatform` est déclarée `Enabled`. L'hyperviseur est absent selon `HypervisorPresent`, et `wsl --status` indique que WSL 2 ne peut pas démarrer. Le journal CBS du dernier démarrage signale des opérations différées et un nouveau redémarrage en attente. La configuration de démarrage n'a pas été modifiée.
+- Vérifications : `test:db` et `test:menu` passent, quatre tests chacun. La recette intégrée Supabase reste à exécuter après démarrage du moteur local. Diff limité au suivi.
 
 ### Format des prochaines entrées
 
