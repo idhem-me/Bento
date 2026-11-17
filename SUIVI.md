@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 implémenté. Recette HTTP sur API simulée réussie ; recette Supabase réelle et contrôles navigateur à réaliser.
-- **Git** : H1-01 démarré sur `417c43b`, référence de suivi locale `origin/main` à `8ced5cc`. Les changements locaux H1-01 ont été repris le 17 novembre.
+- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. La recette Auth/PostgREST réelle reste à exécuter.
+- **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
 ## Tâche actuelle — H1-01 — EN COURS
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Démarrer la pile Supabase locale sur un moteur compatible, rejouer les migrations, puis lancer `npm run test:supabase` et vérifier le parcours A/B/visiteur ainsi que le clavier, le mobile et les thèmes dans le navigateur. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Convenir d'une machine équipée d'un moteur compatible ou de la préparation de WSL 2 et Docker Desktop sur ce Windows. Démarrer Supabase, rejouer les migrations et lancer `npm run test:supabase`. Confirmer le parcours A/B/visiteur sur la pile réelle et compléter la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -41,7 +41,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
-| H1-01 | Publier un premier plat | EN COURS | Fonctionnalité implémentée ; recette réelle Supabase et navigateur à effectuer |
+| H1-01 | Publier un premier plat | EN COURS | Chromium sur API simulée validé ; recette Supabase réelle et vérifications d'assistance restant à exécuter |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -192,6 +192,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Fait : connexion locale et reprise, sauvegarde transactionnelle du premier plat, aperçu propriétaire, publication et lecture publique FR/EN en EUR. Styles par design tokens uniquement ; contrôles Base UI et thèmes système. Migration et tests confinés à `apps/bento-v1/`.
 - Preuves : lint et build Next.js 16.4.6, quatre tests SQL embarqués et quatre tests de valeurs/reprise. Sur un build de production et une API fictive en boucle locale, vérification HTTP des formulaires de connexion, sauvegarde et publication, redirection de reprise, refus B, `no-store` et distinction carte absente/panne. Les tests HTTP ne remplacent pas Supabase Auth/PostgREST réels.
 - Reste : Docker ou Podman indisponible sur le poste. Rejouer les migrations sur la pile complète, exécuter `test:supabase` et la recette navigateur (clavier, mobile et thèmes) sur des comptes locaux fictifs. Lot gardé EN COURS. Aucun déploiement effectué.
+
+### 2026-11-17 — H1-01 — Vérifications navigateur
+
+- Fait : recette Chromium avec données fictives et API simulée sur le build `e62fa51`. Outils de test téléchargés dans le dossier local ignoré, sans ajout au verrou du projet.
+- Preuves : connexion et lien d'évitement au clavier, focus et association du message après prix invalide, conservation de la saisie, correction et publication au clavier, aperçu refusé à B, FR/EN et langue du contenu, changement de langue au toucher simulé. Pas de débordement horizontal aux cas vérifiés à 320 px ; carte longue vérifiée à 200 % de taille de texte en clair et sombre. Axe-core 4.14.1 n'a signalé aucune violation sur cinq états testés.
+- Reste : scénario réel Auth/PostgREST, lecteur d'écran et appareil tactile réel. Aucun moteur Docker/Podman détecté, WSL absent, aucun service à l'écoute sur le port Supabase local 55321. La version de Windows et la mémoire observées permettent d'étudier WSL 2 et Docker Desktop ; virtualisation et droits administrateur à confirmer.
+- Prochaine action : convenir de l'environnement de recette (machine équipée ou installation sur ce poste), puis suivre le [README Bento V1](apps/bento-v1/README.md#recette-auth-et-api). H1-01 reste EN COURS.
 
 ### Format des prochaines entrées
 

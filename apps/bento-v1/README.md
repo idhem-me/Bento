@@ -41,6 +41,8 @@ Le scénario crée deux comptes fictifs et demande leurs sessions à Supabase Au
 
 Pour la recette dans le navigateur, copier `.env.example` en `.env.local`, renseigner la même clé **Publishable** et utiliser des comptes fictifs créés dans Supabase Auth local. Ouvrir deux profils de navigateur pour vérifier qu'un aperçu de A redirige le visiteur non connecté et reste inaccessible à B. Une fois la carte publiée par A, vérifier sa lecture sans session dans les deux langues, puis modifier le brouillon et contrôler ce qui est en ligne avant de republier. Les UUID du seed SQL servent au moteur de test. Créer de vraies identités locales pour la connexion.
 
+Pour la recette visuelle, ouvrir la connexion, le premier plat avec un prix invalide, l'aperçu et la carte publique. Vérifier l'ordre au clavier, le retour du focus sur le prix et la lecture du message associé. Sur la carte EN, contrôler le repli des textes longs à 320 px CSS, la langue du contenu et la lisibilité avec le texte à 200 %, dans les deux thèmes. Le [suivi](../../SUIVI.md) consigne les contrôles exécutés et ceux qui restent à faire.
+
 ## Contrat de la première migration
 
 - L'identité vient de Supabase Auth. Le marchand crée un restaurant avec sa propre identité et gère seulement son catalogue. Le slug, le propriétaire et le pointeur de publication sont protégés par des privilèges de colonnes. Un plat appartient à une catégorie du même restaurant.
