@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 en recette. Les migrations, la recette Auth/PostgREST et le parcours Chromium sur Supabase local passent. Recette Narrateur passée après correction des annonces. Carte fictive prête pour l'essai sur téléphone, résultat utilisateur en attente.
+- **Travail en cours** : recette locale H1-01 passée. Le contrôle mobile sur appareil réel est confirmé par le propriétaire. Le lot est en attente de validation.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
-## Tâche actuelle — H1-01 — EN COURS
+## Tâche actuelle — H1-01 — EN ATTENTE DE VALIDATION
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Confirmer la navigation FR/EN et la lisibilité sur le téléphone, puis arrêter l'accès temporaire à la carte fictive sur le Wi-Fi et soumettre H1-01 à validation. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Soumettre H1-01 à la validation du propriétaire. La recette couvre les migrations, Auth/PostgREST, le parcours Chromium sur Supabase local, le Narrateur Windows et la carte sur téléphone. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -41,7 +41,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
-| H1-01 | Publier un premier plat | EN COURS | Migrations, recette Supabase réelle et Narrateur vérifiés ; retour sur appareil tactile réel attendu avant validation du lot |
+| H1-01 | Publier un premier plat | EN ATTENTE DE VALIDATION | Migrations, recette Supabase réelle, Narrateur et essai sur téléphone vérifiés |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -233,6 +233,11 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Tactile : aucun écran tactile détecté sur le PC. Le propriétaire dispose d'un téléphone sur le même Wi-Fi. Une carte de recette fictive est servie en lecture seule sur ce réseau avec arrêt automatique au bout de 20 minutes. FR, EN et leurs feuilles de style répondent en HTTP 200 depuis le PC ; l'espace de gestion renvoie 404. Le résultat sur le téléphone reste à confirmer.
 - Vérifications après correction : build Next.js et lint du code suivis, test Auth/PostgREST et parcours Chromium A/B/visiteur sur le nouveau build réussis. Les fichiers de recette temporaires sont ignorés par Git.
 - H1-01 reste EN COURS en attendant le retour sur téléphone et la validation du lot.
+
+### 2026-11-17 — H1-01 — Retour du test mobile
+
+- Le propriétaire confirme que la carte de recette fonctionne bien sur son téléphone. Le modèle et le navigateur ne sont pas renseignés. Le serveur Wi-Fi temporaire a été arrêté et le port 43122 est fermé.
+- La recette locale est complète à la référence `0c852f2`. H1-01 passe EN ATTENTE DE VALIDATION du lot par le propriétaire.
 
 ### Format des prochaines entrées
 
