@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 en recette. Docker sous WSL 2 fonctionne. Les migrations, la recette Auth/PostgREST et le parcours Chromium sur Supabase local passent. Les contrôles avec lecteur d'écran et appareil tactile réel restent à faire.
+- **Travail en cours** : H1-01 en recette. Les migrations, la recette Auth/PostgREST et le parcours Chromium sur Supabase local passent. Recette Narrateur passée après correction des annonces. Carte fictive prête pour l'essai sur téléphone, résultat utilisateur en attente.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
 ## Tâche actuelle — H1-01 — EN COURS
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Compléter la recette avec lecteur d'écran et appareil tactile réel, puis soumettre H1-01 à validation. La pile `bento-v1-local` a été laissée démarrée pour les prochains contrôles. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Confirmer la navigation FR/EN et la lisibilité sur le téléphone, puis arrêter l'accès temporaire à la carte fictive sur le Wi-Fi et soumettre H1-01 à validation. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -41,7 +41,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
-| H1-01 | Publier un premier plat | EN COURS | Migrations et recette Supabase réelle validées ; lecteur d'écran et appareil tactile réel à vérifier avant validation du lot |
+| H1-01 | Publier un premier plat | EN COURS | Migrations, recette Supabase réelle et Narrateur vérifiés ; retour sur appareil tactile réel attendu avant validation du lot |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -225,6 +225,14 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Migrations : les deux fichiers SQL de H1-DB et H1-01 passent sur PostgreSQL 17.12 lors du démarrage, du reset local sans données et du reset local avec `seed.sql`. Références `417c43b` et `e62fa51`.
 - Intégration : `npm run test:supabase` passe avec Auth et PostgREST réels. Deux propriétaires fictifs et une lecture anonyme vérifient le cloisonnement, les refus de publication, la concurrence et le prix courant. Chromium confirme la connexion A/B, la création et l'édition du premier plat, l'aperçu privé, la carte publique FR/EN et la visibilité des modifications après republication.
 - Reste : lecteur d'écran et appareil tactile réel. Les vérifications Chromium d'accessibilité sur API simulée sont consignées plus haut. H1-01 reste EN COURS avant validation. La pile locale reste démarrée pour la suite.
+
+### 2026-11-17 — H1-01 — Recette lecteur d'écran et téléphone
+
+- Narrateur Windows dans Brave sur Supabase local : récapitulatif vocal observé pour le champ e-mail obligatoire, le lien d'évitement, les liens de langue et la langue active, le repère principal, les titres, la description et le prix du plat. Avec un prix invalide, le message est annoncé et le focus revient au champ.
+- Correction d'accessibilité : les régions de statut de la sauvegarde et de la publication existent dès le chargement. Chromium confirme que le même élément reçoit le texte après l'action. Le récapitulatif du Narrateur confirme les annonces « Brouillon enregistré » et « Carte publiée ». [Technique ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22.html)
+- Tactile : aucun écran tactile détecté sur le PC. Le propriétaire dispose d'un téléphone sur le même Wi-Fi. Une carte de recette fictive est servie en lecture seule sur ce réseau avec arrêt automatique au bout de 20 minutes. FR, EN et leurs feuilles de style répondent en HTTP 200 depuis le PC ; l'espace de gestion renvoie 404. Le résultat sur le téléphone reste à confirmer.
+- Vérifications après correction : build Next.js et lint du code suivis, test Auth/PostgREST et parcours Chromium A/B/visiteur sur le nouveau build réussis. Les fichiers de recette temporaires sont ignorés par Git.
+- H1-01 reste EN COURS en attendant le retour sur téléphone et la validation du lot.
 
 ### Format des prochaines entrées
 

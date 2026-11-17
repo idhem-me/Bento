@@ -43,6 +43,8 @@ Pour la recette dans le navigateur, copier `.env.example` en `.env.local`, rense
 
 Pour la recette visuelle, ouvrir la connexion, le premier plat avec un prix invalide, l'aperçu et la carte publique. Vérifier l'ordre au clavier, le retour du focus sur le prix et la lecture du message associé. Sur la carte EN, contrôler le repli des textes longs à 320 px CSS, la langue du contenu et la lisibilité avec le texte à 200 %, dans les deux thèmes. Le [suivi](../../SUIVI.md) consigne les contrôles exécutés et ceux qui restent à faire.
 
+Avec un lecteur d'écran, saisir un prix invalide et vérifier l'annonce du message puis le retour au champ. Corriger le prix et attendre l'annonce de la confirmation de sauvegarde avant d'ouvrir l'aperçu. Publier et vérifier l'annonce de la confirmation. Sur la carte publique, parcourir les titres, le plat, son prix et les liens de langue.
+
 ## Contrat de la première migration
 
 - L'identité vient de Supabase Auth. Le marchand crée un restaurant avec sa propre identité et gère seulement son catalogue. Le slug, le propriétaire et le pointeur de publication sont protégés par des privilèges de colonnes. Un plat appartient à une catégorie du même restaurant.

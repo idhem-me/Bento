@@ -32,12 +32,15 @@ export default async function DraftPage({
   const dish = category?.dishes[0];
   const target = { restaurant: restaurant.id, category: category?.id ?? null, dish: dish?.id ?? null, revision: restaurant.draft_revision };
   const { saved } = await searchParams;
+  const isSaved = saved === "1" && Boolean(dish);
   return (
     <Shell locale={locale} path={path} showManage>
       <section className="surface stack">
         <p className="eyebrow">{copy.stepTwo}</p>
         <h1 className="page-heading">{copy.firstDish}</h1>
-        {saved === "1" && dish ? <p className="feedback" role="status">{copy.saved}</p> : null}
+        <p className={isSaved ? "feedback" : "status-message"} role="status">
+          {isSaved ? <span key={restaurant.draft_revision}>{copy.saved}</span> : null}
+        </p>
         <DraftForm
           key={`${restaurant.id}-${restaurant.draft_revision}-${dish?.price_cents ?? "new"}`}
           action={saveDish.bind(null, locale, target)} locale={locale} reload={href}

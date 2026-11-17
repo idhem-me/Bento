@@ -32,7 +32,9 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
         <p className="eyebrow">{copy.stepThree}</p>
         <h1 className="page-heading">{copy.preview}</h1>
         <p className="intro">{copy.previewHint}</p>
-        {isCurrent ? <p className="feedback" role="status">{copy.live}</p> : null}
+        <p className={isCurrent ? "feedback" : "status-message"} role="status">
+          {isCurrent ? copy.live : null}
+        </p>
         <div className="row">
           <Link className="button-secondary" href={`/${locale}/manage/${restaurant.id}`}>{copy.edit}</Link>
           {restaurant.published_revision !== null ? <Link className="link" href={`/${locale}/menu/${restaurant.slug}`}>{copy.open}</Link> : null}

@@ -309,6 +309,10 @@ textarea.input {
   cursor: not-allowed;
 }
 
+.status-message:empty {
+  position: absolute;
+}
+
 .feedback,
 .notice {
   padding: var(--space-3) var(--space-4);
