@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. La connexion à Docker Desktop est faite. Son moteur reste arrêté, et Windows Update attend de terminer KB5132061 après redémarrage.
+- **Travail en cours** : H1-01 en recette. Docker sous WSL 2 fonctionne. Les migrations, la recette Auth/PostgREST et le parcours Chromium sur Supabase local passent. Les contrôles avec lecteur d'écran et appareil tactile réel restent à faire.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
 ## Tâche actuelle — H1-01 — EN COURS
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Utiliser « Redémarrer maintenant » depuis Paramètres → Windows Update si proposé, puis vérifier que KB5132061 est installée, que l'hyperviseur est actif et que Docker répond via `docker info`. Si Windows Update affiche une autre action ou une erreur, relever son libellé pour cibler le diagnostic. Une fois le moteur disponible, démarrer Supabase, rejouer les migrations, lancer `npm run test:supabase` et confirmer le parcours A/B/visiteur sur la pile réelle. Compléter ensuite la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Compléter la recette avec lecteur d'écran et appareil tactile réel, puis soumettre H1-01 à validation. La pile `bento-v1-local` a été laissée démarrée pour les prochains contrôles. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -41,7 +41,7 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
 | H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
-| H1-01 | Publier un premier plat | EN COURS | Chromium sur API simulée validé ; recette Supabase réelle et vérifications d'assistance restant à exécuter |
+| H1-01 | Publier un premier plat | EN COURS | Migrations et recette Supabase réelle validées ; lecteur d'écran et appareil tactile réel à vérifier avant validation du lot |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -218,6 +218,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Second redémarrage confirmé et connexion à Docker Desktop signalée par le propriétaire. Le contexte Docker `desktop-linux` est actif, mais le journal Docker indique `WslVirtualMachinePlatformNotEnabled`. Windows ne détecte pas d'hyperviseur actif et WSL n'a aucune distribution enregistrée.
 - Windows Update signale `RebootRequired` et retourne `0x80242014` pour KB5132061 (build cible `26200.9974`). Le journal CBS du dernier redémarrage montre la configuration reportée à l'arrêt comme au démarrage. Les deux redémarrages ont été lancés depuis le menu Démarrer. [Code Windows Update](https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors#0x80242014)
 - Prochaine action : terminer le correctif via Windows Update, puis contrôler WSL et le moteur Docker. La recette intégrée Supabase reste bloquée par le moteur local. Diff limité au suivi.
+
+### 2026-11-17 — H1-01 — Recette sur Supabase local
+
+- Environnement : Windows `26200.9974`, aucun redémarrage demandé par Windows Update. L'hyperviseur est actif, `docker-desktop` tourne en WSL 2 et le serveur Docker Linux répond en 29.9.3. Supabase CLI 3.2.0 a démarré le projet `bento-v1-local`.
+- Migrations : les deux fichiers SQL de H1-DB et H1-01 passent sur PostgreSQL 17.12 lors du démarrage, du reset local sans données et du reset local avec `seed.sql`. Références `417c43b` et `e62fa51`.
+- Intégration : `npm run test:supabase` passe avec Auth et PostgREST réels. Deux propriétaires fictifs et une lecture anonyme vérifient le cloisonnement, les refus de publication, la concurrence et le prix courant. Chromium confirme la connexion A/B, la création et l'édition du premier plat, l'aperçu privé, la carte publique FR/EN et la visibilité des modifications après republication.
+- Reste : lecteur d'écran et appareil tactile réel. Les vérifications Chromium d'accessibilité sur API simulée sont consignées plus haut. H1-01 reste EN COURS avant validation. La pile locale reste démarrée pour la suite.
 
 ### Format des prochaines entrées
 

@@ -19,7 +19,7 @@ Sur `http://localhost:3100`, la racine ouvre `/fr/manage`. Les deux langues disp
 
 ESLint 9 est conservé pour respecter les plages de compatibilité des plugins inclus dans `eslint-config-next`. Réexaminer cette version lorsque ces plugins prennent en charge ESLint 10.
 
-`test:db` rejoue les migrations depuis une base PostgreSQL embarquée et vide, puis charge les fixtures de `supabase/seed.sql`. La suite représente `auth.uid()` et les rôles Supabase dans PostgreSQL pour vérifier RLS, privilèges, intégrité des rattachements et publication. Le moteur de test s'exécute en mémoire, sans serveur, connexion ni identifiant externe. L'intégration Auth, la génération des rôles à partir des JWT et l'exposition de l'API sont à contrôler avec la pile Supabase complète. Les identités de fixture servent aux tests SQL et ne sont pas des comptes de connexion.
+`test:db` rejoue les migrations depuis une base PostgreSQL embarquée et vide, puis charge les fixtures de `supabase/seed.sql`. La suite représente `auth.uid()` et les rôles Supabase dans PostgreSQL pour vérifier RLS, privilèges, intégrité des rattachements et publication. Le moteur de test s'exécute en mémoire, sans serveur, connexion ni identifiant externe. La [recette Auth et API](#recette-auth-et-api) vérifie l'intégration Auth, les rôles obtenus à partir des JWT et l'exposition de l'API sur la pile Supabase complète. Les identités de fixture servent aux tests SQL et ne sont pas des comptes de connexion.
 
 ## Pile Supabase locale
 
