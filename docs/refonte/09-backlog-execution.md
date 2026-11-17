@@ -58,6 +58,21 @@ Inscription publique, récupération, SMTP, QR, gestion en service, tags, filtre
 3. Une valeur invalide, une panne ou un conflit laisse une explication et permet la reprise. Une réponse incertaine déclenche une relecture avant une nouvelle tentative. Vérifier qu'un autre propriétaire et un visiteur ne peuvent modifier ni le prix, ni la disponibilité, ni le réglage du restaurant.
 4. Contrôler FR/EN, clavier, focus, annonces, contraste clair/sombre et téléphone. Utiliser uniquement les design tokens. Rejouer les migrations sur base vide et sur les données fictives H1-01, puis exécuter lint, build, recette SQL, recette Auth/PostgREST et parcours A/B/visiteur.
 
+## H1-03 proposé — Composer et filtrer la carte
+
+**Objectif** — Permettre au restaurateur de publier une carte de plusieurs plats et catégories. Le visiteur trouve les plats qui correspondent aux critères alimentaires déclarés.
+
+**Périmètre à autoriser** — Dans `apps/bento-v1/` et sur Supabase local, ajouter, modifier et archiver catégories et plats dans le brouillon. Ajouter les nouveaux éléments à la fin de leur liste. Permettre au propriétaire de cocher les tags **Végétarien** et **Végétalien** séparément. L'aperçu privé reprend la carte complète et mène à la publication groupée. Sur la carte publique, ajouter le sommaire par catégorie, les filtres et le décompte en FR/EN. Les déplacements, le réordonnancement manuel, les formules, les photos et la traduction automatique relèvent de tranches suivantes. Voir [parcours de consultation](04-parcours-ux.md#4-consulter-et-filtrer-les-plats-lire-les-formules) et [matrice de recette UI](06-design-system.md#matrice-de-recette).
+
+**Point de départ confirmé** — À `ae44605`, le [socle SQL](../../apps/bento-v1/supabase/migrations/20261116000000_initial_menu.sql) représente déjà plusieurs catégories et plats, avec un ordre et un archivage. Le [guide](../../apps/bento-v1/src/app/%5Blocale%5D/manage/%5BrestaurantId%5D/page.tsx) édite le premier plat et le parcours H1-02 liste tous les plats existants pour le service. Prévoir une migration additive pour les tags, leur révision éditoriale et leur inclusion dans la projection publiée. Les plats et publications antérieurs commencent sans tag. Conserver les prix, les disponibilités courantes et les URL existantes.
+
+**Critères d'acceptation**
+
+1. Deux catégories avec plusieurs plats peuvent être préparées et prévisualisées par leur propriétaire. Les noms, descriptions, tags et archives restent privés jusqu'à publication. Archiver une catégorie la retire avec ses plats de la publication suivante. Un brouillon en dessous du minimum publiable affiche une indication et laisse la dernière version publique accessible. Une soumission concurrente inadéquate demande de relire le brouillon.
+2. Le visiteur trouve les catégories avec le sommaire. Les deux filtres cochés exigent les deux tags. Les options proposées correspondent aux plats visibles avant filtrage. Les catégories sans résultat quittent le sommaire et la liste. Le décompte s'actualise, un état sans résultat offre une réinitialisation, et le changement de langue conserve les filtres et la section si elle est encore présente.
+3. Un plat épuisé laissé visible peut correspondre aux filtres et conserve un détail désactivé. Un plat masqué sort du sommaire et du décompte. Les tags restent déclaratifs et indépendants. Un texte ou le choix d'un tag ne remplit jamais automatiquement l'autre.
+4. Vérifier A/B/visiteur sur Supabase local, la migration avec les données H1-02, la reconstruction du schéma, la concurrence de publication et les régressions de prix/disponibilité. Faire passer lint et build, puis vérifier FR/EN, le clavier, les annonces du décompte sans perte de focus, les thèmes clair et sombre, 320 px CSS et le téléphone en utilisant uniquement les design tokens.
+
 ## Modèle pour chaque futur ticket de développement
 
 - **Identifiant / Epic / priorité / effort relatif**

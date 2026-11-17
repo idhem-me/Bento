@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB, H1-01 et H1-02 en local. Prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-02 implémenté et vérifié sur la pile locale. Le retour tactile sur téléphone reste attendu avant la validation du lot.
-- **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
+- **Travail en cours** : H1-02 validé après l'essai mobile. H1-03 est découpé et attend l'autorisation de développement local.
+- **Git** : implémentation H1-02 dans `ae44605` ; référence de suivi locale `origin/main` à `8ced5cc`.
 
-## Tâche actuelle — H1-02 — EN COURS
+## Tâche actuelle — H1-03 — EN ATTENTE DE VALIDATION
 
-**Mandat autorisé** — Développer et vérifier le [lot H1-02](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) dans `apps/bento-v1/` sur Supabase local. Plats épuisés visibles sans ouverture du détail par défaut, avec possibilité de les masquer à l'échelle du restaurant.
+**Mandat autorisé** — Découpage documentaire du [lot H1-03](docs/refonte/09-backlog-execution.md#h1-03-proposé--composer-et-filtrer-la-carte).
 
-**Reprise** — Confirmer au toucher l'ouverture du détail d'un plat disponible, le maintien du détail fermé pour le plat épuisé et le passage FR/EN sur téléphone. Fermer l'accès Wi-Fi temporaire, puis soumettre le lot à validation.
+**Reprise** — Autoriser H1-03 dans `apps/bento-v1/` sur Supabase local selon le périmètre D26. Après accord, implémenter le catalogue, les tags publiés et la consultation filtrée, puis vérifier selon les critères du lot.
 
 ## Plan global et file de travail
 
@@ -40,9 +40,10 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-06 | Préparer pilote et exploitation | TERMINÉE | [Procédure](docs/refonte/14-pilote-et-mise-en-service.md) et relevé DNS ; répétition à faire avant ouverture |
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés sur la pile Supabase locale |
-| H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 validé, H1-02 proposé |
+| H1 | Construire MVP par parcours verticaux | EN COURS | H1-02 validé, H1-03 proposé |
 | H1-01 | Publier un premier plat | TERMINÉE | Recette locale passée et lot validé par le propriétaire le 17 novembre 2026 |
-| H1-02 | Mettre à jour la carte pendant le service | EN COURS | [Périmètre et recette](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) ; contrôles locaux passés, retour sur téléphone attendu |
+| H1-02 | Mettre à jour la carte pendant le service | TERMINÉE | Recette locale réussie à `ae44605` et essai mobile confirmé par le propriétaire |
+| H1-03 | Composer et filtrer la carte | EN ATTENTE DE VALIDATION | [Périmètre et recette](docs/refonte/09-backlog-execution.md#h1-03-proposé--composer-et-filtrer-la-carte) proposés ; autorisation locale attendue |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -52,7 +53,7 @@ La [roadmap](docs/refonte/08-roadmap-et-priorisation.md) porte objectifs, effort
 
 ## Blocages et décisions ouvertes
 
-Restent à traiter : compatibilité du forfait Hostinger, faisabilité du SMTP, qualité et région de la traduction, devenir des routes historiques. L'état déployé et les volumes sont à confirmer si un accès de lecture est disponible. Le QR, les détails de compte et la portée et la valeur initiale du choix d'affichage des plats épuisés restent à préciser pour le découpage.
+Restent à traiter : compatibilité du forfait Hostinger, faisabilité du SMTP, qualité et région de la traduction, devenir des routes historiques. L'état déployé et les volumes sont à confirmer si un accès de lecture est disponible. Le QR et les détails de compte restent à préciser. La portée et la valeur initiale du choix d'affichage des plats épuisés sont définies par D24.
 
 ## Procédure de reprise et de mise à jour
 
@@ -257,6 +258,12 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 
 - Après expiration du serveur temporaire, le lien Wi-Fi renvoyait une connexion refusée. Next.js et Supabase répondaient toujours en local. Le serveur de la carte fictive a été relancé en lecture seule avec une durée d'une heure.
 - Contrôle sur le PC via l'adresse Wi-Fi : HTTP 200 pour la carte et la feuille de style en FR et EN, HTTP 404 pour la gestion. Réessayer dans le navigateur du téléphone sur le même Wi-Fi. Le résultat tactile reste à confirmer.
+
+### 2026-11-17 — Validation H1-02 et préparation H1-03
+
+- Le propriétaire confirme que la carte fonctionne sur son téléphone et demande de poursuivre. H1-02 est TERMINÉ (D25). Accès Wi-Fi temporaire fermé, port 43122 vérifié.
+- Le backlog définit H1-03 : catalogue à plusieurs catégories et plats, tags alimentaires déclarés puis publiés, sommaire et filtres FR/EN. D26 propose ce périmètre à autorisation locale.
+- Vérifications documentaires : liens, ancres et `git diff --check`. Diff limité au suivi, au backlog et au journal. Prochaine action : autoriser H1-03.
 
 ### Format des prochaines entrées
 
