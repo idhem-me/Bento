@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : recette locale H1-01 passée. Le contrôle mobile sur appareil réel est confirmé par le propriétaire. Le lot est en attente de validation.
+- **Travail en cours** : H1-01 validé par le propriétaire. H1-02 est découpé et attend l'autorisation de développement et l'arbitrage sur le réglage des plats épuisés.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
-## Tâche actuelle — H1-01 — EN ATTENTE DE VALIDATION
+## Tâche actuelle — H1-02 — EN ATTENTE DE VALIDATION
 
-**Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
+**Mandat autorisé** — Découpage documentaire du [lot H1-02](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service).
 
-**Reprise** — Soumettre H1-01 à la validation du propriétaire. La recette couvre les migrations, Auth/PostgREST, le parcours Chromium sur Supabase local, le Narrateur Windows et la carte sur téléphone. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Valider la portée et la valeur initiale du choix d'affichage des plats épuisés (D24) et autoriser H1-02 dans `apps/bento-v1/` sur Supabase local. Après accord, implémenter et vérifier le lot selon ses critères d'acceptation.
 
 ## Plan global et file de travail
 
@@ -39,9 +39,10 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-05 | Définir référence UI et critères d'accessibilité | TERMINÉE | [Référence et recette](docs/refonte/06-design-system.md) validées en D20 ; usage exclusif des design tokens |
 | PREP-06 | Préparer pilote et exploitation | TERMINÉE | [Procédure](docs/refonte/14-pilote-et-mise-en-service.md) et relevé DNS ; répétition à faire avant ouverture |
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
-| H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
-| H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
-| H1-01 | Publier un premier plat | EN ATTENTE DE VALIDATION | Migrations, recette Supabase réelle, Narrateur et essai sur téléphone vérifiés |
+| H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés sur la pile Supabase locale |
+| H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 validé, H1-02 proposé |
+| H1-01 | Publier un premier plat | TERMINÉE | Recette locale passée et lot validé par le propriétaire le 17 novembre 2026 |
+| H1-02 | Mettre à jour la carte pendant le service | EN ATTENTE DE VALIDATION | [Périmètre et recette](docs/refonte/09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) proposés ; décision D24 et autorisation locale attendues |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -238,6 +239,12 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 
 - Le propriétaire confirme que la carte de recette fonctionne bien sur son téléphone. Le modèle et le navigateur ne sont pas renseignés. Le serveur Wi-Fi temporaire a été arrêté et le port 43122 est fermé.
 - La recette locale est complète à la référence `0c852f2`. H1-01 passe EN ATTENTE DE VALIDATION du lot par le propriétaire.
+
+### 2026-11-17 — Validation H1-01 et préparation H1-02
+
+- Le propriétaire valide H1-01 après la recette documentée dans `0c852f2` et `0b5c9e7`. Le lot est TERMINÉ (D23).
+- Le backlog détaille H1-02 : prix et disponibilité immédiats, accès propriétaire et comportement public. D24 soumet un réglage par restaurant avec affichage initial des plats épuisés sans accès au détail. Les deux modes et leur recette sont précisés.
+- Vérifications documentaires : liens et ancres des nouveaux renvois, `git diff --check`, diff limité au suivi, au backlog et au journal. Prochaine action : décision D24 et autorisation explicite du lot H1-02 local.
 
 ### Format des prochaines entrées
 

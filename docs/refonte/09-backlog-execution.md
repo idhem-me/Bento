@@ -41,6 +41,23 @@ Definition of Done des investigations : livrable lié, sources et limites identi
 
 Inscription publique, récupération, SMTP, QR, gestion en service, tags, filtres, formules, médias et traduction automatique restent dans les lots suivants. Le mandat est local. La confirmation de la devise pilote et l'autorisation de modifier le sous-projet relèvent du propriétaire.
 
+## H1-02 proposé — Mettre à jour la carte pendant le service
+
+**Objectif** — Depuis sa carte, le restaurateur retrouve ses plats, corrige un prix ou marque un plat épuisé, puis vérifie le résultat public sans republier le brouillon.
+
+**Périmètre à autoriser** — Dans `apps/bento-v1/` et sur Supabase local, lister les plats existants par catégorie. Permettre au propriétaire de modifier le prix en EUR, de marquer un plat épuisé ou de le remettre disponible, et de choisir l'affichage des plats épuisés. Conserver l'aperçu, le lien public et la publication groupée des changements éditoriaux. L'ajout ou le déplacement libre de plats et catégories, les filtres, les formules et la traduction suivent leurs propres lots.
+
+**Proposition à valider** — Un réglage par restaurant, commun à ses deux langues, applicable immédiatement aux plats épuisés. Valeur initiale proposée : **Afficher le plat sans ouvrir son détail**. L'autre choix est **Masquer le plat**. Initialiser les plats existants comme disponibles. Un réglage par plat offrirait plus de souplesse, avec davantage de décisions pendant le service et d'états à expliquer. Voir [D17 et D24](11-journal-decisions.md#décisions-produit-et-organisation) et le [parcours de service](04-parcours-ux.md#3-modifier-un-prix-ou-marquer-un-plat-épuisé).
+
+**Point de départ confirmé** — La [migration initiale](../../apps/bento-v1/supabase/migrations/20261116000000_initial_menu.sql) et la [recette intégrée](../../apps/bento-v1/tests/supabase.test.mjs) à `0c852f2` couvrent déjà le prix courant lu depuis le plat référencé par la version publiée. La disponibilité et le réglage public restent à ajouter. Prévoir une migration additive, un accès limité au propriétaire et des transitions explicites qui envoient l'état souhaité. En cas d'écriture concurrente divergente, signaler le conflit et relire l'état courant.
+
+**Critères d'acceptation**
+
+1. Le propriétaire retrouve un plat par catégorie et distingue ceux déjà en ligne de ceux du brouillon. Le visiteur voit un prix valide et une disponibilité actualisés dès l'enregistrement confirmé. Un plat inédit reste privé jusqu'à la publication. Republier le contenu éditorial conserve les valeurs courantes.
+2. Dans les deux langues, un plat disponible ouvre son détail sans mention de disponibilité. Un plat épuisé visible porte le libellé prévu et son détail reste inaccessible au clavier comme au toucher. Un plat masqué disparaît de la carte. Le retour à la disponibilité restaure son affichage et son ouverture. Si tous les plats sont masqués, la page et l'URL restent accessibles avec un état vide explicite.
+3. Une valeur invalide, une panne ou un conflit laisse une explication et permet la reprise. Une réponse incertaine déclenche une relecture avant une nouvelle tentative. Vérifier qu'un autre propriétaire et un visiteur ne peuvent modifier ni le prix, ni la disponibilité, ni le réglage du restaurant.
+4. Contrôler FR/EN, clavier, focus, annonces, contraste clair/sombre et téléphone. Utiliser uniquement les design tokens. Rejouer les migrations sur base vide et sur les données fictives H1-01, puis exécuter lint, build, recette SQL, recette Auth/PostgREST et parcours A/B/visiteur.
+
 ## Modèle pour chaque futur ticket de développement
 
 - **Identifiant / Epic / priorité / effort relatif**

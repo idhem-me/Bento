@@ -1,6 +1,6 @@
 # Journal des décisions
 
-Date de mise à jour : 16 novembre 2026. Source des validations : réponses explicites du propriétaire dans les conversations de cadrage et de validation des parcours.
+Date de mise à jour : 17 novembre 2026. Source des validations : réponses explicites du propriétaire dans les conversations de cadrage et de validation des parcours.
 
 ## Décisions produit et organisation
 
@@ -28,6 +28,8 @@ Date de mise à jour : 16 novembre 2026. Source des validations : réponses expl
 | D20 | O07 · Référence UI et recette du pilote | shadcn/ui Base UI/Nova, clair et sombre communs, cible WCAG 2.2 AA et usage exclusif des design tokens pour les styles | [Validé le 16 novembre 2026](06-design-system.md) | Revue des styles et recette manuelle et automatisée sur l'application ; objectifs de succès à préciser d'après le pilote |
 | D21 | GATE-DEV · Autorisation du premier lot | Socle et migrations dans `apps/bento-v1/`, avec recette locale sur données fictives | [Autorisé le 16 novembre 2026](09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) | Les parcours fonctionnels, le provisionnement et les actions distantes suivent leurs lots |
 | D22 | H1-01 · Première publication et devise du pilote | Connexion locale, premier brouillon, aperçu privé et carte publique FR/EN ; prix en EUR | [Autorisé par le propriétaire](09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) | Recette intégrée locale avant validation du lot |
+| D23 | H1-01 · Validation du premier parcours | Recette locale, Narrateur Windows et essai sur téléphone réalisés | Validé par le propriétaire le 17 novembre 2026 | Clôturer H1-01 à partir des preuves `0c852f2` et `0b5c9e7`. Préparer le prochain parcours. [Suivi Bento](../../SUIVI.md) |
+| D24 | H1-02 · Portée et valeur initiale du choix d'affichage des plats épuisés | Préférer un réglage par restaurant commun à FR/EN et une valeur initiale visible, avec détail désactivé | Proposé le 17 novembre 2026 | Tester les deux modes, bascule immédiate et retour à disponible. [Proposition H1-02](09-backlog-execution.md#h1-02-proposé--mettre-à-jour-la-carte-pendant-le-service) |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
 
