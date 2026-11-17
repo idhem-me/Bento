@@ -2,6 +2,7 @@
   "name": "bento-v1",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": "24.x"
   },
@@ -10,10 +11,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:menu": "node --test tests/menu-values.test.mjs",
     "test:db": "node --test tests/db.test.mjs",
     "test:supabase": "node --test tests/supabase.test.mjs"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"

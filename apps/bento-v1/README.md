@@ -1,6 +1,6 @@
 # Bento V1
 
-Première tranche H1-DB. Ce sous-projet contient le socle Next.js, les migrations locales et la recette SQL. Les parcours de gestion et la vitrine feront l'objet de leurs propres lots. Voir le [mandat](../../docs/refonte/09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) et l'[architecture](../../docs/refonte/05-architecture-et-donnees.md).
+Ce sous-projet contient le socle Next.js, les migrations locales et le premier parcours de publication. Voir le [mandat H1-01](../../docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) et l'[architecture](../../docs/refonte/05-architecture-et-donnees.md).
 
 ## Installation et vérifications locales
 
@@ -10,11 +10,12 @@ Depuis `apps/bento-v1/`, avec Node.js 24 et npm :
 npm ci
 npm run lint
 npm run test:db
+npm run test:menu
 npm run build
 npm run dev -- --port 3100
 ```
 
-La page d'amorçage est sur `http://localhost:3100`. Ses styles utilisent les variables de la feuille globale. Les deux palettes suivent la préférence système.
+Sur `http://localhost:3100`, la racine ouvre `/fr/manage`. Les deux langues disposent de leur écran de connexion et de gestion. Après reprise ou création d'un restaurant, enregistrer le premier plat, ouvrir l'aperçu privé, puis publier. L'aperçu fournit alors le lien `/{locale}/menu/{slug}` accessible sans compte. L'euro est la devise du pilote. Le contenu français est signalé comme tel dans la carte EN. Les thèmes suivent la préférence système et tous les styles du parcours consomment les design tokens de la feuille globale. Les champs et actions reprennent les primitives Base UI utilisées par la référence Nova, avec les styles centralisés Bento.
 
 ESLint 9 est conservé pour respecter les plages de compatibilité des plugins inclus dans `eslint-config-next`. Réexaminer cette version lorsque ces plugins prennent en charge ESLint 10.
 
@@ -36,11 +37,13 @@ Le premier reset rejoue le schéma seul. Le second recrée cette base locale et 
 
 Sur la pile locale jetable, exécuter `npx supabase status` et renseigner `BENTO_LOCAL_SUPABASE_PUBLISHABLE_KEY` avec la valeur **Publishable**, puis lancer `npm run test:supabase`. La recette cible uniquement `http://127.0.0.1:55321`, sans suivre les redirections. Elle utilise l'inscription par e-mail sans confirmation de la configuration locale par défaut.
 
-Le scénario crée deux comptes fictifs et demande leurs sessions à Supabase Auth. Avec la clé publique et les JWT utilisateurs, il vérifie les lectures et écritures via PostgREST, la confidentialité du brouillon, les refus de publication, deux demandes concurrentes pour la même révision et le maintien du prix courant après republication. Les entrées fictives restent dans la pile jetable jusqu'au prochain reset local. Conserver le résultat de la recette sans copier de clés ou de JWT.
+Le scénario crée deux comptes fictifs et demande leurs sessions à Supabase Auth. Avec la clé publique et les JWT utilisateurs, il vérifie la sauvegarde transactionnelle du premier plat, la confidentialité du brouillon, les refus de publication, deux demandes concurrentes pour la même révision et le maintien du prix courant après republication. Les entrées fictives restent dans la pile jetable jusqu'au prochain reset local. Conserver le résultat de la recette sans copier de clés ou de JWT.
+
+Pour la recette dans le navigateur, copier `.env.example` en `.env.local`, renseigner la même clé **Publishable** et utiliser des comptes fictifs créés dans Supabase Auth local. Ouvrir deux profils de navigateur pour vérifier qu'un aperçu de A redirige le visiteur non connecté et reste inaccessible à B. Une fois la carte publiée par A, vérifier sa lecture sans session dans les deux langues, puis modifier le brouillon et contrôler ce qui est en ligne avant de republier. Les UUID du seed SQL servent au moteur de test. Créer de vraies identités locales pour la connexion.
 
 ## Contrat de la première migration
 
 - L'identité vient de Supabase Auth. Le marchand crée un restaurant avec sa propre identité et gère seulement son catalogue. Le slug, le propriétaire et le pointeur de publication sont protégés par des privilèges de colonnes. Un plat appartient à une catégorie du même restaurant.
 - `publish_menu` verrouille le restaurant et vérifie l'identité et la révision éditoriale attendue. Il crée la projection et l'active dans la même transaction. Le brouillon nécessite au moins une catégorie contenant un plat publiable. La répétition d'une publication de la même révision réussit sans créer de nouvelle version.
 - `read_published_menu` sélectionne uniquement la projection active et les prix courants de ses plats. L'archivage éditorial prend effet à la publication. Les tables de gestion et l'historique des publications sont privés. Aucun accès opérateur généraliste n'est prévu dans cette tranche.
-- Les médias, la traduction, les formules, le rendu du catalogue et le comportement public de disponibilité suivront leurs lots. Le prix courant est déjà séparé du contenu éditorial dans la lecture publique.
+- `save_first_dish` vérifie la révision et les rattachements au propriétaire, puis enregistre les éléments du brouillon dans une transaction. Les médias, la traduction automatique, les formules et la disponibilité publique suivent leurs lots.

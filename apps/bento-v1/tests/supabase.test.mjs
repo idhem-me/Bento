@@ -80,12 +80,26 @@ test("Auth et PostgREST cloisonnent le brouillon et exposent la version publiée
   assert.equal(restaurant.owner_id, ownerA.id);
   assert.equal(otherRestaurant.owner_id, ownerB.id);
 
-  const category = await insert("categories", ownerA.token, { restaurant_id: restaurant.id, name: "Plats" });
-  const dish = await insert("dishes", ownerA.token, {
-    restaurant_id: restaurant.id,
-    category_id: category.id,
-    name: "Soupe",
-    price_cents: 650,
+  const firstDish = {
+    target_restaurant: restaurant.id,
+    target_category: null,
+    target_dish: null,
+    restaurant_name: restaurant.name,
+    category_name: "Plats",
+    dish_name: "Soupe",
+    dish_description: "",
+    dish_price_cents: 650,
+    new_slug: null,
+    expected_revision: restaurant.draft_revision,
+  };
+  await request("/rest/v1/rpc/save_first_dish", {
+    method: "POST", token: ownerB.token, body: firstDish, statuses: [403], errorCode: "42501",
+  });
+  assert.equal(await request("/rest/v1/rpc/save_first_dish", {
+    method: "POST", token: ownerA.token, body: firstDish,
+  }), restaurant.id);
+  const [dish] = await request(`/rest/v1/dishes?restaurant_id=eq.${restaurant.id}`, {
+    token: ownerA.token,
   });
   const restaurantRoute = `/rest/v1/restaurants?id=eq.${restaurant.id}`;
   const dishRoute = `/rest/v1/dishes?id=eq.${dish.id}`;

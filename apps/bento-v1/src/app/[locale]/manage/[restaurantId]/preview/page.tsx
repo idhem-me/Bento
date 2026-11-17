@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { publishDraft } from "@/app/actions";
+import { CommandForm } from "@/components/forms";
+import { MenuContent } from "@/components/menu-content";
+import { Notice, Shell } from "@/components/shell";
+import { isLocale, text } from "@/lib/locale";
+import { uuidPattern } from "@/lib/menu-values";
+import { loadPrivateDraft } from "@/lib/private-draft";
+
+export const dynamic = "force-dynamic";
+
+export default async function PreviewPage({ params }: { params: Promise<{ locale: string; restaurantId: string }> }) {
+  const { locale, restaurantId } = await params;
+  if (!isLocale(locale) || !uuidPattern.test(restaurantId)) notFound();
+  const copy = text[locale];
+  const path = `/manage/${restaurantId}/preview`;
+  const href = `/${locale}${path}`;
+  const result = await loadPrivateDraft(locale, restaurantId, true);
+
+  if (!result.draft) return <Shell locale={locale} path={path} showManage>
+    <Notice title={copy.missingDraft} message={copy[result.problem]} locale={locale}
+      href={result.problem === "offline" ? href : undefined} />
+  </Shell>;
+
+  const { restaurant, categories } = result.draft;
+  const ready = categories.some((category) => category.dishes.length > 0);
+  const isCurrent = restaurant.published_revision === restaurant.draft_revision;
+  return (
+    <Shell locale={locale} path={path} showManage>
+      <section className="surface stack">
+        <p className="eyebrow">{copy.stepThree}</p>
+        <h1 className="page-heading">{copy.preview}</h1>
+        <p className="intro">{copy.previewHint}</p>
+        {isCurrent ? <p className="feedback" role="status">{copy.live}</p> : null}
+        <div className="row">
+          <Link className="button-secondary" href={`/${locale}/manage/${restaurant.id}`}>{copy.edit}</Link>
+          {restaurant.published_revision !== null ? <Link className="link" href={`/${locale}/menu/${restaurant.slug}`}>{copy.open}</Link> : null}
+        </div>
+      </section>
+      {ready ? (
+        <>
+          <MenuContent menu={{ name: restaurant.name, categories }} locale={locale} preview />
+          {!isCurrent ? <CommandForm kind="publish" locale={locale} reload={href}
+            action={publishDraft.bind(null, locale, restaurant.id, restaurant.draft_revision)} /> : null}
+        </>
+      ) : <p className="notice">{copy.incomplete}</p>}
+    </Shell>
+  );
+}

@@ -1,6 +1,6 @@
 # Suivi Bento — reprise de conversation
 
-Dernière mise à jour : 16 novembre 2026 (Europe/Paris).
+Dernière mise à jour : 17 novembre 2026 (Europe/Paris).
 
 Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochaine action et journal des sessions. Le [cadrage](docs/refonte/01-cadrage-produit.md) définit le produit ; le [journal des décisions](docs/refonte/11-journal-decisions.md) conserve les arbitrages ; le [backlog](docs/refonte/09-backlog-execution.md) détaille les tâches. Ne pas maintenir plusieurs listes de statuts concurrentes.
 
@@ -9,15 +9,15 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Objectif** : carte numérique FR/EN pour petits restaurants, UX prioritaire, responsive et accessible, sans personnalisation graphique.
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
-- **Autorisé actuellement** : premier lot H1-DB local, dépendances du sous-projet, migrations locales et documentation. Les lots fonctionnels et distants suivent leurs propres autorisations.
-- **Travail en cours** : recette Auth/API écrite ; exécution en attente d'un moteur compatible. H1-01 est proposé et attend l'autorisation du propriétaire.
-- **Git** : arbre propre au départ sur `95fa301`, référence de suivi locale `origin/main` à `8ced5cc`. Vérification directe de GitHub indisponible lors de la reprise.
+- **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
+- **Travail en cours** : H1-01 implémenté. Recette HTTP sur API simulée réussie ; recette Supabase réelle et contrôles navigateur à réaliser.
+- **Git** : H1-01 démarré sur `417c43b`, référence de suivi locale `origin/main` à `8ced5cc`. Les changements locaux H1-01 ont été repris le 17 novembre.
 
-## Prochaine étape — Recette intégrée et autorisation H1-01
+## Tâche actuelle — H1-01 — EN COURS
 
-**Livré** — [Test Auth et PostgREST](apps/bento-v1/README.md#recette-auth-et-api) avec deux comptes fictifs et scénario public, ainsi que le [mandat H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat).
+**Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Utiliser une machine avec un moteur compatible ou convenir de l'installation sur Windows, puis rejouer les migrations et lancer `npm run test:supabase`. Recueillir l'accord sur le périmètre H1-01 et le prix en EUR pour le pilote. Aucun chantier de déploiement n'est ouvert.
+**Reprise** — Démarrer la pile Supabase locale sur un moteur compatible, rejouer les migrations, puis lancer `npm run test:supabase` et vérifier le parcours A/B/visiteur ainsi que le clavier, le mobile et les thèmes dans le navigateur. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -40,8 +40,8 @@ Statuts : À FAIRE · PRÊTE · EN COURS · EN ATTENTE DE VALIDATION · BLOQUÉE
 | PREP-06 | Préparer pilote et exploitation | TERMINÉE | [Procédure](docs/refonte/14-pilote-et-mise-en-service.md) et relevé DNS ; répétition à faire avant ouverture |
 | GATE-DEV | Valider conception et premier lot applicatif | TERMINÉE | Autorisation explicite reçue pour H1-DB local |
 | H1-DB | Initialiser la base V1 neuve et isolée | TERMINÉE | [Lot local](apps/bento-v1/README.md) ; rejeu PostgreSQL et accès vérifiés, pile Supabase complète à vérifier |
-| H1 | Construire MVP par parcours verticaux | À FAIRE | GATE-DEV ; H1-DB avant les parcours persistants ; découper en tickets avant exécution |
-| H1-01 | Publier un premier plat | EN ATTENTE DE VALIDATION | [Mandat proposé](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) ; approbation du lot et devise pilote |
+| H1 | Construire MVP par parcours verticaux | EN COURS | H1-01 en recette, lots suivants à découper avant exécution |
+| H1-01 | Publier un premier plat | EN COURS | Fonctionnalité implémentée ; recette réelle Supabase et navigateur à effectuer |
 | H1-DOM | Mettre en service `bento.mtmd.fr` sur le MVP relié à la base neuve | À FAIRE | Fin H1, MVP validé, répétition et retour arrière vérifiés, autorisation explicite |
 | H2 | Pilote et validation produit | À FAIRE | H1-DOM vérifiée, sécurité/exploitation minimum, testeurs |
 | H3 | Préparation commerciale | À FAIRE | Usage et valeur payante démontrés |
@@ -185,6 +185,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Preuve locale : Windows signale WSL absent ; Docker et Podman sont indisponibles. `test:supabase` atteint la tentative de connexion locale mais reçoit `ECONNREFUSED` avant toute requête Auth. La vérification intégrée reste à exécuter sur un moteur compatible. Aucun logiciel système installé, aucun environnement distant modifié.
 - Vérifications : lint, syntaxe du test d'intégration, deux tests SQL embarqués et 71 liens locaux réussis ; diff vérifié.
 - Prochaine action : confirmer l'environnement de recette et autoriser H1-01, dont l'EUR proposé pour le pilote.
+
+### 2026-11-17 — H1-01 — Première publication
+
+- Autorisation : le propriétaire valide H1-01 et l'EUR pour le pilote, consigné en D22. Base de départ `417c43b` ; travaux locaux repris le 17 novembre.
+- Fait : connexion locale et reprise, sauvegarde transactionnelle du premier plat, aperçu propriétaire, publication et lecture publique FR/EN en EUR. Styles par design tokens uniquement ; contrôles Base UI et thèmes système. Migration et tests confinés à `apps/bento-v1/`.
+- Preuves : lint et build Next.js 16.4.6, quatre tests SQL embarqués et quatre tests de valeurs/reprise. Sur un build de production et une API fictive en boucle locale, vérification HTTP des formulaires de connexion, sauvegarde et publication, redirection de reprise, refus B, `no-store` et distinction carte absente/panne. Les tests HTTP ne remplacent pas Supabase Auth/PostgREST réels.
+- Reste : Docker ou Podman indisponible sur le poste. Rejouer les migrations sur la pile complète, exécuter `test:supabase` et la recette navigateur (clavier, mobile et thèmes) sur des comptes locaux fictifs. Lot gardé EN COURS. Aucun déploiement effectué.
 
 ### Format des prochaines entrées
 

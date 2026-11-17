@@ -27,6 +27,7 @@ Date de mise à jour : 16 novembre 2026. Source des validations : réponses expl
 | D19 | O04 · Socle, implantation et publication | Next.js/Node, Supabase neuf, `apps/bento-v1/`, Hostinger si compatible et activation atomique de la version publique | [Validé le 16 novembre 2026](adr/0003-socle-v1.md) | Confirmer forfait, SMTP et sauvegarde ; création après GATE-DEV/H1-DB |
 | D20 | O07 · Référence UI et recette du pilote | shadcn/ui Base UI/Nova, clair et sombre communs, cible WCAG 2.2 AA et usage exclusif des design tokens pour les styles | [Validé le 16 novembre 2026](06-design-system.md) | Revue des styles et recette manuelle et automatisée sur l'application ; objectifs de succès à préciser d'après le pilote |
 | D21 | GATE-DEV · Autorisation du premier lot | Socle et migrations dans `apps/bento-v1/`, avec recette locale sur données fictives | [Autorisé le 16 novembre 2026](09-backlog-execution.md#lot-initial-proposé-pour-gate-dev) | Les parcours fonctionnels, le provisionnement et les actions distantes suivent leurs lots |
+| D22 | H1-01 · Première publication et devise du pilote | Connexion locale, premier brouillon, aperçu privé et carte publique FR/EN ; prix en EUR | [Autorisé par le propriétaire](09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) | Recette intégrée locale avant validation du lot |
 
 [D14 : ADR de stratégie](adr/0001-reconstruction-selective.md). Les changements documentaires n'impliquent ni modification du produit ni correction des risques audités.
 
