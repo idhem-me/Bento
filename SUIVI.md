@@ -10,14 +10,14 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Stratégie validée** : reconstruction à neuf avec récupération sélective de code/logique utile.
 - **Phase** : socle H1-DB local dans `apps/bento-v1/`. Code historique conservé comme référence.
 - **Autorisé actuellement** : H1-DB et H1-01 locaux, avec prix en EUR pour le pilote. Le déploiement et les autres lots relèvent d'autorisations distinctes.
-- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. La recette Auth/PostgREST réelle reste à exécuter.
+- **Travail en cours** : H1-01 en recette. Les contrôles Chromium sur API simulée sont passés. Windows attend un redémarrage pour la préparation WSL 2. Docker Desktop pourra être relancé après vérification de la plateforme de virtualisation.
 - **Git** : implémentation H1-01 commitée dans `e62fa51` ; référence de suivi locale `origin/main` à `8ced5cc`. Le contrôle direct de GitHub a échoué à la reprise.
 
 ## Tâche actuelle — H1-01 — EN COURS
 
 **Mandat autorisé** — [H1-01](docs/refonte/09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat), prix en EUR pour le pilote.
 
-**Reprise** — Convenir d'une machine équipée d'un moteur compatible ou de la préparation de WSL 2 et Docker Desktop sur ce Windows. Démarrer Supabase, rejouer les migrations et lancer `npm run test:supabase`. Confirmer le parcours A/B/visiteur sur la pile réelle et compléter la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
+**Reprise** — Après redémarrage de Windows, vérifier `wsl --version`, relancer l'installateur Docker Desktop vérifié en mode utilisateur avec WSL 2, puis contrôler le moteur avec `docker info`. Démarrer Supabase, rejouer les migrations et lancer `npm run test:supabase`. Confirmer le parcours A/B/visiteur sur la pile réelle et compléter la recette avec lecteur d'écran et appareil tactile réel. Voir la [recette](apps/bento-v1/README.md#recette-auth-et-api).
 
 ## Plan global et file de travail
 
@@ -199,6 +199,13 @@ Un commit sans push reste local ; un fichier non commité n'est pas sauvegardé 
 - Preuves : connexion et lien d'évitement au clavier, focus et association du message après prix invalide, conservation de la saisie, correction et publication au clavier, aperçu refusé à B, FR/EN et langue du contenu, changement de langue au toucher simulé. Pas de débordement horizontal aux cas vérifiés à 320 px ; carte longue vérifiée à 200 % de taille de texte en clair et sombre. Axe-core 4.14.1 n'a signalé aucune violation sur cinq états testés.
 - Reste : scénario réel Auth/PostgREST, lecteur d'écran et appareil tactile réel. Aucun moteur Docker/Podman détecté, WSL absent, aucun service à l'écoute sur le port Supabase local 55321. La version de Windows et la mémoire observées permettent d'étudier WSL 2 et Docker Desktop ; virtualisation et droits administrateur à confirmer.
 - Prochaine action : convenir de l'environnement de recette (machine équipée ou installation sur ce poste), puis suivre le [README Bento V1](apps/bento-v1/README.md#recette-auth-et-api). H1-01 reste EN COURS.
+
+### 2026-11-17 — H1-01 — Préparation de la pile locale sur Windows
+
+- Autorisation : le propriétaire valide la préparation de WSL 2 et Docker Desktop sur ce poste.
+- WSL : installation avec élévation et sans distribution additionnelle terminée avec le code 0. Le binaire WSL 3.0.5 est présent et DISM a lancé l'activation de `VirtualMachinePlatform`. Windows signale `RebootPending`. La capacité à démarrer WSL 2 reste à confirmer après redémarrage. [Installation WSL](https://learn.microsoft.com/windows/wsl/install)
+- Docker : téléchargement officiel dans `apps/bento-v1/.supabase-local/` (ignoré par Git), signature Authenticode valide, éditeur Docker Inc. L'installation pour le compte Windows a renvoyé le code 1, avec `Virtual Machine Platform` inactive dans son journal. Relancer après le redémarrage et suivre les étapes de premier démarrage. [Installation Docker Desktop pour Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+- Reste : redémarrage Windows, vérification du moteur, puis recette Supabase locale. La recette réelle reste à exécuter. Diff limité au suivi.
 
 ### Format des prochaines entrées
 
