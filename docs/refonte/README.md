@@ -1,5 +1,7 @@
 # Tableau de bord de la refonte
 
+Le [plan UX/UI avant pilote](15-plan-ux-ui.md) détaille les tranches, les composants et les critères de recette. Le [suivi](../../SUIVI.md) porte le point de reprise.
+
 **Reprise opérationnelle : [SUIVI.md](../../SUIVI.md).** Les statuts courants et la prochaine tâche y sont centralisés ; ce document sert d'index documentaire. Son avancement ci-dessous décrit l'initialisation, pas une seconde file de travail à maintenir.
 
 Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96fb2c715d805be1c14f64172f2bfecb7, identique à l'audit initial. Le clonage était propre avant les modifications documentaires.
@@ -14,7 +16,7 @@ Mise à jour : 14 novembre 2026. Branche récupérée : main. Commit : dde70cd96
 | PRIORITIZE | Trajectoire qualitative provisoire |
 | DELIVERY | Socle H1-DB local livré ; recette intégrée à exécuter et premier parcours proposé |
 
-La reconstruction se fait dans `apps/bento-v1/` avec reprise sélective. Les sources historiques restent disponibles comme référence. La décision D21 autorise le socle H1-DB local. Le suivi précise les autorisations qui restent à recueillir.
+La reconstruction se fait dans `apps/bento/` avec reprise sélective. Les sources historiques restent disponibles comme référence. La décision D21 autorise le socle H1-DB local. Le suivi précise les autorisations qui restent à recueillir.
 
 ## Ordre de lecture
 
@@ -30,7 +32,7 @@ La reconstruction se fait dans `apps/bento-v1/` avec reprise sélective. Les sou
 
 La validation des parcours et des règles de publication, de traduction et de filtrage est consignée dans le [journal](11-journal-decisions.md#arbitrages-prep-02b). Le [suivi](../../SUIVI.md) donne le point de reprise et le backlog détaille les investigations préparatoires.
 
-Le fournisseur de traduction, le socle, la référence UI et sa recette sont validés. Les styles V1 utilisent exclusivement les design tokens. La [recette Auth et API](../../apps/bento-v1/README.md#recette-auth-et-api) et le [premier parcours H1-01](09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) sont prêts pour la suite. L'offre Hostinger et le devenir des routes historiques restent à confirmer.
+Le fournisseur de traduction, le socle, la référence UI et sa recette sont validés. Les styles V1 utilisent exclusivement les design tokens. La [recette Auth et API](../../apps/bento/README.md#recette-auth-et-api) et le [premier parcours H1-01](09-backlog-execution.md#h1-01-proposé--publier-un-premier-plat) sont prêts pour la suite. L'offre Hostinger et le devenir des routes historiques restent à confirmer.
 
 ## Sources de vérité
 

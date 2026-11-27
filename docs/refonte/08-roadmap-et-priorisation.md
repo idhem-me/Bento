@@ -1,5 +1,7 @@
 # Roadmap et priorisation
 
+Le [plan UX/UI avant pilote](15-plan-ux-ui.md) détaille les tranches, les composants et les critères de recette. Le [suivi](../../SUIVI.md) porte le point de reprise.
+
 Statut : proposition qualitative à valider, adaptée à une reconstruction à neuf avec récupération sélective. Aucune date ferme.
 
 ## Méthode

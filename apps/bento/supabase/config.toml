@@ -1,0 +1,56 @@
+project_id = "bento-v1-local"
+
+[api]
+port = 55321
+schemas = ["public"]
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+port = 55323
+
+[local_smtp]
+port = 55324
+
+[analytics]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3100"
+additional_redirect_urls = [
+  "http://localhost:3100/fr/account/confirm",
+  "http://localhost:3100/en/account/confirm",
+  "http://localhost:3100/fr/account/reset-password",
+  "http://localhost:3100/en/account/reset-password",
+  "http://127.0.0.1:3100/fr/account/confirm",
+  "http://127.0.0.1:3100/en/account/confirm",
+  "http://127.0.0.1:3100/fr/account/reset-password",
+  "http://127.0.0.1:3100/en/account/reset-password",
+  "http://127.0.0.1:43128/fr/account/confirm",
+  "http://127.0.0.1:43128/en/account/confirm",
+  "http://127.0.0.1:43128/fr/account/reset-password",
+  "http://127.0.0.1:43128/en/account/reset-password",
+]
+minimum_password_length = 8
+
+[auth.rate_limit]
+email_sent = 100
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "2s"
+
+[auth.email.template.confirmation]
+subject = "Bento — Confirmez votre adresse / Confirm your email"
+content_path = "./supabase/templates/confirm.html"
+
+[auth.email.template.recovery]
+subject = "Bento — Réinitialisez votre mot de passe / Reset your password"
+content_path = "./supabase/templates/recovery.html"

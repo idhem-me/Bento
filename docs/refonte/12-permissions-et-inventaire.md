@@ -37,6 +37,12 @@ A est propriétaire du restaurant examiné. B est un autre restaurateur authenti
 
 Ce tableau formule des orientations de reprise. Il ne valide aucune copie de données ni aucune modification de l'historique.
 
+### Archive Storage transmise le 25 novembre 2026
+
+- **Confirmé par lecture locale** — Le ZIP de 29,2 Mo contient 64 images, dont 59 PNG et 5 JPEG. Les 64 CRC correspondent et les 64 fichiers ont été décodés et réencodés en WebP en mémoire dans les limites de la V1. Aucun export PostgreSQL ni fichier de correspondance n'est présent.
+- **À confirmer** — Le nom de l'archive porte une référence différente du projet Supabase déclaré pour la suite. La référence seule ne prouve ni la provenance exacte des fichiers ni le rôle du projet hébergé. Le ZIP ne permet pas d'associer les images aux restaurants et plats ni de retrouver les utilisateurs, les cartes ou les textes.
+- **Reprise possible** — Sélectionner les photos utiles et les rattacher par le parcours photo V1 après établissement de leur correspondance. Pour analyser une reprise de données structurées, obtenir séparément un export logique de la base historique ou des tables concernées. Lire cet export sur une cible isolée avant d'approuver les données à reprendre. [Sauvegardes Supabase](https://supabase.com/docs/guides/platform/backups) · [Répétition Bento](14-pilote-et-mise-en-service.md#répétition-avant-bascule)
+
 ## Preuves restantes et recette
 
 | Étape | Preuves attendues |

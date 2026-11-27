@@ -11,13 +11,13 @@ D14 et D16 fixent la reconstruction sélective, la base neuve et le domaine `ben
 ## Options et recommandation
 
 1. **Stack** — Next.js App Router, TypeScript et Node standard, interface shadcn/ui, projet Supabase neuf pour Auth/PostgreSQL/Storage. Une SPA avec API et services d'identité/stockage séparés ajoute des frontières à exploiter. Un VPS avec Supabase auto-hébergé donne plus de contrôle et demande une charge de maintenance plus élevée.
-2. **Implantation** — Répertoire autonome `apps/bento-v1/` dans le dépôt actuel. Un dépôt distinct est envisageable si le build ou les secrets ne peuvent pas être isolés. Une branche de longue durée crée un coût de rapprochement des changements.
+2. **Implantation** — Répertoire autonome `apps/bento/` dans le dépôt actuel. Un dépôt distinct est envisageable si le build ou les secrets ne peuvent pas être isolés. Une branche de longue durée crée un coût de rapprochement des changements.
 3. **Hébergement** — Priorité à Hostinger si le forfait existant supporte Node.js et les tâches planifiées avec le budget prévu. Vercel Pro est une alternative à chiffrer et à autoriser en cas d'incompatibilité. Les preuves et limites des offres figurent dans le comparatif.
 4. **Publication** — Contenu de gestion privé et projection publique activée atomiquement. Prix et disponibilité courants restent liés aux plats, indépendamment des versions éditoriales. Les médias et traductions visibles sont limités aux références publiques. Les écritures directes sur une carte publique et la duplication complète des tables sont les alternatives étudiées.
 
 ## Décision
 
-Le propriétaire valide le socle Next.js/Node et Supabase neuf, le sous-projet `apps/bento-v1/`, la priorité à Hostinger sous réserve de compatibilité et la publication par version active. Le forfait Hostinger, l'environnement SMTP, les sauvegardes et les modalités de recette restent à confirmer en PREP-06. La création du sous-projet et de la base neuve relève de l'autorisation du lot initial à GATE-DEV.
+Le propriétaire valide le socle Next.js/Node et Supabase neuf, un sous-projet autonome, la priorité à Hostinger sous réserve de compatibilité et la publication par version active. Le sous-projet est créé lors du lot initial GATE-DEV sous le nom `bento-v1`, puis renommé `apps/bento/` sur accord du propriétaire en D47. Le forfait Hostinger, l'environnement SMTP, les sauvegardes et les modalités de recette restent à confirmer en PREP-06.
 
 ## Conséquences et preuve de reprise
 

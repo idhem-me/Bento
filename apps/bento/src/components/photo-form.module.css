@@ -1,0 +1,6 @@
+.preview {
+  display: block;
+  max-inline-size: min(var(--full-width), var(--grid-column));
+  block-size: auto;
+  border-radius: var(--radius);
+}

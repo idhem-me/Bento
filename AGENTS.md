@@ -42,6 +42,7 @@ Lire le [tableau de bord](docs/refonte/README.md), le [cadrage](docs/refonte/01-
 - Aucune bibliothèque UI concurrente sans nécessité démontrée.
 - La grille Bento ne doit pas contraindre la compréhension. Ne pas imposer colonnes ou esthétique japonisante au détriment de l'usage.
 - Viser WCAG 2.2 AA comme cible à vérifier, pas comme conformité acquise. Vérifier clavier, focus, lecteurs d'écran, zoom, contrastes, tactile, erreurs et textes longs.
+- Adapter la recette aux changements du lot. Réserver les essais manuels au lecteur d'écran et sur téléphone réel aux changements qui touchent directement les usages concernés et à la recette intégrée avant ouverture du pilote.
 - Vérifier clair/sombre tant que les deux thèmes sont maintenus. Sonner reste en haut au centre dans l'existant ; ne pas masquer une action critique.
 - Tout nouveau libellé couvre FR/EN. Ne jamais déduire automatiquement allergènes ou propriétés alimentaires.
 

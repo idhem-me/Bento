@@ -1,6 +1,48 @@
 # UX/UI et référentiel shadcn
 
+Le [plan UX/UI avant pilote](15-plan-ux-ui.md) détaille les tranches, les composants et les critères de recette. Le [suivi](../../SUIVI.md) porte le point de reprise.
+
 **16 novembre 2026 · PREP-05 · Référence, thèmes et recette validés.** Le propriétaire demande l'usage exclusif des design tokens pour les styles de la V1. Le [cadrage](01-cadrage-produit.md) valide une identité commune. Le restaurateur fournit nom, logo, photos et contenu. La disposition suit l'ordre de lecture des [parcours validés](04-parcours-ux.md).
+
+## Direction artistique retenue · 27 novembre 2026
+
+La base ci-dessous est appliquée au DS local. Les boutons répondent à la pression avec un déplacement de 1 px. Les changements de fond des contrôles durent 120 ms et le détail d’un plat apparaît sur 180 ms. La préférence de mouvement réduit rend ces changements immédiats. Durées, courbe et distances sont définies dans les tokens globaux.
+
+Sur la carte, le premier regard va au nom du plat et au prix. Les photos apportent la couleur du restaurant. Dans la gestion, un bouton bleu franc signale le moment où le restaurateur publie sa carte. Une même famille typographique relie ces deux usages.
+
+### Benchmark et traduction pour Bento
+
+| Référentiel | Principe observé | Application proposée |
+|---|---|---|
+| [Uber Base · typographie](https://base.uber.com/6d2425e9f/p/976582-typography/b/98142c) | Une échelle modulaire donne une présence particulière aux grands titres. | Réserver le plus grand corps au nom du restaurant. Composer ensuite la carte comme une liste éditoriale, avec les prix alignés et de l’espace entre catégories. |
+| [Apple HIG · boutons](https://developer.apple.com/design/human-interface-guidelines/buttons) | Un bouton rempli avec la couleur d’accent attire l’attention sur l’action privilégiée. Le bouton donne un retour à la pression. | « Publier la carte » porte l’accent. « Aperçu » reste secondaire et conserve la même hauteur tactile. Une carte publique de simple lecture peut se passer de bouton primaire. |
+| [Radix Colors · rôles des nuances](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) | Les séparateurs discrets et les limites de contrôles interactifs occupent des rôles distincts dans l’échelle. | Séparer deux plats par un filet léger. Employer un contour plus lisible pour identifier un champ et un anneau distinct pour suivre le clavier. |
+
+### Palette candidate pour Nova
+
+État confirmé dans l’arbre local basé sur `6857bdf` : le [référentiel CSS](../../apps/bento/src/app/globals.css) définit déjà ces rôles dans deux thèmes, avec Inter et un bouton primaire monochrome. Le tableau ci-dessous est la proposition pour la revue DA. Le tableau PREP-05 plus bas conserve la base de départ.
+
+| Token sémantique | Clair | Sombre | Usage |
+|---|---|---|---|
+| `background` / `card` | #F9F9F7 / #FFFFFF | #151618 / #202124 | Fond légèrement chaud et panneau de formulaire |
+| `foreground` / `muted-foreground` | #191A1D / #585B61 | #F5F5F3 / #B9BBC2 | Nom, prix / description |
+| `border` / `input` | #E5E5E1 / #82848A | #343539 / #80838B | Filet décoratif / contour nécessaire au repérage |
+| `primary` / `primary-foreground` | #185ADB / #FFFFFF | #82ACFF / #111318 | Bouton de publication et son texte |
+| `primary-hover` / `primary-pressed` | #164FC2 / #1245AC | #98BAFF / #719EF5 | Survol / pression du bouton |
+| `ring` | #185ADB | #82ACFF | Anneau externe décalé du contrôle |
+
+Les composants consomment les rôles du référentiel commun. Le thème suit la préférence système. L’erreur conserve ses rôles dédiés et un message près du champ. Calcul sRGB de la proposition au repos : texte du CTA **5,96:1** en clair et **8,22:1** en sombre. Le contour du champ atteint **3,55:1** sur le fond clair et **4,24:1** sur le panneau sombre. Les filets décoratifs peuvent rester discrets puisque le titre, la proximité et l’espacement structurent aussi les groupes.
+
+### Typographie, densité et revue
+
+Les libellés de champs, de choix et de groupes utilisent `label-size` (0,8125 rem) et `label-weight` (400). Les valeurs saisies restent à 1 rem et les boutons utilisent une graisse de 450. Le catalogue propose une lecture en colonne de 390 px maximum via `?view=mobile`. Les exemples de gestion et de compte sont dépliés à l’ouverture.
+
+**Révision des espacements du 27 novembre.** Carbon aligne les hauteurs des boutons et des champs associés et réserve une zone de fin aux sélecteurs. Spectrum nomme les espacements selon leur fonction et leur taille. Bento reprend les hauteurs minimales compact / standard / confort de 32 / 40 / 48 px à la taille de texte par défaut. Le padding horizontal du champ suit 8 / 12 / 16 px, le retrait du chevron 12 / 16 / 20 px, et l’intervalle entre groupes 16 / 24 / 32 px. Les boutons gardent un libellé de 14 px et les champs un texte de 16 px. Sur un appareil tactile la cible interactive des boutons et champs atteint au minimum 44 px. Le contour latéral discret et le bord inférieur plus lisible précèdent l’anneau de focus. Le playground permet de comparer les trois densités puis de les appliquer à la carte et aux formulaires. [Carbon, boutons](https://www.carbondesignsystem.com/building-blocks/core/components/button/specifications), [Carbon, sélecteurs](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/specifications), [Spectrum, tokens](https://spectrum.adobe.com/page/design-tokens)
+
+- **Police proposée** : [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), puis `system-ui, sans-serif` dans `font-body`. Une seule famille. Corps à 1 rem avec interligne 1,5, noms de plats en 600, titres de catégorie en 700 avec `text-section`. Réserver le resserrement des lettres aux grands titres. Examiner « Œufs à la crème », « Épuisé », « €12.50 » et « 12,50 € » avec la police chargée et avec son repli.
+- **Carte sur téléphone** : une colonne, marge issue de `page-gutter`, rythme de ligne avec `space-3`, séparation des catégories avec `space-8`. Garder le montant entier. Si le nom et le prix se disputent la largeur, permettre au nom de revenir à la ligne puis au prix de passer sous le nom. Sans photo, le texte récupère la place. Sur grand écran, garder les prix proches des plats.
+- **Interaction** : conserver `control-target` à 2,75 rem et `radius` à 0,625 rem. Un filtre sélectionné porte une coche et un état accessible. La pression change le fond immédiatement, y compris en mouvement réduit. Un échec de publication conserve la saisie, identifie le champ et donne une action de reprise.
+- **À valider sur écrans** : carte et formulaire en erreur, en clair et sombre, à 320 px CSS et sur grand écran. Vérifier FR/EN, zoom à 200 %, focus visible, CTA pressé et contraste sur les surfaces réellement adjacentes. L’inventaire du Figma et la validation visuelle restent ouverts.
 
 ## Référence et inventaire
 
@@ -62,4 +104,8 @@ Cible **WCAG 2.2 AA**, sur des parcours complets avec contrôle manuel et automa
 
 Automatiser les contrôles détectables de structure et d'accessibilité sur les écrans et états représentatifs. Garder les vérifications manuelles pour le focus, les annonces, la lecture et les interactions réelles. Un échec sur une action essentielle déclenche une correction puis un nouveau passage avant acceptation du parcours pour le pilote.
 
+**Fréquence des essais manuels (D29)** — À chaque lot, sélectionner les contrôles de la matrice selon les changements et les preuves existantes. Cibler le lecteur d'écran sur les changements qui affectent la lecture, la navigation ou les annonces, et le téléphone réel sur ceux qui affectent la disposition ou l'interaction tactile sur mobile. Couvrir les deux en recette intégrée avant ouverture du pilote. [Journal des décisions](11-journal-decisions.md#décisions-produit-et-organisation)
+
 **Validation du 16 novembre** — Base UI/Nova, modes clair et sombre, cible WCAG 2.2 AA et styles exclusivement pilotés par les design tokens. La palette et la typographie sont des valeurs de départ à vérifier en rendu. Les vérifications d'application restent à réaliser dans le futur lot autorisé.
+
+La bibliothèque Bento existante est la base de personnalisation. Le [plan UX/UI](15-plan-ux-ui.md) donne le kit Figma éditable et les routes du playground bilingue.
