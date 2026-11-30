@@ -1,5 +1,7 @@
 "use client";
 
+import { DsSelect } from "./ds-pickers";
+
 import { Button } from "@base-ui/react/button";
 import { Input } from "@base-ui/react/input";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
@@ -150,11 +152,9 @@ export function InformationForm({ action, initial, revision, locale, timeZones, 
           {fieldError("days")}
         </div>
         <div className="field">
-          <label htmlFor={`${formId}-timezone`}>{copy.timezone}</label>
-          <span className="select-wrap"><select {...field("timezone")}>
-            <option value="">{copy.timezoneMissing}</option>
-            {timeZones.map((zone) => <option key={zone} value={zone}>{zone}</option>)}
-          </select></span>
+          <DsSelect id={`${formId}-timezone`} label={copy.timezone} value={details.timezone} disabled={pending}
+            options={[{ value: "", label: copy.timezoneMissing }, ...timeZones.map(zone => ({ value: zone, label: zone }))]}
+            onValueChange={timezone => setDetails(current => ({ ...current, timezone }))} {...validation("timezone")} />
           {fieldError("timezone")}
         </div>
         {days.map((day) => {
@@ -165,13 +165,9 @@ export function InformationForm({ action, initial, revision, locale, timeZones, 
             <fieldset className="option-fieldset stack" key={day.day}>
               <legend>{dayName}</legend>
               <div className="field">
-                <label htmlFor={dayId}>{copy.dayState}</label>
-                <span className="select-wrap"><select id={dayId} className="input" value={day.state} disabled={pending}
-                  onChange={(event) => changeDay(day, event.currentTarget.value as DayState)} {...validation(dayKey)}>
-                  <option value="unset">{copy.unset}</option>
-                  <option value="closed">{copy.closed}</option>
-                  <option value="open">{copy.open}</option>
-                </select></span>
+                <DsSelect<DayState> id={dayId} label={copy.dayState} value={day.state} disabled={pending}
+                  options={([{ value: "unset", label: copy.unset }, { value: "closed", label: copy.closed }, { value: "open", label: copy.open }])}
+                  onValueChange={value => changeDay(day, value)} {...validation(dayKey)} />
                 {fieldError(dayKey)}
               </div>
               {day.state === "open" ? (

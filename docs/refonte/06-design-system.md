@@ -6,6 +6,16 @@ Le [plan UX/UI avant pilote](15-plan-ux-ui.md) détaille les tranches, les compo
 
 ## Direction artistique retenue · 27 novembre 2026
 
+**Révision du 30 novembre.** Le playground expose Système, Clair et Sombre ; le lien mémorise le choix et permet de partager une revue. Le mode Système suit la préférence de l’appareil. Les tokens distinguent le fond de page, la carte et la surface surélevée des panneaux et menus, selon la hiérarchie d’apparence des [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/dark-mode).
+
+La typographie Inter, les libellés légers et le primaire monochrome reprennent la sobriété recherchée dans [Uber Base](https://base.uber.com/). Pour la carte de formule, l’interprétation Bento de [Wise Design](https://wise.design/) associe une surface sauge, un prix visible au repos et une révélation du détail en 220 ms. Le réglage de mouvement réduit rend cette ouverture immédiate. Rayons, espacements, surfaces, ombres et mouvement sont définis dans le référentiel CSS commun.
+
+La variante Accent distingue la publication. Elle réutilise le bouton de base et associe ses quatre rôles (fond, texte, survol, pression) aux tokens de couleur d’accent du thème. Le focus, la désactivation, la taille et le mouvement suivent les règles communes des boutons.
+
+**Boutons · révision propriétaire.** Le primaire utilise les tokens `button-primary` et `button-primary-text` : noir en clair, surface claire en sombre. Le secondaire porte un contour, le bouton lien un soulignement et le ghost un fond au survol. La largeur et la typographie sont communes aux quatre variantes. Le bleu reste disponible pour les sélections et le focus.
+
+**Révision du catalogue** · Inter variable auto-hébergée est la police globale. Les CTA primaires et secondaires occupent la largeur disponible de leur conteneur. Le playground expose les primitives par usage : actions, champs, états et navigation. Le select Base UI gère les options et le clavier dans le catalogue et le formulaire d’informations pratiques. Le calendrier compose une grille de dates et un popover avec choix, effacement et navigation clavier. Le panneau inférieur emploie Drawer et la barre basse utilise les ancres du catalogue. Les échantillons remplacent les formulaires métier de la précédente revue. [Select officiel](https://ui.shadcn.com/docs/components/base/select), [composition Date Picker](https://ui.shadcn.com/docs/components/base/date-picker)
+
 La base ci-dessous est appliquée au DS local. Les boutons répondent à la pression avec un déplacement de 1 px. Les changements de fond des contrôles durent 120 ms et le détail d’un plat apparaît sur 180 ms. La préférence de mouvement réduit rend ces changements immédiats. Durées, courbe et distances sont définies dans les tokens globaux.
 
 Sur la carte, le premier regard va au nom du plat et au prix. Les photos apportent la couleur du restaurant. Dans la gestion, un bouton bleu franc signale le moment où le restaurateur publie sa carte. Une même famille typographique relie ces deux usages.
@@ -34,6 +44,14 @@ Sur la carte, le premier regard va au nom du plat et au prix. Les photos apporte
 Les composants consomment les rôles du référentiel commun. Le thème suit la préférence système. L’erreur conserve ses rôles dédiés et un message près du champ. Calcul sRGB de la proposition au repos : texte du CTA **5,96:1** en clair et **8,22:1** en sombre. Le contour du champ atteint **3,55:1** sur le fond clair et **4,24:1** sur le panneau sombre. Les filets décoratifs peuvent rester discrets puisque le titre, la proximité et l’espacement structurent aussi les groupes.
 
 ### Typographie, densité et revue
+
+**Profils mobile et bureau.** Chaque profil du playground possède sa préférence de densité S/M/L, initialement M, mémorisée dans le navigateur. Sous 40 rem et dans l’aperçu mobile, le sélecteur modifie le profil mobile. À partir de 40 rem en pleine largeur, il modifie le profil bureau. Les rôles de typographie et d’espacement sont communs ; les tokens de profil définissent les planchers de hauteur de contrôle et de corps de saisie. Sur petit écran ou appareil tactile, ils valent 2,75 rem et 1 rem. Les portails héritent du profil au niveau racine.
+
+Après revue de la densité S, ses espacements passent à 6 px entre libellé et champ, 10 px entre contrôles et 14 px de marge intérieure des cartes. Les groupes d’un formulaire sont séparés de 20 px. Les valeurs sont portées par les tokens de densité partagés.
+
+**Densités S/M/L · 30 novembre.** Les libellés utilisent 12/13/14 px, les boutons 13/14/15 px et la saisie 15/16/18 px à l’échelle de texte par défaut. En tactile, la saisie garde un minimum de 1 rem. Les tokens `field-gap`, `item-gap` et `card-gap` règlent respectivement la proximité libellé/champ, l’intervalle entre contrôles et le rythme interne des cartes. Les options ouvertes héritent de la densité du playground.
+
+**Ajustement des champs après revue du sélecteur.** Les tokens `field-inline` et `field-block` donnent respectivement 12/16/20 px sur les côtés et 6/10/14 px en hauteur pour Compact/Standard/Confort. Le texte, la zone multiligne, le select et le déclencheur du calendrier partagent ces espacements. Le chevron du select occupe une case de 16 px, conserve sa largeur et pivote à l’ouverture.
 
 Les libellés de champs, de choix et de groupes utilisent `label-size` (0,8125 rem) et `label-weight` (400). Les valeurs saisies restent à 1 rem et les boutons utilisent une graisse de 450. Le catalogue propose une lecture en colonne de 390 px maximum via `?view=mobile`. Les exemples de gestion et de compte sont dépliés à l’ouverture.
 

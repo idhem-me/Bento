@@ -97,6 +97,10 @@ Ordre de travail validé par le propriétaire le 25 novembre 2026. H1-DOM est su
 
 ## D51 — Typographie et accent de la carte
 
+**30 novembre · Orientation demandée, réalisation à examiner.** Le propriétaire retient Apple HIG comme référence d’usage, Uber pour la sobriété et Wise pour les cartes et le mouvement. Une commande d’apparence explicite est demandée dans le playground. La surface sauge et les valeurs de mouvement du [référentiel](06-design-system.md) sont des choix de réalisation soumis à la revue visuelle.
+
+**Révision propriétaire** · Inter remplace Instrument Sans comme police globale. Les CTA occupent la pleine largeur de leur conteneur. Le playground doit exposer les composants isolés, les sélecteurs personnalisés et les compositions mobiles. La validation du rendu reste ouverte.
+
 **Base validée le 27 novembre 2026.** Le propriétaire autorise son application au DS partagé et demande des micro-animations. Le lot local couvre la police, les couleurs, la pression des boutons, les filtres et l’ouverture du détail. La revue du rendu demeure ouverte.
 
 27 novembre 2026 · **Proposé**. Le propriétaire demande une base neutre, un CTA accentué, des bordures discrètes et deux thèmes. Instrument Sans et le bleu adapté par thème sont proposés pour la revue de la carte et du formulaire. Le rôle des contrôles reste identifiable au clavier et au tactile dans la spécification. Rendu et décision propriétaire à confirmer. [Benchmark et tokens](06-design-system.md)

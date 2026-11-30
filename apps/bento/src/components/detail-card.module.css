@@ -1,0 +1,33 @@
+.card {
+  border-radius: var(--radius-surface);
+  background: var(--surface-feature);
+  color: var(--foreground);
+  box-shadow: var(--card-shadow);
+}
+.trigger {
+  display: grid;
+  gap: var(--card-gap);
+  width: var(--full-width);
+  padding: var(--surface-gutter);
+  text-align: start;
+  background: var(--clear);
+  border: var(--space-none);
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.category { font-size: var(--label-size); font-weight: var(--label-weight); }
+.title { font-size: var(--card-title); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
+.footer { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-body); }
+.mark { display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-pill); background: var(--card); }
+.trigger[aria-expanded="true"] .mark { rotate: 45deg; }
+.panel { overflow: hidden; }
+.panel > div { margin-inline: var(--surface-gutter); border-top: var(--stroke) solid var(--field-edge); padding-block: var(--space-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .mark { transition: rotate var(--motion-enter) var(--motion-ease); }
+  .trigger { transition: scale var(--motion-fast) var(--motion-ease); }
+  .trigger:active { scale: var(--card-press-scale); }
+  .panel { height: var(--collapsible-panel-height); transition: height var(--motion-reveal) var(--motion-ease); }
+  .panel[data-starting-style], .panel[data-ending-style] { height: var(--space-none); }
+}

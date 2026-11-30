@@ -1,6 +1,6 @@
 # Suivi Bento — reprise de conversation
 
-Dernière mise à jour : 27 novembre 2026 (Europe/Paris).
+Dernière mise à jour : 30 novembre 2026 (Europe/Paris).
 
 Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochaine action et journal des sessions. Le [cadrage](docs/refonte/01-cadrage-produit.md) définit le produit ; le [journal des décisions](docs/refonte/11-journal-decisions.md) conserve les arbitrages ; le [backlog](docs/refonte/09-backlog-execution.md) détaille les tâches. Ne pas maintenir plusieurs listes de statuts concurrentes.
 
@@ -14,6 +14,40 @@ Ce fichier est le point d'entrée opérationnel : plan global, tâches, prochain
 - **Git** : changements H1-03 à H1-HOST dans l'arbre local sur `6857bdf`. Référence de suivi locale `origin/main` à `8ced5cc`.
 
 ## Point de reprise
+
+EN ATTENTE DE VALIDATION VISUELLE · Profils mobile et bureau mémorisés indépendamment. Chromium confirme mobile L et bureau S après redimensionnement, rechargement et passage par l’aperçu mobile ; cible ≥ 44 px et saisie 16 px en aperçu compact. Build réussi, lint sans erreur (39 avertissements préexistants).
+
+EN ATTENTE DE VALIDATION VISUELLE · Densité S aérée via les tokens partagés. Chromium a mesuré 6 px entre libellé et champ, 10 px entre contrôles et 14 px de padding horizontal des champs à 320 et 1062 px, contre 8/12/16 en M. Aucun débordement horizontal. Build réussi, lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Typographie et espacements S/M/L reliés aux tokens partagés. Chromium a mesuré les libellés, les boutons, la saisie, les options du select ouvert et l’écart libellé/champ dans les trois tailles à 320 et 1062 px ; aucun débordement horizontal. Build réussi, lint sans erreur (39 avertissements préexistants).
+
+30 novembre · EN ATTENTE DE VALIDATION VISUELLE · Tokens de surfaces, ombres, rayons et mouvement revus. La carte de formule du catalogue illustre le détail animé. Commande Système/Clair/Sombre visible et partageable. Chromium a vérifié les deux choix forcés et le retour au système, les portails du select et du panneau, la carte et l’absence de débordement à 320 et 1062 px. Build Webpack et TypeScript réussis ; lint sans erreur, 39 avertissements préexistants. Prochaine action : revue visuelle propriétaire.
+
+EN ATTENTE DE VALIDATION VISUELLE · Bouton Accent appliqué à la publication et présenté dans Actions. Chromium confirme la correspondance du fond aux tokens repos, survol et pression en clair et sombre, ainsi que le retour de démonstration. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Les quatre variantes de boutons sont dans Actions. Chromium à 320 px confirme les couleurs du primaire en clair/sombre, la pleine largeur, les cibles de 44 px minimum, le lien et l’action ghost. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Chromium mesure −2 px entre chaque paire d’onglets de la barre flottante à 320 px, à 1062 px et en aperçu mobile. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Intervalles de la barre basse mesurés dans Chromium : 2 px sur mobile et en aperçu mobile, 6 px sur bureau. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Barre flottante avec 2 px de padding sur les quatre côtés. Les quatre destinations ont le même padding actif et inactif. Chromium a confirmé la stabilité des positions et largeurs à chaque sélection à 320, 390 et 1062 px. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Barre à 8 px de padding sur les quatre côtés. Sélection à 16/20 px de padding horizontal sur mobile/bureau, libellé neutre et icône accentuée. Chromium confirme un retrait identique en haut et aux extrémités (9 px bord inclus) sur Actions et Navigation, en anglais à 320 px sombre et 1062 px clair. Build réussi.
+
+EN ATTENTE DE VALIDATION VISUELLE · Padding horizontal actif augmenté de 4 px par côté. Chromium confirme 12 px à 320 px et 16 px à 1062 px, dimensions et position de barre stables au changement de section. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Barre flottante avec 8 px de padding intérieur, 4 px entre destinations sur mobile et 8 px sur bureau. Chromium confirme une largeur de 287 px à 320 px et 331 px à 1062 px. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Barre basse flottante centrée en largeur intrinsèque. Chromium a mesuré 267 × 54 px et 12 px sous la barre aux largeurs 320 et 1062 px. Sa position reste identique après activation des quatre destinations. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Navigation en largeur intrinsèque. À 1062 × 893 px, Chromium mesure quatre libellés sur une ligne (70, 75, 54 et 90 px avec padding) et confirme l’alignement de la pilule après glissement sur Navigation. Build et lint sans erreur.
+
+EN ATTENTE DE VALIDATION VISUELLE · Onglets Aperçu/Détails, tailles et navigation du catalogue partagent une pilule active à glissement de 180 ms. Essais Chromium réussis à 320 et 1062 px, clavier et préférence de mouvement réduit vérifiés, sans débordement. Build Webpack et TypeScript réussis, lint sans erreur (39 avertissements préexistants). Revue dans la section Navigation.
+
+EN ATTENTE DE VALIDATION VISUELLE · Double chevron corrigé et paddings des champs augmentés via tokens. Chromium confirme le chevron unique à l’ouverture et les espacements horizontaux 12/16/20 px dans les trois tailles en clair à 320 px et en sombre à 1024 px. Build Webpack et TypeScript réussis, lint sans erreur (39 avertissements existants). Prochaine action : revue des champs du playground.
+
+EN ATTENTE DE VALIDATION VISUELLE · Catalogue de composants disponible sur `/fr/playground?view=mobile`. Inter globale, CTA pleine largeur, select et calendrier personnalisés, panneau inférieur et navigation basse. Sauvegarde locale avant travaux : `9959506`. Les sélecteurs du formulaire d’informations pratiques utilisent le composant partagé. Build Webpack et TypeScript réussis, lint sans erreur (39 avertissements préexistants). Chromium a vérifié sélection, date au clavier, application des filtres du panneau, ancres, chargement d’Inter et largeur du CTA, en FR clair à 320 px et EN sombre à 1000 px. Prochaine action : revue visuelle propriétaire sur le catalogue.
 
 27 novembre · EN ATTENTE DE VALIDATION VISUELLE · Catalogue local accessible via `/fr/playground?view=mobile`. Neuf exemples de gestion et de compte dépliés, choix radio et partage visibles. Chromium a mesuré les labels et légendes à 13 px / graisse 400 et confirmé l’absence de débordement en FR clair à 320 px et EN sombre à 390 px. Sur bureau à 1280 px la vue de revue mesure 390 px. Build Webpack réussi, lint sans erreur, 39 avertissements préexistants. Prochaine action : revue propriétaire.
 

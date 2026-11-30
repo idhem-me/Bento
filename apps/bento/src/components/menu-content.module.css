@@ -1,4 +1,5 @@
 .dish {
+  box-shadow: var(--card-shadow);
   min-inline-size: var(--smallest-width);
   border: var(--stroke) solid var(--border);
   border-radius: var(--radius);
@@ -58,8 +59,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .trigger {
-    transition: background-color var(--motion-fast) var(--motion-ease);
+    transition: background-color var(--motion-fast) var(--motion-ease), scale var(--motion-fast) var(--motion-ease);
   }
+  .trigger:active:not(:disabled) { scale: var(--card-press-scale); }
 
   .detail {
     animation: reveal var(--motion-enter) var(--motion-ease);

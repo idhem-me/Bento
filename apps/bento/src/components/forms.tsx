@@ -100,7 +100,7 @@ export function CommandForm({
   return (
     <form action={submit} className="stack">
       <Feedback state={state} locale={locale} reload={reload} />
-      <div><Button type="submit" className={kind === "publish" ? "button" : "button-secondary"}
+      <div><Button type="submit" className={kind === "publish" ? "button button-accent" : "button-secondary"}
         disabled={pending || blocked}>
         {kind === "publish" ? (pending ? copy.publishing : copy.publish) : (pending ? copy.pending : copy.logout)}
       </Button></div>

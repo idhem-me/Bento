@@ -1,0 +1,46 @@
+.trigger,.monthHeader,.calendarFooter,.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.trigger { text-align: start; cursor: pointer; }
+.chevron {
+  display: grid;
+  flex: none;
+  width: var(--space-4);
+  color: var(--muted-foreground);
+}
+.chevron svg { display: block; width: var(--full-width); stroke-width: var(--icon-stroke); }
+.chevron[data-popup-open] { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .chevron { transition: transform var(--motion-fast) var(--motion-ease); }
+}
+.calendarIcon { width: var(--space-4); height: var(--space-4); stroke-width: var(--icon-stroke); }
+.positioner { z-index: var(--layer-popover); }
+.popup {
+  background: var(--surface-raised); color: var(--card-foreground); border: var(--stroke) solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-popover); margin-block: var(--space-1);
+  padding: var(--space-1); min-width: min(var(--anchor-width),var(--available-width));
+  max-width: var(--available-width); max-height: var(--available-height); overflow: auto;
+}
+.list { overflow: auto; }
+.option { min-height: var(--control-target); border-radius: var(--space-2); padding: var(--control-block) var(--control-inline); font-size: var(--text-small); cursor: pointer; }
+.option[data-highlighted] { background: var(--hover); }
+.option[data-selected] { font-weight: var(--weight-medium); }
+.check { color: var(--primary); }
+.calendar { width: var(--calendar-width); padding: var(--space-3); }
+.monthHeader { font-weight: var(--weight-medium); font-size: var(--text-small); }
+.month { width: var(--full-width); table-layout: fixed; border-spacing: 0; text-align: center; }
+.month th { color: var(--muted-foreground); font-size: var(--label-size); font-weight: var(--label-weight); padding-block: var(--space-2); }
+.month td { padding: 0; }
+.monthButton,.day,.textButton {
+  border: 0; border-radius: var(--space-2); background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.monthButton { min-height: var(--control-target); min-width: var(--control-target); font-size: var(--text-brand); }
+.day { width: var(--full-width); min-height: var(--space-8); font-size: var(--text-small); }
+.day[aria-current="date"] { text-decoration: underline; text-underline-offset: var(--underline-offset); }
+.day:hover,.monthButton:hover,.textButton:hover { background: var(--hover); }
+.month td[aria-selected="true"] .day { background: var(--primary); color: var(--primary-foreground); }
+.calendarFooter { border-top: var(--stroke) solid var(--border); margin-top: var(--space-2); }
+.textButton { min-height: var(--control-target); font-size: var(--text-small); padding-inline: var(--space-2); }

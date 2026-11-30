@@ -6,9 +6,11 @@ export const metadata = { title: "Bento · Playground", robots: { index: false, 
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ view?: string }>;
+  searchParams: Promise<{ view?: string; theme?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <Playground locale={locale} mobile={(await searchParams).view === "mobile"} />;
+  const { view, theme } = await searchParams;
+  return <Playground locale={locale} mobile={view === "mobile"}
+    theme={theme === "light" || theme === "dark" ? theme : "system"} />;
 }
